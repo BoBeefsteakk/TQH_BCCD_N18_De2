@@ -44,6 +44,25 @@ def error_by_group(y_true, y_pred, groups) -> pd.DataFrame:
     return g.rename(columns={"mean": "accuracy", "size": "so_mau"})
 
 
+def class_share_true_pred(y_true, y_pred, groups, labels: list[str]) -> pd.DataFrame:
+    """Theo từng nhóm: số mẫu, accuracy, tỉ lệ mỗi lớp theo nhãn thật (`that_*`) và theo dự đoán (`doan_*`)."""
+    df = pd.DataFrame({"nhom": np.asarray(groups), "that": np.asarray(y_true), "doan": np.asarray(y_pred)})
+    rows = []
+    for name, g in df.groupby("nhom"):
+        row = {"nhom": name, "so_mau": len(g), "accuracy": (g.that == g.doan).mean()}
+        row.update({f"that_{lab}": (g.that == lab).mean() for lab in labels})
+        row.update({f"doan_{lab}": (g.doan == lab).mean() for lab in labels})
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def confusions_by_group(y_true, y_pred, groups) -> pd.DataFrame:
+    """Số mẫu đoán sai theo (nhóm, lớp thật, lớp bị đoán)."""
+    df = pd.DataFrame({"nhom": np.asarray(groups), "that": np.asarray(y_true), "doan": np.asarray(y_pred)})
+    wrong = df.loc[df.that != df.doan]
+    return wrong.groupby(["nhom", "that", "doan"]).size().reset_index(name="so_luong")
+
+
 def feature_importance_table(model, feature_names: list[str]) -> pd.DataFrame:
     """Độ quan trọng đặc trưng của mô hình dạng cây (feature_importances_), sắp giảm dần."""
     est = getattr(model, "best_estimator_", model)

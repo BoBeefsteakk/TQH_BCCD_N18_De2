@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 from sklearn.base import BaseEstimator
 from sklearn.linear_model import LinearRegression, LogisticRegression
-from sklearn.model_selection import GridSearchCV, KFold, StratifiedKFold
+from sklearn.model_selection import GridSearchCV, KFold, StratifiedKFold, cross_val_predict
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -69,6 +69,21 @@ def tune(model_name: str, x_train: pd.DataFrame, y_train: pd.Series) -> object:
 def train_classifiers(x_train: pd.DataFrame, y_train: pd.Series) -> dict[str, object]:
     """Huấn luyện các mô hình phân lớp trong config.CLASSIFIER_GRID (CV phân tầng); trả {tên: mô hình đã tune}."""
     return {name: tune(name, x_train, y_train) for name in config.CLASSIFIER_GRID}
+
+
+def fold_scores(search: object, x_train: pd.DataFrame, y_train: pd.Series, times: pd.Series) -> pd.DataFrame:
+    """Điểm từng fold của tham số đã chọn, kèm mốc đầu và cuối của phần kiểm định (`times` cùng thứ tự dòng)."""
+    rows = []
+    for k, (_, val) in enumerate(_cv(_is_regression(y_train)).split(x_train, y_train)):
+        part = times.iloc[val]
+        rows.append({"fold": k + 1, "tu": part.min(), "den": part.max(), "so_mau": len(val),
+                     "diem": search.cv_results_[f"split{k}_test_score"][search.best_index_]})
+    return pd.DataFrame(rows)
+
+
+def out_of_fold_predict(search: object, x_train: pd.DataFrame, y_train: pd.Series):
+    """Dự đoán ngoài fold trên train: mỗi dòng do mô hình không được học dòng đó đoán (cùng cách chia như khi tune)."""
+    return cross_val_predict(search.best_estimator_, x_train, y_train, cv=_cv(_is_regression(y_train)))
 
 
 def train_regressors(x_train: pd.DataFrame, y_train: pd.Series) -> dict[str, object]:
