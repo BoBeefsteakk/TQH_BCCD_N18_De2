@@ -41,7 +41,8 @@ Phi: Chương 1, 4.1, 4.4, 5.2, 5.3, 7, hồ sơ, ghép báo cáo, đóng gói: 
 | Rủi ro | Khả năng | Mức ảnh hưởng | Biện pháp | Người theo dõi |
 |---|---|---|---|---|
 | Rò rỉ làm mô hình đạt điểm cao giả | Đã xảy ra, đã xử lý (T002, g_03, g_04) | Cao | `Load_Type` không suy ra trực tiếp từ `Usage_kWh` (accuracy 0,648); CO2 bị loại (tương quan 0,988); hồi quy giữ công suất phản kháng và hệ số công suất nhưng báo kèm bản bỏ 4 cột đó (R² 0,999 và 0,665) | Phi |
-| Phân lớp Medium/Maximum nhầm nhau nhiều (F1 0,56 và 0,45) | Đã xảy ra | Trung bình | Đã thử class_weight và đặc trưng trễ (g_09): không cải thiện; ghi trung thực vào báo cáo 5.3 | Phi |
+| Phân lớp Medium/Maximum nhầm nhau nhiều (F1 0,56 và 0,45) | Đã xảy ra | Trung bình | Đã thử class_weight và đặc trưng trễ (g_09): không cải thiện; nguyên nhân chính là lịch phụ tải đổi theo giai đoạn (b_08, g_10 đến g_13); ghi vào báo cáo 5.3 | Phi |
+| Khối C và từ điển dữ liệu trễ so với mốc M1, M2 | Đã xảy ra (01/12) | Cao | Hỏi tiến độ trong ngày 02/12; thống nhất phương án trước 04/12 | Phi |
 | Chương 5 (phân cụm) chưa có tài liệu | Cao | Trung bình | Chọn k-means, ghi rõ cách chọn k; hỏi giảng viên | Việt |
 | Đề không nói rõ AI viết code có được không | UNKNOWN | Cao | Mỗi người tự chịu trách nhiệm, tự giải thích được phần mình khi vấn đáp | Cả nhóm |
 | Ngày giao đề, hạn thật chưa biết | Cao | Cao | Hỏi giảng viên; điền ngày thật vào tài liệu này | Phi |
@@ -50,6 +51,9 @@ Phi: Chương 1, 4.1, 4.4, 5.2, 5.3, 7, hồ sơ, ghép báo cáo, đóng gói: 
 | Tuần | Đã làm | Chưa xong | Ghi chú |
 |---|---|---|---|
 | 18/11/2026 (tuần 1 của nhóm) | T001, T002 (dữ liệu, làm sạch, rò rỉ, chia tập); T007 phần chính (3 mô hình phân lớp, 2 hồi quy, bản bỏ cột vật lý, phân tích lỗi, thử điều chỉnh); `run_all.py`; bản nháp báo cáo phần Phi | So sánh có/không giảm chiều (chuyển cho Việt, T010); hình và từ điển dữ liệu (Huấn); luật kết hợp, giảm chiều, phân cụm (Việt) | Tuần tự đặt, chưa phải tuần chính thức |
+| 19/11 đến 22/11/2026 | Gộp yêu cầu số 2 đến 6: T001, T002, T007; lịch nội bộ; T006 (Việt); bỏ cột giờ khỏi đặc trưng; chốt CRISP-DM; bản nháp báo cáo phần Phi | T003, T004, T005 và các task sau | Chia lại việc ngày 19/11, lịch nội bộ đặt ngày 20/11 |
+| 23/11 đến 29/11/2026 | Không có thay đổi nào được gộp vào nhánh chính | T003 (Huấn, hạn 27/11) quá hạn | Chưa thấy commit mới trên kho mã trong tuần |
+| 30/11 đến 01/12/2026 (tuần đang chạy) | Việt gửi T005, T011 (yêu cầu số 7); Phi soát và gửi nội dung cần sửa; Phi phân tích lỗi theo giai đoạn (b_08, g_10 đến g_13), soạn nháp báo cáo tiến độ 1 | Yêu cầu số 7 chờ bản sửa; T003, T004 chưa có trên kho mã | Mốc M2 ngày 04/12 |
 
 ## Phụ lục C — Bảng tự đánh giá đóng góp
 Tổng tỷ lệ bằng 100%; bảng chỉ có giá trị khi mọi thành viên xác nhận.

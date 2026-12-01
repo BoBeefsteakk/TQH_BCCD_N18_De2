@@ -116,6 +116,8 @@ Mỗi mô hình có một lưới tham số trong `src/config.py` và được c
 
 Nhận xét. Với cây phân lớp, độ sâu 10 tốt hơn cả độ sâu 3 (0,786) và không giới hạn độ sâu (0,819), nghĩa là cây quá nông thì thiếu năng lực, quá sâu thì học thuộc nhiễu. Với k láng giềng, điểm tăng dần theo số láng giềng và đạt cao nhất ở giá trị lớn nhất trong lưới (11); nhóm chưa thử lưới rộng hơn nên chưa biết đó có phải mức tối ưu thật hay không. Hồi quy logistic gần như không phụ thuộc C (0,727 đến 0,728), cho thấy giới hạn của mô hình tuyến tính chứ không phải do điều chuẩn.
 
+Điểm kiểm định chéo trong bảng là trung bình của năm fold, và các fold không đồng đều. Với cây phân lớp, fold đầu (01/01 đến 03/03/2018) chỉ đạt F1 macro 0,593, còn bốn fold sau đạt 0,914 đến 0,950 [g_13]. Nguyên nhân được phân tích ở mục 5.3.3.
+
 ## 4.4.3 So sánh có và không giảm chiều
 
 [Việt viết ở T010: huấn luyện lại cùng các mô hình trên đặc trưng sau PCA (14 cột còn 9 thành phần, giữ 97,5% phương sai [b_04]), cùng tập chia và cùng độ đo. Chèn Bảng 4.5 khi có kết quả.]
@@ -202,17 +204,47 @@ Hai lớp `Medium_Load` và `Maximum_Load` bị nhầm lẫn lẫn nhau, chiếm
 | 20h, 21h | 73,3%; 89,4% |
 | 22h, 23h | 40,8%; 81,2% |
 
-Theo loại ngày, độ chính xác ngày thường là 72,5% và cuối tuần là 79,5%. Lỗi tập trung vào buổi chiều và tối, từ 13h đến 19h (chỉ 24% đến 46%) và một đoạn ngắn lúc 22h; từ 0h đến 11h gần như không sai. Nói cách khác, mô hình dễ dàng nhận ra phụ tải nhẹ ban đêm và buổi sáng, nhưng khi nhà máy chạy tải cao vào buổi chiều thì đại lượng đo không đủ để phân biệt mức trung bình với mức cực đại.
+Theo loại ngày, độ chính xác ngày thường là 72,5% và cuối tuần là 79,5%. Lỗi tập trung vào buổi chiều và tối, từ 13h đến 19h (chỉ 24% đến 46%) và một đoạn ngắn lúc 22h; từ 0h đến 11h gần như không sai. Nói cách khác, mô hình dễ dàng nhận ra phụ tải nhẹ ban đêm và buổi sáng, nhưng hay nhầm giữa mức trung bình và mức cực đại vào buổi chiều và tối. Mục 5.3.3 cho thấy phần lớn lỗi này gắn với giai đoạn trong năm.
 
-## 5.3.3 Nguyên nhân (giả thuyết, chưa chứng minh)
+## 5.3.3 Nguyên nhân: lịch phụ tải đổi theo giai đoạn trong năm
 
-Nhóm đưa ra ba giả thuyết. Thứ nhất, hai lớp `Medium_Load` và `Maximum_Load` chênh nhau ở mức tải mà các đại lượng đo (công suất phản kháng, hệ số công suất, thời điểm) không tách được. Thứ hai, tập kiểm tra là giai đoạn cuối năm, khác giai đoạn huấn luyện: điểm kiểm định chéo của cây là 0,867 nhưng điểm trên tập kiểm tra chỉ 0,657, tức kiểm định chéo trong cùng giai đoạn lạc quan so với dự báo cho giai đoạn sau. Thứ ba, cách gán nhãn `Load_Type` của nguồn dữ liệu không rõ (**UNKNOWN**); nếu nhãn dựa trên một đại lượng mà nhóm không có thì giới hạn độ chính xác này là không tránh được.
+Bảng 5.6 cho tỉ lệ nhãn thật theo tháng ở hai khung giờ hay sai [b_08], kèm độ chính xác của cây [g_10]. Với tháng 1 đến 10 của tập huấn luyện, độ chính xác tính trên dự đoán ngoài fold (mỗi dòng do mô hình không được học dòng đó đoán); với phần cuối năm, tính trên tập kiểm tra.
+
+**Bảng 5.6. Tỉ lệ lớp theo tháng ở hai khung giờ và độ chính xác của cây**
+
+| Tháng | 12–18h: Maximum | 12–18h: Medium | 18–24h: Maximum | 18–24h: Medium | Độ chính xác cả ngày |
+|---|---|---|---|---|---|
+| 1 | 14,5% | 72,6% | 47,2% | 29,0% | 67,3% |
+| 2 | 11,3% | 56,5% | 36,8% | 22,6% | 68,5% |
+| 3 | 64,0% | 26,3% | 0,0% | 79,0% | 93,8% |
+| 4 | 63,8% | 26,3% | 0,0% | 78,8% | 95,6% |
+| 5 | 59,4% | 24,5% | 0,0% | 73,4% | 94,6% |
+| 6 | 59,0% | 24,3% | 0,0% | 72,9% | 94,4% |
+| 7 | 66,3% | 27,3% | 0,0% | 81,9% | 95,2% |
+| 8 | 52,6% | 21,6% | 0,0% | 64,9% | 92,3% |
+| 9 | 54,3% | 22,4% | 0,0% | 67,1% | 88,5% |
+| 10 | 61,7% | 25,4% | 0,0% | 76,2% | 97,3% (đến 19/10); 98,7% (kiểm tra, từ 20/10) |
+| 11 | 15,0% | 75,0% | 48,8% | 30,0% | 69,0% (kiểm tra) |
+| 12 | 11,8% | 59,1% | 38,4% | 23,7% | 70,8% (kiểm tra) |
+
+Dữ liệu năm 2018 có hai kiểu lịch phụ tải. Từ tháng 3 đến tháng 10, mức cực đại rơi vào buổi chiều (52,6% đến 66,3%) và buổi tối không có mẫu cực đại nào. Từ tháng 11 đến tháng 2, mức cực đại chuyển sang buổi tối (36,8% đến 48,8%), còn buổi chiều chủ yếu là trung bình. Tập huấn luyện gồm gần tám tháng kiểu thứ nhất và chỉ hai tháng kiểu thứ hai, nên cây học theo kiểu chiếm đa số. Tập kiểm tra gồm 12 ngày cuối tháng 10 (kiểu thứ nhất) và trọn tháng 11, 12 (kiểu thứ hai). Bảng 5.7 cho thấy cây vẫn đoán theo lịch cũ [g_11].
+
+**Bảng 5.7. Tỉ lệ nhãn thật và nhãn dự đoán trên tập kiểm tra**
+
+| Khung giờ | Maximum thật | Maximum đoán | Medium thật | Medium đoán | Độ chính xác |
+|---|---|---|---|---|---|
+| 12–18h | 20,9% | 57,4% | 59,9% | 25,9% | 43,2% |
+| 18–24h | 36,4% | 0,7% | 34,4% | 75,2% | 55,5% |
+
+Trên tập kiểm tra, 771 trong 775 mẫu trung bình bị đoán thành cực đại nằm ở khung 12–18h; 598 trong 733 mẫu cực đại bị đoán thành trung bình nằm ở khung 18–24h [g_12]. Ba kết quả đều chỉ về cùng một nguyên nhân: (1) fold kiểm định chéo chứa tháng 1 và 2 có điểm thấp hẳn (0,593 so với 0,914 đến 0,950) [g_13]; (2) trong tập huấn luyện, tháng 1 và 2 chỉ đạt 67% đến 69% [g_10]; (3) trên tập kiểm tra, những ngày cuối tháng 10 đạt 98,7% nhưng tháng 11 và 12 chỉ 69% đến 71% [g_10]. Vì vậy khoảng cách giữa điểm kiểm định chéo (0,867) và điểm tập kiểm tra (0,657) gắn với việc đổi lịch giữa các giai đoạn, và điểm trung bình của kiểm định chéo che mất sự khác biệt này.
+
+Giới hạn của kết luận. Vì sao nhà máy hoặc nguồn dữ liệu đổi lịch theo giai đoạn thì chưa biết (**UNKNOWN**), vì cách gán nhãn `Load_Type` không được mô tả. Dữ liệu chỉ có một năm nên không kiểm được kiểu lịch này có lặp lại hằng năm không. Phần lỗi còn lại có thể do các đại lượng đo không đủ để tách hai lớp, nhưng nhóm chưa kiểm riêng điều này.
 
 ## 5.3.4 Điều chỉnh đã thử
 
-Để cải thiện, nhóm thử hai điều chỉnh trên cây quyết định: (a) đặt trọng số lớp cân bằng để lớp nhỏ được chú ý hơn; (b) thêm đặc trưng trễ gồm trung bình trượt 1 giờ gần nhất và hiệu với mốc 15 phút trước của bốn đại lượng công suất, chỉ nhìn về quá khứ nên không rò rỉ. Kết quả ở Bảng 5.6 [g_09], cùng tập kiểm tra.
+Để cải thiện, nhóm thử hai điều chỉnh trên cây quyết định: (a) đặt trọng số lớp cân bằng để lớp nhỏ được chú ý hơn; (b) thêm đặc trưng trễ gồm trung bình trượt 1 giờ gần nhất và hiệu với mốc 15 phút trước của bốn đại lượng công suất, chỉ nhìn về quá khứ nên không rò rỉ. Kết quả ở Bảng 5.8 [g_09], cùng tập kiểm tra.
 
-**Bảng 5.6. Kết quả thử điều chỉnh (cây quyết định)**
+**Bảng 5.8. Kết quả thử điều chỉnh (cây quyết định)**
 
 | Biến thể | F1 macro kiểm định chéo | F1 macro kiểm tra | Accuracy kiểm tra |
 |---|---|---|---|
@@ -221,13 +253,13 @@ Nhóm đưa ra ba giả thuyết. Thứ nhất, hai lớp `Medium_Load` và `Max
 | Đặc trưng trễ | 0,862 | 0,656 | 0,748 |
 | Cả hai | 0,889 | 0,653 | 0,741 |
 
-Kết luận: không điều chỉnh nào cải thiện kết quả trên giai đoạn cuối năm (F1 macro kiểm tra từ 0,657 xuống 0,644 đến 0,656), dù điểm kiểm định chéo tăng ở hai biến thể có trọng số lớp. Nhóm ghi nhận kết quả này và không chọn biến thể theo điểm trên tập kiểm tra. Điều đó cũng củng cố giả thuyết thứ nhất và thứ hai: giới hạn nằm ở thông tin của dữ liệu và ở khác biệt giữa các giai đoạn, không phải ở cách cân lớp hay thêm đặc trưng ngắn hạn. Các hướng chưa thử (**đề xuất**): Random Forest, thêm đặc trưng lịch như ngày lễ, và chia tập kiểm tra thành nhiều đoạn thời gian để đỡ phụ thuộc vào một mùa.
+Kết luận: không điều chỉnh nào cải thiện kết quả trên giai đoạn cuối năm (F1 macro kiểm tra từ 0,657 xuống 0,644 đến 0,656), dù điểm kiểm định chéo tăng ở hai biến thể có trọng số lớp. Nhóm ghi nhận kết quả này và không chọn biến thể theo điểm trên tập kiểm tra. Điều này phù hợp với phân tích ở mục 5.3.3: vấn đề là lịch phụ tải đổi theo giai đoạn, nên cân lớp hay thêm đặc trưng ngắn hạn không giải quyết được. Các hướng chưa thử (**đề xuất**): thêm đặc trưng cho biết giai đoạn trong năm; Random Forest; thêm đặc trưng lịch như ngày lễ; đánh giá trên nhiều đoạn thời gian. Riêng đặc trưng giai đoạn, nhóm đã biết lịch của tháng 11 và 12 sau khi xem tập kiểm tra, nên nếu thử thì kết quả trên tập này sẽ lạc quan và phải nêu rõ điều đó.
 
 ## 5.3.5 Trả lời các câu hỏi phân tích
 
-**Câu hỏi 1: chế độ phụ tải phụ thuộc thế nào vào khung giờ và ngày trong tuần?** Phụ thuộc rất mạnh vào cả hai [b_06, b_07]. Theo khung giờ: 0h đến 6h là 100% `Light_Load` (8.760 mẫu); 6h đến 12h là 62,0% nhẹ, 13,8% trung bình, 24,2% cực đại; 12h đến 18h là 17,0% nhẹ, 38,3% trung bình, 44,7% cực đại, nên đây là khung giờ cực đại nhiều nhất; 18h đến 24h là 27,4% nhẹ, 58,5% trung bình và chỉ 14,1% cực đại. Theo thứ trong tuần: Chủ nhật 80,9% nhẹ, thứ bảy 57,4% nhẹ, còn từ thứ hai đến thứ sáu tỉ lệ nhẹ chỉ 43,9% đến 45,0% và cực đại khoảng 23,6% đến 24,0%. Phù hợp với kết quả của cây: `NSM` là đặc trưng quan trọng nhất (0,73). [Chèn Hình 4.4 heatmap giờ × thứ của Huấn.]
+**Câu hỏi 1: chế độ phụ tải phụ thuộc thế nào vào khung giờ và ngày trong tuần?** Phụ thuộc rất mạnh vào cả hai [b_06, b_07]. Theo khung giờ: 0h đến 6h là 100% `Light_Load` (8.760 mẫu); 6h đến 12h là 62,0% nhẹ, 13,8% trung bình, 24,2% cực đại; 12h đến 18h là 17,0% nhẹ, 38,3% trung bình, 44,7% cực đại, nên đây là khung giờ cực đại nhiều nhất; 18h đến 24h là 27,4% nhẹ, 58,5% trung bình và chỉ 14,1% cực đại. Theo thứ trong tuần: Chủ nhật 80,9% nhẹ, thứ bảy 57,4% nhẹ, còn từ thứ hai đến thứ sáu tỉ lệ nhẹ chỉ 43,9% đến 45,0% và cực đại khoảng 23,6% đến 24,0%. Các tỉ lệ theo khung giờ là trung bình cả năm và che hai kiểu lịch khác nhau: từ tháng 3 đến tháng 10 cực đại rơi vào buổi chiều, từ tháng 11 đến tháng 2 rơi vào buổi tối (mục 5.3.3). Phù hợp với kết quả của cây: `NSM` là đặc trưng quan trọng nhất (0,73). [Chèn Hình 4.4 heatmap giờ × thứ của Huấn.]
 
-**Câu hỏi 2: mô hình nhận biết chế độ phụ tải chính xác đến mức nào?** Mô hình tốt nhất là cây quyết định: accuracy 0,746 và F1 macro 0,657 trên cuối năm, cao hơn mốc đoán lớp đa số (accuracy 0,529). Mô hình nhận biết tốt chế độ nhẹ (F1 0,963) nhưng kém ở chế độ trung bình (0,559) và cực đại (0,450), vì hai lớp này nhầm lẫn lẫn nhau ở buổi chiều và tối (mục 5.3.2).
+**Câu hỏi 2: mô hình nhận biết chế độ phụ tải chính xác đến mức nào?** Mô hình tốt nhất là cây quyết định: accuracy 0,746 và F1 macro 0,657 trên cuối năm, cao hơn mốc đoán lớp đa số (accuracy 0,529). Mô hình nhận biết tốt chế độ nhẹ (F1 0,963) nhưng kém ở chế độ trung bình (0,559) và cực đại (0,450), vì hai lớp này nhầm lẫn lẫn nhau ở buổi chiều và tối của tháng 11 và 12, khi lịch phụ tải khác với phần lớn dữ liệu huấn luyện (mục 5.3.3).
 
 **Câu hỏi 3: thuộc tính nào ảnh hưởng nhiều nhất đến điện năng tiêu thụ mỗi 15 phút?** Có hai câu trả lời tùy theo đầu vào. Khi có công suất phản kháng và hệ số công suất, hai đại lượng này quyết định gần như hoàn toàn, vì `Usage_kWh` trùng công thức của chúng (mục 4.1.2); đây là quan hệ kỹ thuật điện chứ không phải phát hiện mới. Khi bỏ hai đại lượng này, độ quan trọng thuộc tính của cây hồi quy cho thấy thời điểm trong ngày `NSM` (0,77) rồi loại ngày (0,21) là các thuộc tính chính [g_08]; xếp hạng thông tin tương hỗ cũng đặt hệ số công suất trễ, công suất phản kháng trễ và `NSM` ở ba vị trí đầu [b_05].
 
