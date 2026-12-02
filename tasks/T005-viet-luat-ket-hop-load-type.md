@@ -46,6 +46,21 @@ Rời rạc hóa khung giờ, mức tiêu thụ, mức hệ số công suất; A
 5. `Muc_HSCS_tre=cao & Muc_tieu_thu=trung_binh & WeekStatus=Weekday` → `Medium_Load` (0,082 / 0,860 / 3,087). Luật có confidence cao nhất cho lớp trung bình: ngày thường, tiêu thụ vừa, hệ số công suất trễ cao (trên 94,52).
 6. `WeekStatus=Weekend` → `Light_Load` (0,191 / 0,680 / 1,326). Cuối tuần nghiêng về phụ tải nhẹ nhưng lift chỉ 1,33, yếu hơn nhiều so với khung giờ. Câu hỏi 1: khung giờ quyết định chế độ mạnh hơn ngày trong tuần. Chiều cuối tuần xác suất cực đại còn 0,342, so với 0,507 của mọi buổi chiều.
 
+**Kiểm lại trên tập kiểm tra (sửa theo góp ý của Phi, 02/12/2026).** Luật tìm trên train; trên test (7.008 dòng, 20/10 đến 31/12/2018) dùng **ngưỡng tam phân vị của train**, không tính lại. Cùng vế trái, vế phải; confidence và lift tính lại trên test (tỉ lệ nền test: Light 0,529, Medium 0,269, Maximum 0,202):
+
+| Luật | confidence train → test | lift train → test | Đánh giá |
+|---|---|---|---|
+| 1. `00-06h` → Light | 1,000 → 1,000 | 1,951 → 1,892 | Giữ nguyên |
+| 2. `12-18h & tiêu thụ cao` → Maximum | 0,746 → **0,279** | 3,570 → **1,383** | **Yếu ở test** |
+| 3. `12-18h & HSCS trễ trung bình` → Maximum | 0,779 → **0,290** | 3,731 → **1,435** | **Yếu ở test** |
+| 4. `18-24h` → Medium | 0,646 → **0,344** | 2,319 → **1,275** | **Yếu ở test** |
+| 5. `HSCS trễ cao & tiêu thụ vừa & Weekday` → Medium | 0,860 → 0,658 | 3,087 → 2,443 | Giảm nhưng vẫn qua ngưỡng 0,6 |
+| 6. `Weekend` → Light | 0,680 → 0,735 | 1,326 → 1,390 | Giữ (hơi mạnh hơn) |
+
+**Luật 2, 3, 4 không đứng vững ở tập kiểm tra**: confidence tụt dưới ngưỡng 0,6, lift chỉ còn 1,3 đến 1,4. Lý do: trong giai đoạn kiểm tra, giờ cực đại dịch chỗ. Ở train, tỉ lệ Maximum theo giờ cao nhất lúc 14-16h (0,68); ở test, lúc 14-16h chỉ còn 0,14 còn 17-19h lên 0,54 đến 0,67. Vì thế buổi chiều ở test chủ yếu là Medium (0,599), còn buổi tối có Maximum 0,364 (train chỉ 0,085). Khung 00-06h và 10-11h giống nhau ở hai tập. Đây là thay đổi theo mùa mà train (đến 19/10) chưa thấy; nguyên nhân (đổi lịch sản xuất hay biểu giá theo mùa) không có trong dữ liệu (**UNKNOWN**).
+
+Hệ quả khi đưa vào báo cáo: luật 2, 3, 4 chỉ mô tả giai đoạn tháng 1 đến giữa tháng 10, không dùng làm quy tắc nhận biết chế độ cho cả năm. Luật 1, 5, 6 đúng ở cả hai tập. Kết luận "khung giờ quyết định chế độ" vẫn đúng, nhưng **khung giờ nào là cực đại thì đổi theo mùa**. Điều này cũng giải thích một phần vì sao mô hình phân lớp có thể kém đi ở tập kiểm tra (mục 3.5, hạn chế đã biết).
+
 **Tương quan** (train, 8 cột số kể cả `hour` và CO2): `NSM`–`hour` 0,999 và `Usage_kWh`–CO2 0,987 là hai cặp trùng thông tin đã xử lý (bỏ `hour`, bỏ CO2). Cặp mới: `Leading_Current_Reactive_Power_kVarh`–`Leading_Current_Power_Factor` Pearson −0,939, Spearman −0,967, **cả hai đang cùng là đặc trưng**. Kế đó là `Usage_kWh`–công suất phản kháng trễ 0,888.
 
 **Cần Phi:**
