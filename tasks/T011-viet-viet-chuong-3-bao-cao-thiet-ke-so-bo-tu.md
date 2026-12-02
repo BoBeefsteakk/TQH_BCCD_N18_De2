@@ -37,3 +37,8 @@ Chuyển từ Phi (19/11/2026). Viết Chương 3 báo cáo (Thiết kế sơ b�
 - Bảng 3.1 (danh mục biểu đồ) lấy từ `docs/BAOCAO_DAN_Y.md`, **chờ Huấn xác nhận** số và loại hình.
 - Hình 3.1 (sơ đồ CRISP-DM) chưa vẽ; đã ghi mô tả trong bản nháp.
 - Độ dài: khoảng 2.500 chữ kể cả bảng, có thể hơn 3 trang khi chép sang Docs (TNR 13, giãn 1,3). Cần đo lại khi chép; dư thì rút 3.4.
+
+**Sửa theo góp ý của Phi (02/12/2026):**
+- 3.4: bỏ câu "tập kiểm tra chỉ dùng một lần ở cuối" (sai vì `run_all.py` so các biến thể điều chỉnh trên tập kiểm tra, Bảng 5.6 [g_09]). Thay bằng: không dùng tập kiểm tra để chọn tham số hay mô hình; mô hình tốt nhất chọn theo F1 macro kiểm định chéo.
+- 3.5: tách "Hạn chế đã biết" thành 3 ý. (1) Tập huấn luyện có tháng 1, 2 nhưng phần lớn là tháng 3 đến 10. (2) Tỉ lệ lớp chỉ gần nhau trên tổng thể; theo khung giờ thì lệch nhiều (viết bằng lời, chưa ghi số vì số theo khung giờ trên train/test chưa có bảng; b_06 tính cả năm). (3) Kiểm định chéo không đi theo chiều thời gian: 4/5 lần có dữ liệu huấn luyện nằm sau phần đánh giá; phần đầu (tháng 1, 2) là phần duy nhất có lịch mùa lạnh.
+- Độ dài: Chương 3 giờ khoảng 2.700 chữ (3.4 khoảng 700, 3.5 khoảng 600), vẫn dư so với 3 trang. **Chưa rút**, làm sau theo lời Phi.

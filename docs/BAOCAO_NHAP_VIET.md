@@ -78,7 +78,7 @@ Danh mục có 12 hình thuộc 5 loại, vượt yêu cầu tối thiểu, nên
 
 **Lý do chọn tham số k-means.** Thử k từ 2 đến 10 (`KMEANS_K_MIN`, `KMEANS_K_MAX`), mỗi k khởi tạo 10 lần (`N_KMEANS_INIT`) với hạt giống cố định. Chọn k ở chỗ đường inertia gãy (khuỷu tay) và đối chiếu với silhouette cao. Hai tiêu chí bổ sung cho nhau: inertia luôn giảm khi tăng k, còn silhouette phạt việc chia quá nhỏ. Tài liệu chương phân cụm của học phần nhóm chưa có (**UNKNOWN**), nên cách chọn tham số này dựa trên cách làm phổ biến và được ghi rõ để kiểm lại.
 
-**Chọn tham số của các mô hình phân lớp và hồi quy.** Mỗi mô hình có một lưới tham số trong `src/config.py`: độ sâu của cây, số láng giềng của k-NN, hệ số điều chuẩn C của hồi quy logistic. Tham số được chọn bằng tìm kiếm lưới với kiểm định chéo trên tập huấn luyện. Tập kiểm tra chỉ dùng một lần ở cuối để báo kết quả.
+**Chọn tham số của các mô hình phân lớp và hồi quy.** Mỗi mô hình có một lưới tham số trong `src/config.py`: độ sâu của cây, số láng giềng của k-NN, hệ số điều chuẩn C của hồi quy logistic. Tham số được chọn bằng tìm kiếm lưới với kiểm định chéo trên tập huấn luyện, và mô hình tốt nhất cũng được chọn theo F1 macro kiểm định chéo. Không dùng tập kiểm tra để chọn tham số hay mô hình. Tập kiểm tra chỉ dùng để báo kết quả, gồm cả kết quả của các điều chỉnh đã thử ở mục 5.3.4.
 
 ## 3.5 Chiến lược chia tập
 
@@ -95,4 +95,8 @@ Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra
 2. **Kiểm định chéo 5 lần** (`CV_FOLDS`) chỉ chạy trong tập huấn luyện để chọn tham số. Với phân lớp, kiểm định chéo là phân tầng: mỗi lần giữ tỉ lệ ba lớp gần giống toàn tập. Với hồi quy, đích là số liên tục nên dùng kiểm định chéo thường. Thứ tự dòng không bị xáo trộn, nên mỗi phần gần với một đoạn thời gian liền nhau.
 3. **Cố định ngẫu nhiên** bằng một hạt giống chung (`SEED = 4759`) cho mọi `random_state`, để chạy lại `python run_all.py` ra đúng các con số.
 
-**Hạn chế đã biết.** Tập kiểm tra là cuối năm (từ 20/10 đến 31/12), một mùa mà mô hình chưa thấy khi huấn luyện. Vì vậy kết quả trên tập kiểm tra có thể thấp hơn trường hợp chia ngẫu nhiên. Đổi lại, con số đó gần với cách dùng thật: học từ quá khứ để nhận biết tương lai. Tỉ lệ lớp giữa hai tập vẫn gần nhau: `Light_Load` chiếm 51,3% ở tập huấn luyện và 52,9% ở tập kiểm tra.
+**Hạn chế đã biết.**
+
+1. **Tập kiểm tra là cuối năm** (từ 20/10 đến 31/12). Tập huấn luyện có tháng 1 và 2 nhưng phần lớn là tháng 3 đến 10, nên mô hình chủ yếu học lịch phụ tải của các tháng này. Vì vậy kết quả trên tập kiểm tra có thể thấp hơn trường hợp chia ngẫu nhiên. Đổi lại, con số đó gần với cách dùng thật: học từ quá khứ để nhận biết tương lai.
+2. **Tỉ lệ lớp chỉ gần nhau trên tổng thể.** `Light_Load` chiếm 51,3% ở tập huấn luyện và 52,9% ở tập kiểm tra. Nhưng chia theo khung giờ thì hai tập lệch nhiều: ở tập kiểm tra, buổi chiều ít phụ tải cực đại hơn hẳn còn buổi tối nhiều hơn hẳn so với tập huấn luyện, vì giờ cao điểm đổi theo mùa. Mô hình học "buổi chiều thường là cực đại" từ tập huấn luyện sẽ sai ở các giờ này.
+3. **Kiểm định chéo không đi theo chiều thời gian.** Các lần chia không xáo trộn nhưng cũng không chỉ học từ quá khứ: trong bốn trên năm lần, một phần dữ liệu huấn luyện nằm sau phần dùng để đánh giá (lần đầu, đánh giá tháng 1 và 2, học hoàn toàn từ các tháng sau). Ngoài ra bốn trên năm phần đánh giá thuộc tháng 3 đến 10, chỉ phần đầu có lịch mùa lạnh giống tập kiểm tra, nên điểm trung bình chưa phản ánh đủ sự đổi mùa. Vì vậy điểm kiểm định chéo có thể cao hơn điểm trên tập kiểm tra; nhóm dùng nó để so các mô hình với nhau, còn kết quả cuối là điểm trên tập kiểm tra.
