@@ -4,7 +4,7 @@ title: Luật kết hợp Load_Type
 phase: P2
 checklist: 4.1
 owner: viet
-status: review
+status: done
 due: 04/12/2026
 files: src/assoc.py
 depends: T002

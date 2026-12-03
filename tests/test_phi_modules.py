@@ -123,3 +123,45 @@ def test_class_share_rows_sum_to_one():
         t = data_prep.class_share(out, by)
         assert (t[config.LOAD_CLASSES].sum(axis=1).round(9) == 1.0).all()
         assert t["so_mau"].sum() == len(out)
+
+
+def test_class_share_by_month_hourbin_rows_sum_to_one():
+    out = data_prep.clean(_fake(400))
+    t = data_prep.class_share_by_month_hourbin(out)
+    assert (t[config.LOAD_CLASSES].sum(axis=1).round(9) == 1.0).all()
+    assert t["so_mau"].sum() == len(out)
+    assert {"thang", "khung_gio"} <= set(t.columns)
+
+
+def test_class_share_true_pred_and_confusions_by_group():
+    y, p, g = ["a", "a", "b", "b"], ["a", "b", "b", "a"], ["x", "x", "y", "y"]
+    t = evaluate.class_share_true_pred(y, p, g, ["a", "b"]).set_index("nhom")
+    assert t.loc["x", "that_a"] == 1.0 and t.loc["x", "doan_a"] == pytest.approx(0.5)
+    assert t.loc["y", "accuracy"] == pytest.approx(0.5)
+    c = evaluate.confusions_by_group(y, p, g)
+    assert c.so_luong.sum() == 2 and set(c.nhom) == {"x", "y"}
+
+
+def test_fold_scores_and_out_of_fold_match_search():
+    out = data_prep.clean(_fake(400))
+    x, _ = data_prep.make_features(out, out, "cls")
+    y = out[config.TARGET_CLS]
+    search = models.tune("decision_tree", x, y)
+    folds = models.fold_scores(search, x, y, out[config.TIME_COL])
+    assert len(folds) == config.CV_FOLDS and folds.so_mau.sum() == len(x)
+    assert folds.diem.mean() == pytest.approx(search.best_score_)
+    assert len(models.out_of_fold_predict(search, x, y)) == len(x)
+
+
+def test_assoc_test_transactions_and_rule_recheck():
+    import run_all
+    from src import assoc
+    out = data_prep.clean(_fake(960))
+    train, test = data_prep.time_split(out)
+    same = run_all._transactions_with_train_cuts(train, train)
+    pd.testing.assert_frame_equal(same.sort_index(axis=1), assoc.discretize(train).sort_index(axis=1))
+    rules = assoc.mine_rules(assoc.discretize(train))
+    back = run_all._rules_on(same, rules)
+    np.testing.assert_allclose(back.support_test, rules.support)
+    np.testing.assert_allclose(back.confidence_test, rules.confidence)
+    assert len(run_all._transactions_with_train_cuts(train, test)) == len(test)

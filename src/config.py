@@ -135,3 +135,13 @@ TBL_CLASS_BY_HOURBIN = "b_06_ti_le_lop_theo_khung_gio.csv"  # trả lời câu h
 TBL_CLASS_BY_DAY = "b_07_ti_le_lop_theo_thu.csv"  # trả lời câu hỏi 1: tỉ lệ ba lớp theo thứ trong tuần
 TBL_PCA_VARIANCE = "b_04_pca_phuong_sai.csv"  # T006: phương sai giải thích từng thành phần chính
 TBL_FEATURE_RANK = "b_05_xep_hang_thuoc_tinh.csv"  # T006: xếp hạng thông tin tương hỗ với Load_Type và Usage_kWh
+# Phân tích lỗi theo giai đoạn (mục 5.3): tỉ lệ lớp đổi theo tháng, khung giờ và ảnh hưởng đến mô hình tốt nhất
+TBL_CLASS_BY_MONTH_HOURBIN = "b_08_ti_le_lop_theo_thang_va_khung_gio.csv"
+TBL_CLS_ERR_MONTH = "g_10_loi_phan_lop_theo_thang.csv"
+TBL_CLS_SHARE_HOURBIN = "g_11_ti_le_lop_that_va_doan_theo_khung_gio.csv"
+TBL_CLS_CONF_HOURBIN = "g_12_cap_nham_lan_theo_khung_gio.csv"
+TBL_CLS_FOLDS = "g_13_diem_tung_fold.csv"
+# Khối D (T005, Việt): luật khai phá trên train; kiểm lại cùng luật trên test bằng ngưỡng tam phân vị của train
+TBL_ASSOC_RULES = "d_01_luat_ket_hop.csv"
+TBL_CORRELATION = "d_02_tuong_quan.csv"
+TBL_ASSOC_RULES_TEST = "d_03_luat_tren_tap_kiem_tra.csv"

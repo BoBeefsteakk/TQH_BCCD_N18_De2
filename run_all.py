@@ -1,6 +1,6 @@
 """Chạy lại từ dữ liệu gốc đến kết quả (chủ: Phi). Các stage: B (dữ liệu), E+G (mô hình, đánh giá).
 
-Các khối C, D, F (biểu đồ, luật kết hợp, phân cụm) và giảm chiều do Huấn và Việt nối thêm khi xong.
+Khối D và giảm chiều đã nối (T005, T006). Khối C, F (biểu đồ, phân cụm) và T010 nối thêm khi xong.
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 
-from src import config, data_prep, evaluate, models, reduce
+from src import assoc, config, data_prep, evaluate, models, reduce
 
 
 def _save(df: pd.DataFrame, name: str) -> None:
@@ -26,6 +26,7 @@ def stage_b() -> pd.DataFrame:
     _save(_leakage_table(clean), config.TBL_LEAKAGE)
     _save(data_prep.class_share(clean, "hourbin"), config.TBL_CLASS_BY_HOURBIN)
     _save(data_prep.class_share(clean, "Day_of_week"), config.TBL_CLASS_BY_DAY)
+    _save(data_prep.class_share_by_month_hourbin(clean), config.TBL_CLASS_BY_MONTH_HOURBIN)
     return clean
 
 
@@ -41,6 +42,24 @@ def _leakage_table(df: pd.DataFrame) -> pd.DataFrame:
         {"kiem_tra": "accuracy_cay_chi_dung_Usage_kWh_doan_Load_Type", "gia_tri": acc,
          "ket_luan": "Load_Type khong suy ra truc tiep tu Usage_kWh"},
     ])
+
+
+def _period_errors(search, x_train: pd.DataFrame, train: pd.DataFrame, test: pd.DataFrame, test_pred) -> None:
+    """Lỗi theo giai đoạn của mô hình tốt nhất: train dùng dự đoán ngoài fold, test dùng dự đoán đã có."""
+    y_train = train[config.TARGET_CLS]
+    parts = [("train_ngoai_fold", train, models.out_of_fold_predict(search, x_train, y_train)),
+             ("kiem_tra", test, test_pred)]
+    month, share, wrong = [], [], []
+    for source, df, pred in parts:
+        y = df[config.TARGET_CLS]
+        hours = data_prep.hour_bin(df["hour"]).astype(str)
+        month.append(evaluate.error_by_group(y, pred, df["month"]).assign(nguon=source))
+        share.append(evaluate.class_share_true_pred(y, pred, hours, config.LOAD_CLASSES).assign(nguon=source))
+        wrong.append(evaluate.confusions_by_group(y, pred, hours).assign(nguon=source))
+    _save(pd.concat(month, ignore_index=True), config.TBL_CLS_ERR_MONTH)
+    _save(pd.concat(share, ignore_index=True), config.TBL_CLS_SHARE_HOURBIN)
+    _save(pd.concat(wrong, ignore_index=True), config.TBL_CLS_CONF_HOURBIN)
+    _save(models.fold_scores(search, x_train, y_train, train[config.TIME_COL]), config.TBL_CLS_FOLDS)
 
 
 def stage_models(clean: pd.DataFrame) -> None:
@@ -60,6 +79,7 @@ def stage_models(clean: pd.DataFrame) -> None:
     best_pred = clfs[best].predict(xc_te)
     _save(evaluate.error_by_group(test[config.TARGET_CLS], best_pred, test["hour"]), config.TBL_CLS_ERR_HOUR)
     _save(evaluate.error_by_group(test[config.TARGET_CLS], best_pred, test["WeekStatus"]), config.TBL_CLS_ERR_DAYTYPE)
+    _period_errors(clfs[best], xc_tr, train, test, best_pred)
     _save(evaluate.feature_importance_table(clfs["decision_tree"], list(xc_tr.columns)), config.TBL_IMP_CLS)
     _save(pd.DataFrame(cv_rows), config.TBL_CLS_CV)
     _save(pd.concat(test_tables, ignore_index=True), config.TBL_CLS_TEST)
@@ -98,6 +118,45 @@ def stage_reduce(clean: pd.DataFrame) -> None:
     _save(pd.concat(ranks, ignore_index=True), config.TBL_FEATURE_RANK)
 
 
+def _transactions_with_train_cuts(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+    """Bảng giao dịch của test, cùng dạng assoc.discretize nhưng mức tiêu thụ và mức hệ số công suất cắt theo
+    tam phân vị của TRAIN (không tính lại trên test)."""
+    levels = list(config.DISCRETIZE_LEVELS)
+    items = pd.DataFrame(index=test.index)
+    items["Khung_gio"] = pd.cut(test[assoc.HOUR_COL], bins=list(config.HOUR_BIN_EDGES), right=False,
+                                labels=assoc.hour_bin_labels())
+    for name, col in assoc.LEVEL_COLS.items():
+        _, edges = pd.qcut(train[col], q=len(levels), retbins=True)
+        edges[0], edges[-1] = -float("inf"), float("inf")
+        items[name] = pd.cut(test[col], bins=edges, labels=levels)
+    items["WeekStatus"] = test["WeekStatus"]
+    items[config.TARGET_CLS] = test[config.TARGET_CLS]
+    return pd.get_dummies(items.astype(str), prefix_sep=assoc.SEP).astype(bool)
+
+
+def _rules_on(transactions: pd.DataFrame, rules: pd.DataFrame) -> pd.DataFrame:
+    """Support, confidence, lift của từng luật (vế trái, vế phải giữ nguyên) tính lại trên một bảng giao dịch."""
+    rows = []
+    for r in rules.itertuples(index=False):
+        lhs = r.ve_trai.split(assoc.JOIN)
+        have = transactions.reindex(columns=lhs, fill_value=False).all(axis=1)
+        rhs = transactions.get(r.ve_phai, pd.Series(False, index=transactions.index))
+        conf = rhs[have].mean() if have.any() else float("nan")
+        rows.append({"ve_trai": r.ve_trai, "ve_phai": r.ve_phai, "support_train": r.support,
+                     "confidence_train": r.confidence, "lift_train": r.lift, "so_mau_ve_trai_test": int(have.sum()),
+                     "support_test": (have & rhs).mean(), "confidence_test": conf, "lift_test": conf / rhs.mean()})
+    return pd.DataFrame(rows)
+
+
+def stage_assoc(clean: pd.DataFrame) -> None:
+    """Khối D (T005, Việt): rời rạc hóa và Apriori trên train, bảng tương quan trên train, kiểm luật trên test."""
+    train, test = data_prep.time_split(clean)
+    rules = assoc.mine_rules(assoc.discretize(train))
+    _save(rules, config.TBL_ASSOC_RULES)
+    _save(assoc.correlation_table(train), config.TBL_CORRELATION)
+    _save(_rules_on(_transactions_with_train_cuts(train, test), rules), config.TBL_ASSOC_RULES_TEST)
+
+
 def stage_adjust(clean: pd.DataFrame) -> None:
     """Thử điều chỉnh phân lớp (cây quyết định): trọng số lớp, đặc trưng trễ, cả hai. Báo trước/sau trên cùng test."""
     lagged = data_prep.add_lag_features(clean)
@@ -124,6 +183,7 @@ def main() -> int:
     clean = stage_b()
     stage_models(clean)
     stage_reduce(clean)
+    stage_assoc(clean)
     stage_adjust(clean)
     print(f"Xong. Bảng ở {config.TABLE_DIR}")
     return 0

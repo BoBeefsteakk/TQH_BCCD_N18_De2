@@ -4,7 +4,7 @@ title: Viết Chương 3 báo cáo (thiết kế sơ bộ) từ bản nháp củ
 phase: P2
 checklist: 1.1
 owner: viet
-status: review
+status: done
 due: 04/12/2026
 files: docs/BAOCAO_NHAP_VIET.md
 depends: T002

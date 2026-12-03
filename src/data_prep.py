@@ -131,15 +131,27 @@ def lag_feature_names() -> list[str]:
 def class_share(df: pd.DataFrame, by: str) -> pd.DataFrame:
     """Tỉ lệ từng lớp Load_Type theo nhóm `by`: 'hourbin' (khung giờ theo config.HOUR_BIN_EDGES), 'WeekStatus' hoặc
     'Day_of_week'. Mỗi hàng cộng 1 (cột so_mau là số dòng của nhóm). Mô tả toàn năm, không dùng làm đặc trưng."""
-    edges = list(config.HOUR_BIN_EDGES)
-    if by == "hourbin":
-        labels = [f"{a:02d}-{b:02d}h" for a, b in zip(edges[:-1], edges[1:])]
-        group = pd.cut(df[HOUR_COL], bins=edges, right=False, labels=labels)
-    else:
-        group = df[by]
+    group = hour_bin(df[HOUR_COL]) if by == "hourbin" else df[by]
     share = pd.crosstab(group, df[config.TARGET_CLS], normalize="index")[config.LOAD_CLASSES]
     share["so_mau"] = pd.crosstab(group, df[config.TARGET_CLS]).sum(axis=1)
     return share.reset_index().rename(columns={share.index.name or "row_0": "nhom"})
+
+
+def hour_bin(hours: pd.Series) -> pd.Series:
+    """Khung giờ theo config.HOUR_BIN_EDGES, nhãn dạng '06-12h'."""
+    edges = list(config.HOUR_BIN_EDGES)
+    labels = [f"{a:02d}-{b:02d}h" for a, b in zip(edges[:-1], edges[1:])]
+    return pd.cut(hours, bins=edges, right=False, labels=labels)
+
+
+def class_share_by_month_hourbin(df: pd.DataFrame) -> pd.DataFrame:
+    """Tỉ lệ từng lớp theo (tháng, khung giờ). Mỗi hàng cộng 1. Dùng để xem lịch phụ tải đổi theo giai đoạn."""
+    keys = [df[MONTH_COL].rename("thang"), hour_bin(df[HOUR_COL]).astype(str).rename("khung_gio")]
+    counts = pd.crosstab(keys, df[config.TARGET_CLS]).reindex(columns=config.LOAD_CLASSES, fill_value=0)
+    total = counts.sum(axis=1)
+    share = counts.div(total, axis=0)
+    share["so_mau"] = total
+    return share.reset_index().rename_axis(columns=None)
 
 
 def save_clean(df: pd.DataFrame) -> None:
