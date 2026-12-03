@@ -1,0 +1,102 @@
+# Báo cáo — phần của Việt (bản viết để chép sang Google Docs)
+
+Gồm: Chương 3 (T011). Sau này thêm 4.1.4, 4.3, 4.4.3, 4.5 và Chương 6. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
+
+Trạng thái (30/11/2026): bản nháp đầy đủ của Chương 3. Bảng 3.1 chờ Huấn xác nhận; Hình 3.1 chưa vẽ.
+
+---
+
+# CHƯƠNG 3. THIẾT KẾ SƠ BỘ
+
+Chương này trình bày kế hoạch phân tích trước khi cài đặt. Kế hoạch gồm: quy trình phân tích, các bước tiền xử lý, các biểu đồ dự kiến, thuật toán và độ đo, cách chia tập dữ liệu. Mỗi lựa chọn đều kèm lý do. Kết quả thực hiện được trình bày ở Chương 4 và 5.
+
+## 3.1 Quy trình phân tích: CRISP-DM
+
+Nhóm làm theo quy trình CRISP-DM (Cross-Industry Standard Process for Data Mining), gồm sáu pha. Bảng dưới đây cho biết mỗi pha nằm ở chương nào trong báo cáo:
+
+| Pha CRISP-DM | Việc cụ thể trong đề tài | Trình bày ở |
+|---|---|---|
+| Hiểu nghiệp vụ | Bối cảnh điện lực và nhà máy thép, người dùng kết quả, ba câu hỏi phân tích | Chương 1 |
+| Hiểu dữ liệu | Nguồn, từ điển dữ liệu, thống kê mô tả, các hình khám phá | Chương 2, mục 4.2 |
+| Chuẩn bị dữ liệu | Kiểm chất lượng, kiểm rò rỉ, tạo đặc trưng, mã hóa, chuẩn hóa, giảm chiều, rời rạc hóa | Mục 4.1, phần rời rạc hóa ở 4.3 |
+| Mô hình hóa | Luật kết hợp, phân lớp, hồi quy, phân cụm | Mục 4.3 đến 4.5 |
+| Đánh giá | Ca kiểm thử, độ đo, phân tích lỗi, thử điều chỉnh | Chương 5 |
+| Triển khai | Chỉ dừng ở đề xuất cách dùng kết quả, vì đề không yêu cầu đưa vào vận hành | Chương 6 |
+
+**[Hình 3.1. Sơ đồ quy trình CRISP-DM áp dụng cho đề tài]**. Cần vẽ: sáu ô xếp vòng theo thứ tự trên, có mũi tên hai chiều giữa "Hiểu dữ liệu" và "Chuẩn bị dữ liệu", và mũi tên quay lại từ "Đánh giá" về "Hiểu nghiệp vụ". Ghi chú trên mũi tên quay lại: "phát hiện rò rỉ CO2 và công thức công suất, quay lại chỉnh tập đặc trưng".
+
+Nhóm chọn CRISP-DM vì ba lý do. Thứ nhất, đây là quy trình **lặp**: các pha không chạy một chiều, kết quả của pha sau có thể buộc quay lại pha trước. Điều này đã xảy ra trong đề tài. Ở pha hiểu dữ liệu, nhóm thấy CO2 gần như là một hàm của `Usage_kWh` (tương quan 0,988 [b_03]) và cột giờ trùng thông tin với `NSM`. Nhóm phải quay lại pha chuẩn bị dữ liệu để bỏ các cột này khỏi đặc trưng. Thứ hai, CRISP-DM bắt đầu từ câu hỏi nghiệp vụ, khớp với yêu cầu của đề: mọi phân tích phải trả lời được ba câu hỏi ở mục 1.3. Thứ ba, sáu pha tương ứng gần một-một với cấu trúc chương mà đề yêu cầu, nên dễ đối chiếu. So với KDD, CRISP-DM có thêm pha hiểu nghiệp vụ và pha triển khai. So với SEMMA, CRISP-DM không gắn với một công cụ cụ thể.
+
+## 3.2 Kế hoạch tiền xử lý
+
+Kế hoạch gồm năm bước theo thứ tự. Mỗi bước nêu việc làm và lý do.
+
+1. **Kiểm chất lượng.** Đếm giá trị thiếu, dòng trùng lặp, giá trị vô lý và ngoại lai. Giá trị vô lý gồm hệ số công suất ngoài khoảng 0 đến 100, `NSM` ngoài một ngày và đại lượng đo âm. Ngoại lai tính theo quy tắc 1,5 lần khoảng tứ phân vị (IQR). Kết quả ghi thành bảng trước và sau làm sạch [b_01, b_02]. Ngoại lai chỉ được **đánh dấu**, không xóa. Lý do: điện năng và công suất phản kháng lớn chính là lúc nhà máy chạy chế độ cực đại; xóa đi thì mất đúng lớp `Maximum_Load` mà bài toán cần nhận biết.
+2. **Kiểm rò rỉ thông tin.** Đề yêu cầu kiểm xem CO2 có gần như suy ra trực tiếp từ `Usage_kWh` hay không. Nhóm kiểm thêm hai điều: `Load_Type` có suy ra được từ `Usage_kWh` không, và `Usage_kWh` có suy ra được từ các đại lượng đo khác không [b_03]. Nguyên tắc: cột nào gần như là đáp án thì không dùng làm đầu vào. Vì vậy CO2 bị loại khỏi mọi bài toán. Phân lớp không dùng `Usage_kWh`; hồi quy không dùng `Load_Type`.
+3. **Tạo đặc trưng và mã hóa.** Tách giờ và tháng từ chuỗi ngày. Hai cột phân loại (loại ngày, thứ trong tuần) được mã hóa one-hot. Không đưa cột giờ vào mô hình vì nó bằng `NSM` chia 3600, chỉ dùng cho biểu đồ và luật kết hợp. Không đưa cột tháng vào mô hình vì tập kiểm tra là cuối năm, có những tháng mà tập huấn luyện chưa thấy.
+4. **Chuẩn hóa.** Dùng `StandardScaler` cho các mô hình dựa vào khoảng cách hoặc hệ số: k-NN, hồi quy logistic, hồi quy tuyến tính, k-means và PCA. Lý do: `NSM` lên tới 85.500, còn hệ số công suất chỉ từ 0 đến 100. Nếu không chuẩn hóa, `NSM` sẽ lấn át các cột còn lại. Bộ chuẩn hóa nằm trong pipeline của mô hình nên chỉ được khớp trên phần dữ liệu huấn luyện của từng lần kiểm định chéo.
+5. **Giảm chiều và rời rạc hóa.** PCA giữ ít nhất 95% phương sai (`PCA_VARIANCE`), khớp trên tập huấn luyện. Kết quả dùng để so sánh mô hình có và không giảm chiều (mục 4.4.3). Riêng luật kết hợp cần dữ liệu rời rạc: khung giờ chia theo 4 mốc 0, 6, 12, 18 và 24 giờ (`HOUR_BIN_EDGES`). Mức tiêu thụ và mức hệ số công suất chia 3 mức thấp, trung bình, cao theo **tam phân vị của tập huấn luyện**. Chia theo tam phân vị thì mỗi mức có khoảng một phần ba số mẫu, nên không mức nào quá hiếm để Apriori bỏ sót.
+
+## 3.3 Danh mục biểu đồ dự kiến
+
+Đề yêu cầu ít nhất 8 biểu đồ thuộc ít nhất 4 loại. Mỗi hình phải có tiêu đề, nhãn trục, đơn vị và một nhận xét. Bảng 3.1 liệt kê các hình dự kiến và câu hỏi mà mỗi hình phục vụ.
+
+**Bảng 3.1. Danh mục biểu đồ dự kiến** (lấy từ dàn ý báo cáo; **chờ Huấn xác nhận**, số hình có thể đổi)
+
+| Hình | Loại | Nội dung | Câu hỏi phục vụ | Mục |
+|---|---|---|---|---|
+| 4.1 | Kết quả mô hình | Phương sai tích lũy theo số thành phần PCA | Chuẩn bị dữ liệu | 4.1 |
+| 4.2 | Phân bố | Histogram hoặc hộp `Usage_kWh` theo `Load_Type` | Câu 2 | 4.2 |
+| 4.3 | So sánh nhóm | Hộp `Usage_kWh` theo thứ trong tuần | Câu 1 | 4.2 |
+| 4.4 | Thời gian | Heatmap giờ × thứ, tỉ lệ từng `Load_Type` | Câu 1 | 4.2 |
+| 4.5 | Thời gian | Đường phụ tải của một số ngày điển hình | Câu 1 | 4.2 |
+| 4.6 | Quan hệ | Tán xạ công suất phản kháng và điện năng | Câu 3 | 4.2 |
+| 4.7 | Quan hệ | Ma trận tương quan các thuộc tính số | Câu 3 | 4.2 |
+| 4.8 | Quan hệ | Tán xạ support và confidence của các luật | Câu 1 | 4.3 |
+| 4.9 | Kết quả mô hình | Ma trận nhầm lẫn của mô hình phân lớp tốt nhất | Câu 2 | 4.4 |
+| 4.10 | Kết quả mô hình | Độ quan trọng thuộc tính của cây quyết định | Câu 3 | 4.4 |
+| 4.11 | Kết quả mô hình | Đường khuỷu tay và silhouette theo k | Chọn tham số k-means | 4.5 |
+| 4.12 | Quan hệ | Các cụm trên hai thành phần chính đầu tiên | Câu 1, 2 | 4.5 |
+
+Danh mục có 12 hình thuộc 5 loại, vượt yêu cầu tối thiểu, nên còn dư nếu phải bỏ một hai hình. Ba câu hỏi đều có hình riêng.
+
+## 3.4 Thuật toán và độ đo, kèm lý do
+
+**Bảng 3.2. Thuật toán và độ đo**
+
+| Việc | Thuật toán | Độ đo | Lý do chọn |
+|---|---|---|---|
+| Luật kết hợp | Apriori, chỉ giữ luật có vế phải là `Load_Type` | support, confidence, lift | Chỉ có 15 mục và 28.032 giao dịch, Apriori chạy nhanh và dễ giải thích từng bước. FP-growth cho cùng kết quả nên không cần |
+| Phân lớp `Load_Type` | Cây quyết định, k-NN, hồi quy logistic | F1 macro (chính); accuracy, precision, recall, F1 từng lớp; ma trận nhầm lẫn | Ba họ khác nhau: luật nếu–thì, khoảng cách, tuyến tính. Cây cho luật đọc được |
+| Hồi quy `Usage_kWh` | Hồi quy tuyến tính, cây hồi quy | RMSE (chính); MAE, R² | Một mốc tuyến tính và một mô hình bắt được quan hệ phi tuyến |
+| Phân cụm | k-means trên đặc trưng số đã chuẩn hóa | Inertia (khuỷu tay), silhouette | Đơn giản, chạy nhanh. Đối chiếu cụm với `Load_Type` cho biết cấu trúc tự nhiên của dữ liệu có khớp với nhãn không |
+| Giảm chiều | PCA giữ 95% phương sai | Tỉ lệ phương sai giải thích; độ đo của mô hình trước và sau | Bỏ phần trùng thông tin giữa các cột tương quan mạnh; kiểm xem giảm chiều có làm mô hình kém đi không |
+
+**Lý do chọn độ đo chính.** Lớp `Light_Load` chiếm 51,6% số mẫu, nên một mô hình luôn đoán "nhẹ" đã đạt accuracy khoảng một nửa. Accuracy vì vậy dễ đánh lừa. F1 macro tính F1 cho từng lớp rồi lấy trung bình không trọng số. Như vậy lớp `Maximum_Load` (20,8% số mẫu, quan trọng nhất với bên điện lực) được tính ngang với lớp lớn nhất. Nhóm vẫn báo chỉ số của từng lớp để thấy mô hình yếu ở lớp nào. Với hồi quy, RMSE có cùng đơn vị kWh với đích nên dễ hiểu. RMSE cũng phạt nặng các sai số lớn, mà sai số lớn rơi vào lúc phụ tải cao, đúng thời điểm cần dự báo đúng. MAE và R² được báo kèm để so sánh.
+
+**Lý do chọn độ đo cho luật kết hợp.** Support cho biết luật phổ biến đến đâu, confidence cho biết luật đúng đến đâu. Lift so confidence với tỉ lệ nền của lớp ở vế phải. Lift lớn hơn 1 nghĩa là vế trái thực sự làm tăng khả năng của lớp đó, không chỉ do lớp ấy vốn đã phổ biến. Lift quan trọng vì `Light_Load` chiếm hơn một nửa dữ liệu: một luật dẫn tới `Light_Load` với confidence 0,6 thật ra gần như không thêm thông tin. Ngưỡng ban đầu là support 0,05, confidence 0,6, lift 1 (`MIN_SUPPORT`, `MIN_CONFIDENCE`, `MIN_LIFT`). Ngưỡng được chỉnh nếu ra quá nhiều hoặc quá ít luật. Đề yêu cầu diễn giải ít nhất 5 luật.
+
+**Lý do chọn tham số k-means.** Thử k từ 2 đến 10 (`KMEANS_K_MIN`, `KMEANS_K_MAX`), mỗi k khởi tạo 10 lần (`N_KMEANS_INIT`) với hạt giống cố định. Chọn k ở chỗ đường inertia gãy (khuỷu tay) và đối chiếu với silhouette cao. Hai tiêu chí bổ sung cho nhau: inertia luôn giảm khi tăng k, còn silhouette phạt việc chia quá nhỏ. Tài liệu chương phân cụm của học phần nhóm chưa có (**UNKNOWN**), nên cách chọn tham số này dựa trên cách làm phổ biến và được ghi rõ để kiểm lại.
+
+**Chọn tham số của các mô hình phân lớp và hồi quy.** Mỗi mô hình có một lưới tham số trong `src/config.py`: độ sâu của cây, số láng giềng của k-NN, hệ số điều chuẩn C của hồi quy logistic. Tham số được chọn bằng tìm kiếm lưới với kiểm định chéo trên tập huấn luyện, và mô hình tốt nhất cũng được chọn theo F1 macro kiểm định chéo. Không dùng tập kiểm tra để chọn tham số hay mô hình. Tập kiểm tra chỉ dùng để báo kết quả, gồm cả kết quả của các điều chỉnh đã thử ở mục 5.3.4.
+
+## 3.5 Chiến lược chia tập
+
+Dữ liệu là chuỗi thời gian 15 phút: hai mốc liền kề gần như giống nhau. Nếu chia ngẫu nhiên, một mốc nằm ở tập huấn luyện còn mốc ngay sau nó nằm ở tập kiểm tra. Khi đó mô hình chỉ cần "nhớ" mốc bên cạnh, và điểm số cao giả, không phản ánh khả năng dự báo thời điểm chưa thấy. Vì vậy nhóm **chia theo thời gian**, theo thứ tự dòng của tệp (`SPLIT_MODE`, `TEST_FRACTION`):
+
+- **Tập huấn luyện:** 80% đầu năm, 28.032 dòng, đến hết ngày 19/10/2018.
+- **Tập kiểm tra:** 20% cuối năm, 7.008 dòng, từ ngày 20/10/2018.
+
+Chia theo thứ tự dòng thay vì theo chuỗi ngày vì trong tệp gốc, mốc 00:00 của mỗi ngày nằm ở cuối khối 96 dòng của ngày đó (mục 4.1.1).
+
+Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra:
+
+1. **Mọi phép khớp chỉ dùng tập huấn luyện**, rồi áp sang tập kiểm tra. Các phép khớp gồm chuẩn hóa, PCA, xếp hạng thuộc tính, tam phân vị để rời rạc hóa và chọn tham số. Chẳng hạn ngưỡng "tiêu thụ cao" tính từ tập huấn luyện, không nhìn tập kiểm tra.
+2. **Kiểm định chéo 5 lần** (`CV_FOLDS`) chỉ chạy trong tập huấn luyện để chọn tham số. Với phân lớp, kiểm định chéo là phân tầng: mỗi lần giữ tỉ lệ ba lớp gần giống toàn tập. Với hồi quy, đích là số liên tục nên dùng kiểm định chéo thường. Thứ tự dòng không bị xáo trộn, nên mỗi phần gần với một đoạn thời gian liền nhau.
+3. **Cố định ngẫu nhiên** bằng một hạt giống chung (`SEED = 4759`) cho mọi `random_state`, để chạy lại `python run_all.py` ra đúng các con số.
+
+**Hạn chế đã biết.**
+
+1. **Tập kiểm tra là cuối năm** (từ 20/10 đến 31/12). Tập huấn luyện có tháng 1 và 2 nhưng phần lớn là tháng 3 đến 10, nên mô hình chủ yếu học lịch phụ tải của các tháng này. Vì vậy kết quả trên tập kiểm tra có thể thấp hơn trường hợp chia ngẫu nhiên. Đổi lại, con số đó gần với cách dùng thật: học từ quá khứ để nhận biết tương lai.
+2. **Tỉ lệ lớp chỉ gần nhau trên tổng thể.** `Light_Load` chiếm 51,3% ở tập huấn luyện và 52,9% ở tập kiểm tra. Nhưng chia theo khung giờ thì hai tập lệch nhiều: ở tập kiểm tra, buổi chiều ít phụ tải cực đại hơn hẳn còn buổi tối nhiều hơn hẳn so với tập huấn luyện, vì giờ cao điểm đổi theo mùa. Mô hình học "buổi chiều thường là cực đại" từ tập huấn luyện sẽ sai ở các giờ này.
+3. **Kiểm định chéo không đi theo chiều thời gian.** Các lần chia không xáo trộn nhưng cũng không chỉ học từ quá khứ: trong bốn trên năm lần, một phần dữ liệu huấn luyện nằm sau phần dùng để đánh giá (lần đầu, đánh giá tháng 1 và 2, học hoàn toàn từ các tháng sau). Ngoài ra bốn trên năm phần đánh giá thuộc tháng 3 đến 10, chỉ phần đầu có lịch mùa lạnh giống tập kiểm tra, nên điểm trung bình chưa phản ánh đủ sự đổi mùa. Vì vậy điểm kiểm định chéo có thể cao hơn điểm trên tập kiểm tra; nhóm dùng nó để so các mô hình với nhau, còn kết quả cuối là điểm trên tập kiểm tra.
