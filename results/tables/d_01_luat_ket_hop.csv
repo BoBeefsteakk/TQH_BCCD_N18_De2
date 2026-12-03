@@ -1,0 +1,53 @@
+ve_trai,ve_phai,so_muc_ve_trai,support,confidence,lift
+Khung_gio=12-18h & Muc_HSCS_tre=trung_binh & Muc_tieu_thu=cao,Load_Type=Maximum_Load,3,0.0819777397260274,0.7853725222146275,3.7594881391257577
+Khung_gio=12-18h & Muc_HSCS_tre=trung_binh,Load_Type=Maximum_Load,2,0.08433219178082192,0.7794263105835806,3.7310243064000908
+Khung_gio=12-18h & Muc_HSCS_tre=trung_binh & Muc_tieu_thu=cao & WeekStatus=Weekday,Load_Type=Maximum_Load,4,0.078125,0.7785282616423747,3.726725449173334
+Khung_gio=12-18h & Muc_HSCS_tre=trung_binh & WeekStatus=Weekday,Load_Type=Maximum_Load,3,0.07951626712328767,0.772081745756841,3.6958667173934026
+Khung_gio=12-18h & Muc_tieu_thu=cao,Load_Type=Maximum_Load,2,0.10573630136986302,0.7458480120785103,3.5702888447036885
+Khung_gio=12-18h & Muc_tieu_thu=cao & WeekStatus=Weekday,Load_Type=Maximum_Load,3,0.0963898401826484,0.7390590809628009,3.537791010510457
+Muc_HSCS_tre=cao & Muc_tieu_thu=trung_binh & WeekStatus=Weekday,Load_Type=Medium_Load,3,0.08194206621004566,0.8599775365031823,3.087460335970442
+Khung_gio=18-24h & Muc_HSCS_tre=cao & WeekStatus=Weekday,Load_Type=Medium_Load,3,0.0746646689497717,0.83220675944334,2.987758693739204
+Khung_gio=18-24h & Muc_HSCS_tre=cao & Muc_tieu_thu=trung_binh,Load_Type=Medium_Load,3,0.06328481735159817,0.8255002326663564,2.9636811631792144
+Khung_gio=18-24h & Muc_tieu_thu=trung_binh & WeekStatus=Weekday,Load_Type=Medium_Load,3,0.06724457762557078,0.7834580216126351,2.8127427333306083
+Khung_gio=18-24h & Muc_tieu_thu=cao & WeekStatus=Weekday,Load_Type=Medium_Load,3,0.05379566210045662,0.7797311271975181,2.799362571414041
+Khung_gio=18-24h & Muc_tieu_thu=cao,Load_Type=Medium_Load,2,0.05504423515981735,0.7711144427786107,2.768427261778947
+Khung_gio=18-24h & WeekStatus=Weekday,Load_Type=Medium_Load,2,0.1309931506849315,0.7285714285714285,2.6156908665105387
+Khung_gio=18-24h & Muc_tieu_thu=trung_binh,Load_Type=Medium_Load,2,0.08194206621004566,0.7250631313131313,2.603095504222553
+Khung_gio=18-24h & Muc_HSCS_tre=cao,Load_Type=Medium_Load,2,0.09995719178082192,0.710806697108067,2.5519125683060113
+Muc_HSCS_tre=cao & WeekStatus=Weekday,Load_Type=Medium_Load,2,0.12446489726027397,0.6644448676442583,2.3854660002310255
+Muc_HSCS_tre=cao & Muc_tieu_thu=trung_binh,Load_Type=Medium_Load,2,0.11044520547945205,0.6542688081149619,2.3489322783143716
+Khung_gio=18-24h,Load_Type=Medium_Load,1,0.16145833333333334,0.6458333333333334,2.3186475409836067
+Khung_gio=00-06h,Load_Type=Light_Load,1,0.25,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_HSCS_tre=thap,Load_Type=Light_Load,2,0.20123430365296804,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_HSCS_tre=thap & Muc_tieu_thu=thap,Load_Type=Light_Load,3,0.15468036529680365,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_HSCS_tre=thap & Muc_tieu_thu=thap & WeekStatus=Weekday,Load_Type=Light_Load,4,0.10812642694063927,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_HSCS_tre=thap & WeekStatus=Weekday,Load_Type=Light_Load,3,0.14454908675799086,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_HSCS_tre=thap & WeekStatus=Weekend,Load_Type=Light_Load,3,0.05668521689497717,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_tieu_thu=thap,Load_Type=Light_Load,2,0.1649900114155251,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_tieu_thu=thap & WeekStatus=Weekday,Load_Type=Light_Load,3,0.11401255707762557,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_tieu_thu=thap & WeekStatus=Weekend,Load_Type=Light_Load,3,0.05097745433789954,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_tieu_thu=trung_binh,Load_Type=Light_Load,2,0.0782320205479452,1.0,1.9510022271714922
+Khung_gio=00-06h & Muc_tieu_thu=trung_binh & WeekStatus=Weekday,Load_Type=Light_Load,3,0.06093036529680365,1.0,1.9510022271714922
+Khung_gio=00-06h & WeekStatus=Weekday,Load_Type=Light_Load,2,0.1797945205479452,1.0,1.9510022271714922
+Khung_gio=00-06h & WeekStatus=Weekend,Load_Type=Light_Load,2,0.0702054794520548,1.0,1.9510022271714922
+Khung_gio=06-12h & Muc_HSCS_tre=thap & Muc_tieu_thu=thap,Load_Type=Light_Load,3,0.060751997716894976,1.0,1.9510022271714922
+Khung_gio=06-12h & Muc_tieu_thu=thap,Load_Type=Light_Load,2,0.07591324200913242,1.0,1.9510022271714922
+Khung_gio=06-12h & Muc_HSCS_tre=thap,Load_Type=Light_Load,2,0.08508133561643835,0.9991621281943862,1.9493675374126556
+Khung_gio=06-12h & Muc_HSCS_tre=thap & WeekStatus=Weekday,Load_Type=Light_Load,3,0.05771974885844749,0.9987654320987654,1.9485935824465892
+Muc_HSCS_tre=thap & Muc_tieu_thu=thap & WeekStatus=Weekday,Load_Type=Light_Load,3,0.15617865296803654,0.9694419840566874,1.8913834700081473
+Muc_HSCS_tre=thap & Muc_tieu_thu=thap,Load_Type=Light_Load,2,0.2338755707762557,0.9658220388921627,1.8843209489299209
+Muc_HSCS_tre=thap & WeekStatus=Weekend,Load_Type=Light_Load,2,0.09417808219178082,0.9603492178974172,1.8736434629802616
+Muc_HSCS_tre=thap & Muc_tieu_thu=thap & WeekStatus=Weekend,Load_Type=Light_Load,3,0.07769691780821918,0.9586267605633803,1.8702829448853475
+Muc_tieu_thu=thap & WeekStatus=Weekday,Load_Type=Light_Load,2,0.1794021118721461,0.9444131455399061,1.8425521503183913
+Muc_HSCS_tre=thap,Load_Type=Light_Load,1,0.3126070205479452,0.9373194994117018,1.8287124309234983
+Muc_HSCS_tre=thap & WeekStatus=Weekday,Load_Type=Light_Load,2,0.2184289383561644,0.9277272727272727,1.8099979752986435
+Muc_tieu_thu=thap,Load_Type=Light_Load,1,0.3098244863013699,0.9217788155381023,1.7983925220743375
+Muc_tieu_thu=thap & WeekStatus=Weekend,Load_Type=Light_Load,2,0.13042237442922375,0.8923602636075177,1.740996861737607
+Muc_HSCS_tre=thap & Muc_tieu_thu=trung_binh,Load_Type=Light_Load,2,0.07687642694063927,0.8599361532322426,1.6777373501813908
+Muc_HSCS_tre=thap & Muc_tieu_thu=trung_binh & WeekStatus=Weekday,Load_Type=Light_Load,3,0.06050228310502283,0.8346456692913385,1.6283955596864421
+Khung_gio=06-12h & Muc_tieu_thu=trung_binh,Load_Type=Light_Load,2,0.050156963470319636,0.8241500586166471,1.6079185998845944
+Muc_HSCS_tre=cao & Muc_tieu_thu=thap,Load_Type=Light_Load,2,0.06667380136986302,0.797695262483995,1.5563052337104224
+Muc_HSCS_tre=trung_binh & Muc_tieu_thu=trung_binh,Load_Type=Light_Load,2,0.05743436073059361,0.7919331037875061,1.545063249260257
+Khung_gio=06-12h & WeekStatus=Weekend,Load_Type=Light_Load,2,0.05254708904109589,0.7484756097560976,1.4602775816176872
+WeekStatus=Weekend,Load_Type=Light_Load,1,0.1909246575342466,0.6798780487804879,1.32644358737574
+Khung_gio=06-12h,Load_Type=Light_Load,1,0.15425228310502284,0.6170091324200914,1.2037861915367485

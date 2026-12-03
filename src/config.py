@@ -141,3 +141,7 @@ TBL_CLS_ERR_MONTH = "g_10_loi_phan_lop_theo_thang.csv"
 TBL_CLS_SHARE_HOURBIN = "g_11_ti_le_lop_that_va_doan_theo_khung_gio.csv"
 TBL_CLS_CONF_HOURBIN = "g_12_cap_nham_lan_theo_khung_gio.csv"
 TBL_CLS_FOLDS = "g_13_diem_tung_fold.csv"
+# Khối D (T005, Việt): luật khai phá trên train; kiểm lại cùng luật trên test bằng ngưỡng tam phân vị của train
+TBL_ASSOC_RULES = "d_01_luat_ket_hop.csv"
+TBL_CORRELATION = "d_02_tuong_quan.csv"
+TBL_ASSOC_RULES_TEST = "d_03_luat_tren_tap_kiem_tra.csv"

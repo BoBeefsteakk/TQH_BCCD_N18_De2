@@ -1,6 +1,6 @@
 """Chạy lại từ dữ liệu gốc đến kết quả (chủ: Phi). Các stage: B (dữ liệu), E+G (mô hình, đánh giá).
 
-Các khối C, D, F (biểu đồ, luật kết hợp, phân cụm) và giảm chiều do Huấn và Việt nối thêm khi xong.
+Khối D và giảm chiều đã nối (T005, T006). Khối C, F (biểu đồ, phân cụm) và T010 nối thêm khi xong.
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 
-from src import config, data_prep, evaluate, models, reduce
+from src import assoc, config, data_prep, evaluate, models, reduce
 
 
 def _save(df: pd.DataFrame, name: str) -> None:
@@ -118,6 +118,45 @@ def stage_reduce(clean: pd.DataFrame) -> None:
     _save(pd.concat(ranks, ignore_index=True), config.TBL_FEATURE_RANK)
 
 
+def _transactions_with_train_cuts(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+    """Bảng giao dịch của test, cùng dạng assoc.discretize nhưng mức tiêu thụ và mức hệ số công suất cắt theo
+    tam phân vị của TRAIN (không tính lại trên test)."""
+    levels = list(config.DISCRETIZE_LEVELS)
+    items = pd.DataFrame(index=test.index)
+    items["Khung_gio"] = pd.cut(test[assoc.HOUR_COL], bins=list(config.HOUR_BIN_EDGES), right=False,
+                                labels=assoc.hour_bin_labels())
+    for name, col in assoc.LEVEL_COLS.items():
+        _, edges = pd.qcut(train[col], q=len(levels), retbins=True)
+        edges[0], edges[-1] = -float("inf"), float("inf")
+        items[name] = pd.cut(test[col], bins=edges, labels=levels)
+    items["WeekStatus"] = test["WeekStatus"]
+    items[config.TARGET_CLS] = test[config.TARGET_CLS]
+    return pd.get_dummies(items.astype(str), prefix_sep=assoc.SEP).astype(bool)
+
+
+def _rules_on(transactions: pd.DataFrame, rules: pd.DataFrame) -> pd.DataFrame:
+    """Support, confidence, lift của từng luật (vế trái, vế phải giữ nguyên) tính lại trên một bảng giao dịch."""
+    rows = []
+    for r in rules.itertuples(index=False):
+        lhs = r.ve_trai.split(assoc.JOIN)
+        have = transactions.reindex(columns=lhs, fill_value=False).all(axis=1)
+        rhs = transactions.get(r.ve_phai, pd.Series(False, index=transactions.index))
+        conf = rhs[have].mean() if have.any() else float("nan")
+        rows.append({"ve_trai": r.ve_trai, "ve_phai": r.ve_phai, "support_train": r.support,
+                     "confidence_train": r.confidence, "lift_train": r.lift, "so_mau_ve_trai_test": int(have.sum()),
+                     "support_test": (have & rhs).mean(), "confidence_test": conf, "lift_test": conf / rhs.mean()})
+    return pd.DataFrame(rows)
+
+
+def stage_assoc(clean: pd.DataFrame) -> None:
+    """Khối D (T005, Việt): rời rạc hóa và Apriori trên train, bảng tương quan trên train, kiểm luật trên test."""
+    train, test = data_prep.time_split(clean)
+    rules = assoc.mine_rules(assoc.discretize(train))
+    _save(rules, config.TBL_ASSOC_RULES)
+    _save(assoc.correlation_table(train), config.TBL_CORRELATION)
+    _save(_rules_on(_transactions_with_train_cuts(train, test), rules), config.TBL_ASSOC_RULES_TEST)
+
+
 def stage_adjust(clean: pd.DataFrame) -> None:
     """Thử điều chỉnh phân lớp (cây quyết định): trọng số lớp, đặc trưng trễ, cả hai. Báo trước/sau trên cùng test."""
     lagged = data_prep.add_lag_features(clean)
@@ -144,6 +183,7 @@ def main() -> int:
     clean = stage_b()
     stage_models(clean)
     stage_reduce(clean)
+    stage_assoc(clean)
     stage_adjust(clean)
     print(f"Xong. Bảng ở {config.TABLE_DIR}")
     return 0
