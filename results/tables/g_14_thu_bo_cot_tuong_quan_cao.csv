@@ -1,0 +1,10 @@
+bien_the,mo_hinh,so_cot,tham_so_tot_nhat,f1_macro_cv,f1_macro_test
+giu_du,decision_tree,14,{'max_depth': 10},0.8666145737728131,0.6572449926167154
+giu_du,knn,14,{'model__n_neighbors': 11},0.8090370860145593,0.6466676808513087
+giu_du,logistic_regression,14,{'model__C': 0.1},0.7281969944993059,0.6018516269780726
+bo_Leading_Current_Reactive_Power_kVarh,decision_tree,13,{'max_depth': 10},0.8719616121432641,0.6557764492635485
+bo_Leading_Current_Reactive_Power_kVarh,knn,13,{'model__n_neighbors': 11},0.8142891653192385,0.6480868344462293
+bo_Leading_Current_Reactive_Power_kVarh,logistic_regression,13,{'model__C': 0.1},0.7198592947672757,0.6011417101184034
+bo_Leading_Current_Power_Factor,decision_tree,13,{'max_depth': 10},0.8545138194929589,0.652845424181392
+bo_Leading_Current_Power_Factor,knn,13,{'model__n_neighbors': 11},0.7952036296155567,0.6376797476949324
+bo_Leading_Current_Power_Factor,logistic_regression,13,{'model__C': 1.0},0.7293049294468892,0.5878324248765298

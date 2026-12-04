@@ -142,6 +142,11 @@ TBL_CLS_ERR_MONTH = "g_10_loi_phan_lop_theo_thang.csv"
 TBL_CLS_SHARE_HOURBIN = "g_11_ti_le_lop_that_va_doan_theo_khung_gio.csv"
 TBL_CLS_CONF_HOURBIN = "g_12_cap_nham_lan_theo_khung_gio.csv"
 TBL_CLS_FOLDS = "g_13_diem_tung_fold.csv"
+# Cặp cột tương quan cao: |r| >= ngưỡng thì gắn cờ, phải giải thích giữ hay bỏ (không tự xóa). Chốt 04/12: giữ cả hai
+# cột phía sớm, lý do là thử nghiệm bỏ từng cột ở bảng g_14 (so F1 kiểm định chéo, không chọn theo tập kiểm tra).
+CORR_FLAG_THRESHOLD = 0.9
+CORR_HIGH_PAIR = ["Leading_Current_Reactive_Power_kVarh", "Leading_Current_Power_Factor"]
+TBL_CLS_DROP_CORR = "g_14_thu_bo_cot_tuong_quan_cao.csv"
 # Khối D (T005, Việt): luật khai phá trên train; kiểm lại cùng luật trên test bằng ngưỡng tam phân vị của train
 TBL_ASSOC_RULES = "d_01_luat_ket_hop.csv"
 TBL_CORRELATION = "d_02_tuong_quan.csv"

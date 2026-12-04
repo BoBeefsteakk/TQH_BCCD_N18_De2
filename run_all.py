@@ -9,7 +9,9 @@ import sys
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 
-from src import assoc, config, data_prep, evaluate, models, reduce
+from sklearn.metrics import f1_score
+
+from src import assoc, config, data_prep, evaluate, models, reduce, viz
 
 
 def _save(df: pd.DataFrame, name: str) -> None:
@@ -180,12 +182,38 @@ def stage_adjust(clean: pd.DataFrame) -> None:
     _save(pd.DataFrame(rows), config.TBL_CLS_ADJUST)
 
 
+def stage_drop_corr(clean: pd.DataFrame) -> None:
+    """Thử bỏ từng cột của cặp tương quan cao (config.CORR_HIGH_PAIR) cho cả ba mô hình phân lớp."""
+    train, test = data_prep.time_split(clean)
+    x_tr, x_te = data_prep.make_features(train, test, "cls")
+
+    def macro(y, p):
+        return f1_score(y, p, average="macro")
+
+    _save(models.drop_column_trials(x_tr, train[config.TARGET_CLS], x_te, test[config.TARGET_CLS],
+                                    config.CORR_HIGH_PAIR, macro), config.TBL_CLS_DROP_CORR)
+
+
+def stage_figures(clean: pd.DataFrame) -> None:
+    """Khối C (T004): hình khám phá c_01 đến c_06 trên dữ liệu sạch cả năm."""
+    paths = [viz.plot_distribution(clean, config.TARGET_REG, by=config.TARGET_CLS),
+             viz.plot_distribution(clean, config.TARGET_REG, by="Day_of_week"),
+             viz.plot_heatmap_hour_weekday(clean),
+             viz.plot_scatter(clean, "Lagging_Current_Reactive.Power_kVarh", config.TARGET_REG, hue=config.TARGET_CLS),
+             viz.plot_scatter(clean, "Leading_Current_Reactive_Power_kVarh", config.TARGET_REG, hue=config.TARGET_CLS),
+             viz.plot_corr_matrix(clean)]
+    for p in paths:
+        print("  hình", p.name)
+
+
 def main() -> int:
     clean = stage_b()
+    stage_figures(clean)
     stage_models(clean)
     stage_reduce(clean)
     stage_assoc(clean)
     stage_adjust(clean)
+    stage_drop_corr(clean)
     print(f"Xong. Bảng ở {config.TABLE_DIR}")
     return 0
 
