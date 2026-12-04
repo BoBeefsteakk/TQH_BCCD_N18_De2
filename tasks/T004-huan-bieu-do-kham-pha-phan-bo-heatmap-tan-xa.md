@@ -4,7 +4,7 @@ title: Biểu đồ khám phá (phân bố, heatmap, tán xạ, tương quan)
 phase: P2
 checklist: 3.1,3.2
 owner: huan
-status: review
+status: done
 due: 04/12/2026
 files: src/viz.py,notebooks/huan_eda.ipynb
 depends: T002

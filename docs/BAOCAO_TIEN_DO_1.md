@@ -10,12 +10,12 @@ Phạm vi: khối B, C, D (mã chấm 2.1 đến 4.1). Mốc nội bộ: 04/12/2
 | 2.1 | Từ điển dữ liệu, thống kê mô tả, phân loại thuộc tính | Huấn | Xong | `docs/DATA_DICTIONARY.md` (T003) |
 | 2.2 | Làm sạch, kiểm rò rỉ | Phi | Xong | b_01, b_02, b_03 (T002) |
 | 2.3 | Mã hóa, chuẩn hóa, giảm chiều, lưu dữ liệu sạch | Phi, Việt | Xong | `data/clean/steel_clean.csv`; b_04, b_05 (T002, T006) |
-| 3.1 | Biểu đồ phân bố, so sánh nhóm, theo thời gian | Huấn | **Đang làm, trễ hạn** | T004, chưa có hình trong `results/figures/` |
-| 3.2 | Biểu đồ quan hệ, tương quan, trực quan luật | Huấn, Việt | **Đang làm, trễ hạn** | T004; số liệu tương quan và luật đã có (d_01 đến d_03) |
+| 3.1 | Biểu đồ phân bố, so sánh nhóm, theo thời gian | Huấn | Xong | c_01, c_02, c_03 (T004) |
+| 3.2 | Biểu đồ quan hệ, tương quan, trực quan luật | Huấn, Việt | Xong phần quan hệ, tương quan; chưa có hình luật | c_04, c_05, c_06 (T004); luật ở dạng bảng d_01 đến d_03 |
 | 4.1 | Luật kết hợp, diễn giải ít nhất 5 luật, tương quan | Việt | Xong | `src/assoc.py`; d_01, d_02, d_03 (T005) |
 | 1.1 | Quy trình CRISP-DM và thiết kế sơ bộ (Chương 3) | Việt | Xong (bản nháp) | `docs/BAOCAO_NHAP_VIET.md` (T011) |
 
-Tổng: 7 trên 14 task đã xong. Có 63 kiểm thử tự động, tất cả đạt.
+Tổng: 8 trên 14 task đã xong. Có 70 kiểm thử tự động, tất cả đạt.
 
 ## 2. Khối B: dữ liệu và tiền xử lý
 
@@ -67,7 +67,18 @@ Nhận xét. Ban đêm nhà máy luôn ở chế độ nhẹ, đúng ở cả ha
 
 ## 4. Khối C: trực quan hóa
 
-Chưa có hình. T004 (hạn nội bộ 04/12) đang trễ. Bốn hình cần có: phân bố `Usage_kWh` theo `Load_Type`; heatmap giờ × thứ; tán xạ công suất phản kháng và điện năng; ma trận tương quan. Mỗi hình có tiêu đề, nhãn trục, đơn vị và một nhận xét. Số liệu cho các hình đã có sẵn trong các bảng ở mục 2 và 3. Hạn mới: [Phi điền sau khi thống nhất với người phụ trách].
+**Đã có 6 hình** (T004) trong `results/figures/`, mỗi hình có tiêu đề, nhãn trục, đơn vị và nhận xét trong `docs/trace_huan.md`.
+
+| Hình | Loại | Nhận xét chính |
+|---|---|---|
+| c_01 Phân bố `Usage_kWh` theo `Load_Type` | Histogram, boxplot | Trung vị Light 3,31 kWh, Medium 34,44 kWh, Maximum 56,63 kWh; Light có nhiều ngoại lai cao |
+| c_02 `Usage_kWh` theo thứ | Boxplot, đường trung bình | Thứ 2 đến thứ 6 trung bình 32,25 đến 35,11 kWh; thứ 7 là 15,92, Chủ nhật 7,55 |
+| c_03 Heatmap giờ × thứ | Heatmap 4 ô (kWh và tỉ lệ từng lớp) | Ngày thường, 11h có 95,0% là Maximum, 21h có 95,0% là Medium; ban đêm luôn Light |
+| c_04 Công suất phản kháng trễ và điện năng | Tán xạ theo lớp | Tương quan dương mạnh, r = 0,896 |
+| c_05 Công suất phản kháng sớm và điện năng | Tán xạ theo lớp | Tương quan âm yếu, r = −0,325; phần lớn giá trị bằng 0 |
+| c_06 Ma trận tương quan | Heatmap | Cặp mạnh: `Usage_kWh` và CO2 (0,99), `NSM` và giờ (1,00), công suất phản kháng sớm và hệ số công suất sớm (−0,94) |
+
+Heatmap c_03 lấy trung bình cả năm nên không thấy lịch đổi theo giai đoạn ở mục 2 [b_08]. Còn thiếu: hình trực quan luật kết hợp và các hình kết quả mô hình (T009, hạn 18/12). Sau T009 nhóm sẽ đủ yêu cầu ít nhất 8 hình thuộc 4 loại.
 
 ## 5. Phần đã làm trước kế hoạch (khối E, G)
 
@@ -77,7 +88,7 @@ Chưa có hình. T004 (hạn nội bộ 04/12) đang trễ. Bốn hình cần c�
 
 | Vấn đề | Ảnh hưởng | Cách xử lý |
 |---|---|---|
-| Khối C chưa có hình | Thiếu mã chấm 3.1, 3.2 trong tiến độ 1; chậm T014 | Đặt hạn mới, theo dõi hằng ngày |
+| Khối C mới có 6 hình, 3 loại | Chưa đủ 8 hình, 4 loại theo đề | Bổ sung hình mô hình và hình luật trong T009 |
 | Lịch phụ tải đổi theo giai đoạn | Luật và mô hình học từ phần đầu năm yếu đi ở cuối năm | Nêu rõ trong báo cáo, đánh giá theo từng giai đoạn |
 | Ngày giao đề và hạn nộp chính thức chưa rõ | Lịch đang do nhóm tự đặt | Hỏi giảng viên |
 
@@ -85,6 +96,6 @@ Chưa có hình. T004 (hạn nội bộ 04/12) đang trễ. Bốn hình cần c�
 
 | Việc | Người |
 |---|---|
-| Hoàn tất khối C (T004) | Huấn |
+| Hình kết quả mô hình và bảng ca kiểm thử (T009, hạn 18/12) | Huấn |
 | Phân cụm k-means (T008); so sánh có và không giảm chiều (T010) | Việt |
-| Chốt mục 4.4; nối bảng T010 vào `run_all.py` | Phi |
+| Chốt mục 4.4; nối hình c_01 đến c_06 và bảng T010 vào `run_all.py` | Phi |
