@@ -63,7 +63,7 @@ Tỉ lệ cả năm che một khác biệt theo giai đoạn [b_08]: từ tháng
 
 Nhận xét. Ban đêm nhà máy luôn ở chế độ nhẹ, đúng ở cả hai tập. Các luật về chế độ cực đại và trung bình đúng mạnh trên giai đoạn huấn luyện nhưng yếu đi ở cuối năm: cả 6 luật dẫn tới Maximum và 10 trong 12 luật dẫn tới Medium có confidence dưới 0,6 trên tập kiểm tra, còn 34 luật dẫn tới Light đều giữ được. Nguyên nhân là lịch cực đại đổi theo mùa như ở mục 2. Cuối tuần nghiêng về chế độ nhẹ, nhưng yếu hơn tác động của khung giờ (lift 1,33).
 
-**Tương quan** [d_02]. Ba cặp tương quan mạnh nhất: `NSM` và giờ (0,999; đã bỏ giờ khỏi mô hình), `Usage_kWh` và CO2 (0,987; đã loại CO2), công suất phản kháng sớm và hệ số công suất sớm (−0,939). Cặp thứ ba đang được cân nhắc giữ hay bỏ một cột.
+**Tương quan** [d_02]. Ba cặp tương quan mạnh nhất: `NSM` và giờ (0,999; đã bỏ giờ khỏi mô hình), `Usage_kWh` và CO2 (0,987; đã loại CO2), công suất phản kháng sớm và hệ số công suất sớm (−0,939). Nhóm gắn cờ mọi cặp có |r| từ 0,9 trở lên và phải giải thích giữ hay bỏ. Cặp thứ ba được giữ cả hai cột: khi tune lại cả ba mô hình [g_14], bỏ công suất phản kháng sớm làm F1 macro kiểm định chéo đổi không quá 0,008, còn bỏ hệ số công suất sớm làm điểm giảm (cây quyết định từ 0,867 xuống 0,855). Lựa chọn dựa trên kiểm định chéo, không dựa trên tập kiểm tra.
 
 ## 4. Khối C: trực quan hóa
 
