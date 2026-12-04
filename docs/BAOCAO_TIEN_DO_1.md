@@ -19,7 +19,7 @@ Tổng: 7 trên 14 task đã xong. Có 63 kiểm thử tự động, tất cả 
 
 ## 2. Khối B: dữ liệu và tiền xử lý
 
-**Từ điển và thống kê mô tả** (T003). Dữ liệu có 35.040 bản ghi 15 phút của năm 2018, 11 cột: 1 cột thời gian, 7 cột số, 3 cột phân loại. Điện năng `Usage_kWh` lệch phải mạnh: trung bình 27,39 kWh nhưng trung vị chỉ 4,57 kWh, nghĩa là phần lớn thời gian nhà máy chạy tải nền thấp. Công suất phản kháng sớm bằng 0 ở 67,4% số bản ghi. Ba lớp `Load_Type`: Light 51,6%, Medium 27,7%, Maximum 20,8%.
+**Từ điển và thống kê mô tả** (T003) [b_09]. Dữ liệu có 35.040 bản ghi 15 phút của năm 2018, 11 cột: 1 cột thời gian, 7 cột số, 3 cột phân loại. Điện năng `Usage_kWh` lệch phải mạnh: trung bình 27,39 kWh nhưng trung vị chỉ 4,57 kWh, nghĩa là phần lớn thời gian nhà máy chạy tải nền thấp. Công suất phản kháng sớm bằng 0 ở 67,4% số bản ghi. Ba lớp `Load_Type`: Light 51,6%, Medium 27,7%, Maximum 20,8%.
 
 **Chất lượng dữ liệu** [b_01, b_02]. Không có giá trị thiếu, dòng trùng lặp hay giá trị vô lý, nên không dòng nào bị loại. 27,2% số dòng có ít nhất một cột ngoại lai theo quy tắc 1,5 lần khoảng tứ phân vị, tập trung ở hệ số công suất sớm (8.327 giá trị) và công suất phản kháng sớm (7.759). Ngoại lai chỉ được đánh dấu, không xóa, vì phụ tải lớn là chế độ cực đại có thật.
 
@@ -87,5 +87,4 @@ Chưa có hình. T004 (hạn nội bộ 04/12) đang trễ. Bốn hình cần c�
 |---|---|
 | Hoàn tất khối C (T004) | Huấn |
 | Phân cụm k-means (T008); so sánh có và không giảm chiều (T010) | Việt |
-| Chốt mục 4.4; nối bảng T010 vào `run_all.py`; bảng thống kê mô tả `b_09` | Phi |
-| Notebook kèm báo cáo tiến độ: **chưa có** | [Phi phân công] |
+| Chốt mục 4.4; nối bảng T010 vào `run_all.py` | Phi |
