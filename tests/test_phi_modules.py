@@ -176,3 +176,13 @@ def test_describe_numeric_matches_pandas():
     assert t.loc["Usage_kWh", "trung_vi"] == pytest.approx(u.median())
     assert t.loc["NSM", "so_gia_tri_0"] == (raw["NSM"] == 0).sum()
     assert (t["so_mau"] == len(raw)).all()
+
+
+def test_drop_column_trials_one_row_per_variant_and_model():
+    out = data_prep.clean(_fake(400))
+    x, _ = data_prep.make_features(out, out, "cls")
+    y = out[config.TARGET_CLS]
+    t = models.drop_column_trials(x, y, x, y, config.CORR_HIGH_PAIR, lambda a, b: float(np.mean(a == b)))
+    assert len(t) == (1 + len(config.CORR_HIGH_PAIR)) * len(config.CLASSIFIER_GRID)
+    full = t.loc[t.bien_the == "giu_du", "so_cot"].iloc[0]
+    assert (t.loc[t.bien_the != "giu_du", "so_cot"] == full - 1).all()

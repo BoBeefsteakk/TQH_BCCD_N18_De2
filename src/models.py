@@ -86,6 +86,22 @@ def out_of_fold_predict(search: object, x_train: pd.DataFrame, y_train: pd.Serie
     return cross_val_predict(search.best_estimator_, x_train, y_train, cv=_cv(_is_regression(y_train)))
 
 
+def drop_column_trials(x_train: pd.DataFrame, y_train: pd.Series, x_test: pd.DataFrame, y_test: pd.Series,
+                       columns: list[str], score) -> pd.DataFrame:
+    """Tune lại mọi mô hình phân lớp khi giữ đủ cột và khi bỏ lần lượt từng cột trong `columns`.
+
+    `score(y_true, y_pred)` là độ đo trên tập kiểm tra. Trả mỗi (biến thể, mô hình) một dòng.
+    """
+    rows = []
+    for dropped in [None, *columns]:
+        keep = [c for c in x_train.columns if c != dropped]
+        for name, m in train_classifiers(x_train[keep], y_train).items():
+            rows.append({"bien_the": "giu_du" if dropped is None else f"bo_{dropped}", "mo_hinh": name,
+                         "so_cot": len(keep), "tham_so_tot_nhat": str(m.best_params_), "f1_macro_cv": m.best_score_,
+                         "f1_macro_test": score(y_test, m.predict(x_test[keep]))})
+    return pd.DataFrame(rows)
+
+
 def train_regressors(x_train: pd.DataFrame, y_train: pd.Series) -> dict[str, object]:
     """Huấn luyện các mô hình hồi quy trong config.REGRESSOR_GRID; trả {tên: mô hình đã tune}."""
     return {name: tune(name, x_train, y_train) for name in config.REGRESSOR_GRID}
