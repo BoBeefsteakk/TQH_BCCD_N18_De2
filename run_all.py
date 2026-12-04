@@ -19,6 +19,7 @@ def _save(df: pd.DataFrame, name: str) -> None:
 
 def stage_b() -> pd.DataFrame:
     raw = data_prep.load_raw()
+    _save(data_prep.describe_numeric(raw), config.TBL_DESCRIBE_NUMERIC)
     _save(data_prep.quality_report(raw), config.TBL_QUALITY_BEFORE)
     clean = data_prep.clean(raw)
     _save(data_prep.quality_report(clean), config.TBL_QUALITY_AFTER)

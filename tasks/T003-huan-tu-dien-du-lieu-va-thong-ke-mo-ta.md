@@ -4,7 +4,7 @@ title: Từ điển dữ liệu và thống kê mô tả
 phase: P2
 checklist: 2.1
 owner: huan
-status: review
+status: done
 due: 27/11/2026
 files: docs/DATA_DICTIONARY.md
 depends: T001
