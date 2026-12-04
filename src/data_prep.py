@@ -137,6 +137,19 @@ def class_share(df: pd.DataFrame, by: str) -> pd.DataFrame:
     return share.reset_index().rename(columns={share.index.name or "row_0": "nhom"})
 
 
+def describe_numeric(df: pd.DataFrame) -> pd.DataFrame:
+    """Thống kê mô tả từng cột số (trừ cột giờ, tháng): trung bình, độ lệch chuẩn, min, tứ phân vị, max, số giá trị
+    bằng 0, số ngoại lai theo config.IQR_K. Dùng cho từ điển dữ liệu (T003), không dùng làm đặc trưng."""
+    rows = []
+    for col in _numeric_cols(df):
+        s = df[col]
+        q1, med, q3 = s.quantile([0.25, 0.5, 0.75])
+        rows.append({"cot": col, "trung_binh": s.mean(), "do_lech_chuan": s.std(), "min": s.min(), "q1": q1,
+                     "trung_vi": med, "q3": q3, "max": s.max(), "so_gia_tri_0": int((s == 0).sum()),
+                     "ngoai_lai_iqr": int(_iqr_outlier_mask(df, col).sum()), "so_mau": int(s.size)})
+    return pd.DataFrame(rows)
+
+
 def hour_bin(hours: pd.Series) -> pd.Series:
     """Khung giờ theo config.HOUR_BIN_EDGES, nhãn dạng '06-12h'."""
     edges = list(config.HOUR_BIN_EDGES)

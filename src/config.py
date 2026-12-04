@@ -137,6 +137,7 @@ TBL_PCA_VARIANCE = "b_04_pca_phuong_sai.csv"  # T006: phương sai giải thích
 TBL_FEATURE_RANK = "b_05_xep_hang_thuoc_tinh.csv"  # T006: xếp hạng thông tin tương hỗ với Load_Type và Usage_kWh
 # Phân tích lỗi theo giai đoạn (mục 5.3): tỉ lệ lớp đổi theo tháng, khung giờ và ảnh hưởng đến mô hình tốt nhất
 TBL_CLASS_BY_MONTH_HOURBIN = "b_08_ti_le_lop_theo_thang_va_khung_gio.csv"
+TBL_DESCRIBE_NUMERIC = "b_09_thong_ke_mo_ta.csv"  # T003: thống kê mô tả các cột số của dữ liệu gốc (Chương 2)
 TBL_CLS_ERR_MONTH = "g_10_loi_phan_lop_theo_thang.csv"
 TBL_CLS_SHARE_HOURBIN = "g_11_ti_le_lop_that_va_doan_theo_khung_gio.csv"
 TBL_CLS_CONF_HOURBIN = "g_12_cap_nham_lan_theo_khung_gio.csv"

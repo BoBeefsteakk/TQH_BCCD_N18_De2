@@ -165,3 +165,14 @@ def test_assoc_test_transactions_and_rule_recheck():
     np.testing.assert_allclose(back.support_test, rules.support)
     np.testing.assert_allclose(back.confidence_test, rules.confidence)
     assert len(run_all._transactions_with_train_cuts(train, test)) == len(test)
+
+
+def test_describe_numeric_matches_pandas():
+    raw = _fake()
+    t = data_prep.describe_numeric(raw).set_index("cot")
+    assert "hour" not in t.index and "Usage_kWh" in t.index
+    u = raw["Usage_kWh"]
+    assert t.loc["Usage_kWh", "trung_binh"] == pytest.approx(u.mean())
+    assert t.loc["Usage_kWh", "trung_vi"] == pytest.approx(u.median())
+    assert t.loc["NSM", "so_gia_tri_0"] == (raw["NSM"] == 0).sum()
+    assert (t["so_mau"] == len(raw)).all()
