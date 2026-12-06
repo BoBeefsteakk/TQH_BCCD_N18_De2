@@ -186,3 +186,8 @@ def test_drop_column_trials_one_row_per_variant_and_model():
     assert len(t) == (1 + len(config.CORR_HIGH_PAIR)) * len(config.CLASSIFIER_GRID)
     full = t.loc[t.bien_the == "giu_du", "so_cot"].iloc[0]
     assert (t.loc[t.bien_the != "giu_du", "so_cot"] == full - 1).all()
+
+
+def test_predictions_table_columns_and_rows():
+    t = evaluate.predictions_table(["t1", "t2"], ["a", "b"], {"m1": ["a", "a"], "m2": ["b", "b"]})
+    assert list(t.columns) == ["thoi_gian", "that", "doan_m1", "doan_m2"] and len(t) == 2

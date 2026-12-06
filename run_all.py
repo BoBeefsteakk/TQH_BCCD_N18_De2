@@ -71,13 +71,15 @@ def stage_models(clean: pd.DataFrame) -> None:
 
     xc_tr, xc_te = data_prep.make_features(train, test, "cls")
     clfs = models.train_classifiers(xc_tr, train[config.TARGET_CLS])
-    cv_rows, test_tables, confusions = [], [], []
+    cv_rows, test_tables, confusions, test_preds = [], [], [], {}
     for name, m in clfs.items():
         cv_rows.append({"mo_hinh": name, "tham_so_tot_nhat": str(m.best_params_), "f1_macro_cv": m.best_score_})
         pred = m.predict(xc_te)
+        test_preds[name] = pred
         t = evaluate.classification_report_table(test[config.TARGET_CLS], pred, labels)
         test_tables.append(t.assign(mo_hinh=name))
         confusions.append(evaluate.top_confusions(test[config.TARGET_CLS], pred, labels).assign(mo_hinh=name))
+    _save(evaluate.predictions_table(test[config.TIME_COL], test[config.TARGET_CLS], test_preds), config.TBL_CLS_PREDICTIONS)
     best = max(clfs, key=lambda n: clfs[n].best_score_)  # chọn theo F1 macro CV trên train, không nhìn test
     best_pred = clfs[best].predict(xc_te)
     _save(evaluate.error_by_group(test[config.TARGET_CLS], best_pred, test["hour"]), config.TBL_CLS_ERR_HOUR)

@@ -147,6 +147,8 @@ TBL_CLS_FOLDS = "g_13_diem_tung_fold.csv"
 CORR_FLAG_THRESHOLD = 0.9
 CORR_HIGH_PAIR = ["Leading_Current_Reactive_Power_kVarh", "Leading_Current_Power_Factor"]
 TBL_CLS_DROP_CORR = "g_14_thu_bo_cot_tuong_quan_cao.csv"
+# Dự đoán từng dòng của mọi mô hình phân lớp trên tập kiểm tra, để vẽ ma trận nhầm lẫn (T009) mà không phải tune lại
+TBL_CLS_PREDICTIONS = "g_15_du_doan_phan_lop_tap_kiem_tra.csv"
 # Khối D (T005, Việt): luật khai phá trên train; kiểm lại cùng luật trên test bằng ngưỡng tam phân vị của train
 TBL_ASSOC_RULES = "d_01_luat_ket_hop.csv"
 TBL_CORRELATION = "d_02_tuong_quan.csv"
