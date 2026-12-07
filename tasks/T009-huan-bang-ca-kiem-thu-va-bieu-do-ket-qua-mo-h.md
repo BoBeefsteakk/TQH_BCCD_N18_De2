@@ -4,7 +4,7 @@ title: Bảng ca kiểm thử và biểu đồ kết quả mô hình
 phase: P3
 checklist: 5.1,3.3
 owner: huan
-status: review
+status: done
 due: 18/12/2026
 files: docs/TESTCASES.md,src/viz.py
 depends: T007

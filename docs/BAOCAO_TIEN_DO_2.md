@@ -3,7 +3,7 @@
 Đề tài: phân loại chế độ phụ tải khách hàng công nghiệp (UCI Steel Industry Energy Consumption).
 Phạm vi: khối E, F, G (mã chấm 4.2 đến 5.3). Mốc nội bộ: 18/12/2026. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông) do `python run_all.py` sinh ra.
 
-> Bản chuẩn bị trước, số liệu tính đến **07/12/2026** (đã điền T008, T010). Phần đánh dấu **[chờ …]** điền khi task tương ứng xong. Trước khi dùng: cập nhật mục 1, điền các phần chờ, xóa khung này.
+> Bản chuẩn bị trước, số liệu tính đến **07/12/2026** (đã điền T008, T009, T010). Trước khi dùng: cập nhật mục 1, xóa khung này.
 
 ## 1. Tình trạng theo mã chấm
 
@@ -13,8 +13,8 @@ Phạm vi: khối E, F, G (mã chấm 4.2 đến 5.3). Mốc nội bộ: 18/12/2
 | 4.2 | So sánh có và không giảm chiều | Việt | Xong | e_04 (T010) |
 | 4.3 | Phân cụm k-means, chọn k, đối chiếu với `Load_Type` | Việt | Xong | f_01 đến f_06 (T008) |
 | 4.4 | Chia tập theo thời gian, tránh rò rỉ, chỉnh tham số | Phi | Xong | b_03, e_03, g_13 |
-| 3.3 | Hình kết quả mô hình (ma trận nhầm lẫn, độ quan trọng, cụm) | Huấn | Chưa làm (hạn 18/12) | T009 |
-| 5.1 | Bảng ca kiểm thử (Phụ lục D) | Huấn | Chưa làm (hạn 18/12) | T009 |
+| 3.3 | Hình kết quả mô hình (ma trận nhầm lẫn, độ quan trọng, cụm) | Huấn | Xong ma trận nhầm lẫn và độ quan trọng; chưa có hình cụm | c_07 đến c_11 (T009) |
+| 5.1 | Bảng ca kiểm thử (Phụ lục D) | Huấn | Xong | `docs/TESTCASES.md` (T009) |
 | 5.2 | Độ đo và bảng so sánh mô hình | Phi | Xong | g_01, g_03, g_04 |
 | 5.3 | Phân tích lỗi, thử điều chỉnh, trả lời câu hỏi | Phi | Xong | g_02, g_05, g_09 đến g_13 |
 
@@ -100,7 +100,9 @@ Luật kết hợp cho cùng kết luận: các luật dẫn tới Maximum và M
 
 Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp với nguyên nhân đổi lịch theo giai đoạn. Hướng đề xuất chưa thử: đặc trưng cho biết giai đoạn trong năm, Random Forest, đánh giá trên nhiều đoạn thời gian.
 
-**Bảng ca kiểm thử (Phụ lục D)** [chờ T009, Huấn].
+**Bảng ca kiểm thử (Phụ lục D)** (T009) [`docs/TESTCASES.md`]. Có 12 ca (KT01 đến KT12), mỗi ca ghi mục tiêu, dữ liệu, kết quả mong đợi, kết quả thực tế lấy từ `results/tables/` và nhận xét. Chín ca đạt; ba ca chưa đạt (KT05 nhận diện lớp Maximum, KT06 độ ổn định theo giai đoạn, KT07 thử điều chỉnh) đều có cùng nguyên nhân là lịch phụ tải đổi theo giai đoạn ở trên. Một số ngưỡng mong đợi nằm sát kết quả (KT03 đặt F1 macro từ 0,60, hồi quy logistic đạt 0,602).
+
+**Hình kết quả mô hình** (T009) [g_15, g_07, g_08]. Ma trận nhầm lẫn của ba mô hình (c_07 đến c_09) và độ quan trọng thuộc tính của cây phân lớp, cây hồi quy bỏ cột vật lý (c_10, c_11). Cùng với sáu hình khám phá c_01 đến c_06, khối C có 11 hình. Chưa có hình cho kết quả phân cụm (đường khuỷu tay, silhouette); số liệu có ở f_01 và f_04.
 
 ## 5. Trả lời các câu hỏi phân tích (bản sơ bộ)
 
@@ -114,7 +116,7 @@ Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp v�
 |---|---|---|
 | Lịch phụ tải đổi theo giai đoạn | Điểm tập kiểm tra thấp hơn kiểm định chéo nhiều | Đã phân tích và nêu rõ; đề xuất hướng cải thiện |
 | Phân cụm theo ngày có cấu trúc yếu (silhouette 0,287) | Không dùng cụm để chứng minh hai kiểu lịch theo mùa | Chỉ nêu là không tách được, không suy diễn thêm |
-| [chờ: tiến độ T009] | | |
+| Ngưỡng mong đợi của một số ca kiểm thử đặt sát kết quả | Dễ bị hỏi khi vấn đáp | Chuẩn bị trả lời: ngưỡng lấy từ mục tiêu thực tế của điều độ, ca chưa đạt vẫn ghi rõ |
 
 ## 7. Kế hoạch đến hết tháng 12
 
