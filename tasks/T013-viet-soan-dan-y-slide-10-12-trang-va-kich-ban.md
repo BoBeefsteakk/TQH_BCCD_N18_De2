@@ -5,7 +5,8 @@ phase: P4
 checklist: 7.2
 owner: viet
 status: doing
-due: 30/12/2026
+due: 14/12/2026
+due_max: 30/12/2026
 files: docs/SLIDE_NHAP.md
 depends: T007
 ---
