@@ -136,3 +136,58 @@ def test_t004_deliverables_trace_and_clean_notebook():
     for cell in nb["cells"]:
         if cell.get("cell_type") == "code":
             assert cell.get("outputs", []) == [], "Notebook phải xóa output trước khi commit"
+
+
+def test_plot_confusion_matrix_and_feature_importance(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "FIG_DIR", tmp_path)
+    y_true = ["Light_Load", "Light_Load", "Medium_Load", "Maximum_Load", "Maximum_Load", "Medium_Load"]
+    y_pred = ["Light_Load", "Medium_Load", "Medium_Load", "Medium_Load", "Maximum_Load", "Maximum_Load"]
+
+    p_dt = viz.plot_confusion_matrix(y_true, y_pred, config.LOAD_CLASSES, "decision_tree")
+    p_knn = viz.plot_confusion_matrix(y_true, y_pred, config.LOAD_CLASSES, "knn")
+    p_lr = viz.plot_confusion_matrix(y_true, y_pred, config.LOAD_CLASSES, "logistic_regression")
+    p_other = viz.plot_confusion_matrix(y_true, y_pred, config.LOAD_CLASSES, "custom_model")
+
+    assert p_dt.name == "c_07_ma_tran_nham_lan_decision_tree.png"
+    assert p_knn.name == "c_08_ma_tran_nham_lan_knn.png"
+    assert p_lr.name == "c_09_ma_tran_nham_lan_logistic_regression.png"
+    assert p_other.name == "c_ma_tran_nham_lan_custom_model.png"
+    for p in (p_dt, p_knn, p_lr, p_other):
+        _assert_valid_png(p)
+
+    imp = pd.DataFrame({
+        "dac_trung": ["NSM", "Lagging_Current_Reactive.Power_kVarh", "WeekStatus_Weekday", "Day_of_week_Sunday"],
+        "do_quan_trong": [0.72, 0.15, 0.08, 0.05],
+    })
+    p_cls = viz.plot_feature_importance(imp, "cls")
+    p_reg = viz.plot_feature_importance(imp, "reg_no_physics", top_n=3)
+    assert p_cls.name == "c_10_do_quan_trong_phan_lop.png"
+    assert p_reg.name == "c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png"
+    for p in (p_cls, p_reg):
+        _assert_valid_png(p)
+
+    with pytest.raises(ValueError):
+        viz.plot_confusion_matrix(y_true, y_pred, [], "decision_tree")
+    with pytest.raises(ValueError):
+        viz.plot_feature_importance(pd.DataFrame({"sai_cot": [1]}), "cls")
+
+
+def test_t009_deliverables_figures_trace_and_testcases():
+    expected_figs = [
+        "c_07_ma_tran_nham_lan_decision_tree.png",
+        "c_08_ma_tran_nham_lan_knn.png",
+        "c_09_ma_tran_nham_lan_logistic_regression.png",
+        "c_10_do_quan_trong_phan_lop.png",
+        "c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png",
+    ]
+    trace_text = (ROOT / "docs" / "trace_huan.md").read_text(encoding="utf-8")
+    for name in expected_figs:
+        _assert_valid_png(config.FIG_DIR / name)
+        assert name in trace_text, f"{name} chưa có dòng truy vết trong docs/trace_huan.md"
+
+    tc_path = ROOT / "docs" / "TESTCASES.md"
+    assert tc_path.is_file(), "Thiếu docs/TESTCASES.md"
+    tc_text = tc_path.read_text(encoding="utf-8")
+    for code in ("KT01", "KT05", "KT08", "KT12"):
+        assert code in tc_text, f"Thiếu ca kiểm thử {code} trong docs/TESTCASES.md"
+    assert "(điền từ" not in tc_text, "docs/TESTCASES.md vẫn còn chỗ giữ mẫu chưa điền"

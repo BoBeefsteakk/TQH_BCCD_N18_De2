@@ -13,6 +13,7 @@ from matplotlib.figure import Figure
 from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
 from src import config
 
@@ -29,6 +30,27 @@ LOAD_LABELS_VI = {
     "Light_Load": "Light_Load (Nhẹ)",
     "Medium_Load": "Medium_Load (Trung bình)",
     "Maximum_Load": "Maximum_Load (Cực đại)",
+}
+MODEL_LABELS_VI = {
+    "decision_tree": "Cây quyết định (Decision Tree)",
+    "knn": "k láng giềng gần nhất (k-NN)",
+    "logistic_regression": "Hồi quy logistic (Logistic Regression)",
+}
+FEATURE_LABELS_VI = {
+    "NSM": "Số giây từ nửa đêm (NSM)",
+    "Lagging_Current_Reactive.Power_kVarh": "Công suất phản kháng trễ (kVarh)",
+    "Leading_Current_Reactive_Power_kVarh": "Công suất phản kháng sớm (kVarh)",
+    "Lagging_Current_Power_Factor": "Hệ số công suất trễ (%)",
+    "Leading_Current_Power_Factor": "Hệ số công suất sớm (%)",
+    "WeekStatus_Weekday": "Loại ngày: Ngày thường",
+    "WeekStatus_Weekend": "Loại ngày: Cuối tuần",
+    "Day_of_week_Monday": "Thứ trong tuần: Thứ 2",
+    "Day_of_week_Tuesday": "Thứ trong tuần: Thứ 3",
+    "Day_of_week_Wednesday": "Thứ trong tuần: Thứ 4",
+    "Day_of_week_Thursday": "Thứ trong tuần: Thứ 5",
+    "Day_of_week_Friday": "Thứ trong tuần: Thứ 6",
+    "Day_of_week_Saturday": "Thứ trong tuần: Thứ 7",
+    "Day_of_week_Sunday": "Thứ trong tuần: Chủ nhật",
 }
 FALLBACK_COLORS = ["#2b83ba", "#fdae61", "#d7191c", "#1b9e77", "#7570b3", "#e7298a", "#66a61e"]
 
@@ -378,6 +400,130 @@ def plot_corr_matrix(df: pd.DataFrame) -> Path:
     return _save_fig(fig, "c_06_ma_tran_tuong_quan.png")
 
 
+def _confusion_filename(name: str) -> str:
+    known = {
+        "decision_tree": "c_07_ma_tran_nham_lan_decision_tree.png",
+        "knn": "c_08_ma_tran_nham_lan_knn.png",
+        "logistic_regression": "c_09_ma_tran_nham_lan_logistic_regression.png",
+    }
+    key = _slug(name)
+    return known.get(key, f"c_ma_tran_nham_lan_{key}.png")
+
+
+def _importance_filename(name: str) -> str:
+    known = {
+        "cls": "c_10_do_quan_trong_phan_lop.png",
+        "phan_lop": "c_10_do_quan_trong_phan_lop.png",
+        "reg_no_physics": "c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png",
+        "hoi_quy_bo_cot_vat_ly": "c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png",
+    }
+    key = _slug(name)
+    return known.get(key, f"c_do_quan_trong_{key}.png")
+
+
 def plot_confusion_matrix(y_true, y_pred, labels: list[str], name: str) -> Path:
-    """Ma trận nhầm lẫn của một mô hình (cài đặt ở task T009)."""
-    raise NotImplementedError
+    """Ma trận nhầm lẫn của một mô hình phân lớp (số lượng mẫu và tỉ lệ % theo lớp thực tế)."""
+    if not labels:
+        raise ValueError("Danh sách nhãn `labels` không được rỗng")
+    cm = confusion_matrix(y_true, y_pred, labels=labels)
+    row_sums = cm.sum(axis=1, keepdims=True)
+    row_pct = np.divide(cm.astype(float) * 100.0, row_sums, out=np.zeros_like(cm, dtype=float), where=row_sums > 0)
+
+    acc = float(accuracy_score(y_true, y_pred))
+    f1m = float(f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0))
+
+    fig = Figure(figsize=(7.6, 6.4))
+    ax = fig.add_subplot(1, 1, 1)
+    im = ax.imshow(row_pct, cmap="Blues", vmin=0.0, vmax=100.0)
+    cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    cbar.set_label("Tỉ lệ trên lớp thực tế (%)")
+
+    disp = [LOAD_LABELS_VI.get(str(lb), str(lb)) for lb in labels]
+    ax.set_xticks(range(len(labels)))
+    ax.set_yticks(range(len(labels)))
+    ax.set_xticklabels(disp, rotation=14, ha="right", fontsize=9.5)
+    ax.set_yticklabels(disp, fontsize=9.5)
+
+    for i in range(len(labels)):
+        for j in range(len(labels)):
+            cnt = int(cm[i, j])
+            pct = row_pct[i, j]
+            cnt_txt = f"{cnt:,}".replace(",", ".")
+            pct_txt = f"{pct:.1f}%".replace(".", ",")
+            ax.text(
+                j, i, f"{cnt_txt}\n({pct_txt})",
+                ha="center", va="center", fontsize=10,
+                fontweight="bold" if i == j else "normal",
+                color="white" if pct >= 55.0 else "#111111",
+            )
+
+    model_title = MODEL_LABELS_VI.get(_slug(name), name)
+    acc_txt = f"{acc:.3f}".replace(".", ",")
+    f1_txt = f"{f1m:.3f}".replace(".", ",")
+    n_txt = f"{len(y_true):,}".replace(",", ".")
+    ax.set_title(
+        f"Ma trận nhầm lẫn — {model_title}\n(Accuracy = {acc_txt}; F1 macro = {f1_txt}; n = {n_txt})",
+        fontsize=11.5, fontweight="bold", pad=12,
+    )
+    ax.set_xlabel("Nhãn dự đoán (chế độ phụ tải)")
+    ax.set_ylabel("Nhãn thực tế (chế độ phụ tải)")
+    fig.tight_layout()
+    return _save_fig(fig, _confusion_filename(name))
+
+
+def plot_feature_importance(
+    imp_df: pd.DataFrame,
+    name: str,
+    title: str | None = None,
+    top_n: int = 10,
+) -> Path:
+    """Biểu đồ thanh ngang độ quan trọng thuộc tính từ bảng (dac_trung, do_quan_trong)."""
+    required = {"dac_trung", "do_quan_trong"}
+    if not required.issubset(imp_df.columns):
+        raise ValueError(f"Bảng độ quan trọng phải có hai cột {sorted(required)}")
+
+    work = (
+        imp_df[["dac_trung", "do_quan_trong"]]
+        .dropna()
+        .sort_values("do_quan_trong", ascending=False, kind="stable")
+        .head(max(1, int(top_n)))
+        .iloc[::-1]
+    )
+    if work.empty:
+        raise ValueError("Bảng độ quan trọng không có dòng hợp lệ")
+
+    vals = work["do_quan_trong"].to_numpy(dtype=float)
+    labels = [FEATURE_LABELS_VI.get(str(f), str(f)) for f in work["dac_trung"]]
+
+    fig = Figure(figsize=(9.6, 5.4))
+    ax = fig.add_subplot(1, 1, 1)
+    bar_colors = ["#d7191c" if i == len(vals) - 1 else "#2b83ba" for i in range(len(vals))]
+    bars = ax.barh(range(len(vals)), vals, color=bar_colors, alpha=0.85, edgecolor="#333333", linewidth=0.5)
+
+    max_v = float(vals.max()) if len(vals) else 1.0
+    x_lim = min(1.05, max_v * 1.24) if max_v > 0 else 1.0
+    ax.set_xlim(0.0, x_lim)
+    for bar, v in zip(bars, vals):
+        val_txt = f"{v:.3f} ({v * 100.0:.1f}%)".replace(".", ",")
+        ax.text(
+            v + x_lim * 0.012,
+            bar.get_y() + bar.get_height() / 2.0,
+            val_txt,
+            va="center", ha="left", fontsize=9,
+        )
+
+    ax.set_yticks(range(len(labels)))
+    ax.set_yticklabels(labels, fontsize=9.5)
+    key = _slug(name)
+    default_titles = {
+        "cls": "Độ quan trọng thuộc tính — Cây quyết định phân lớp Load_Type",
+        "phan_lop": "Độ quan trọng thuộc tính — Cây quyết định phân lớp Load_Type",
+        "reg_no_physics": "Độ quan trọng thuộc tính — Cây hồi quy Usage_kWh (bản bỏ 4 cột vật lý)",
+        "hoi_quy_bo_cot_vat_ly": "Độ quan trọng thuộc tính — Cây hồi quy Usage_kWh (bản bỏ 4 cột vật lý)",
+    }
+    ax.set_title(title or default_titles.get(key, f"Độ quan trọng thuộc tính — {name}"), fontsize=12, fontweight="bold")
+    ax.set_xlabel("Mức độ quan trọng thuộc tính (tỉ lệ không thứ nguyên, tổng = 1,00)")
+    ax.set_ylabel("Thuộc tính đầu vào")
+    ax.grid(axis="x", alpha=0.3)
+    fig.tight_layout()
+    return _save_fig(fig, _importance_filename(name))
