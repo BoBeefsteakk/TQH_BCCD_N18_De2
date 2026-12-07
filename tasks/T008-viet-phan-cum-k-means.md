@@ -4,7 +4,7 @@ title: Phân cụm k-means
 phase: P3
 checklist: 4.3
 owner: viet
-status: review
+status: done
 due: 11/12/2026
 files: src/clustering.py
 depends: T002

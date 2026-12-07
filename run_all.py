@@ -11,7 +11,7 @@ from sklearn.tree import DecisionTreeClassifier
 
 from sklearn.metrics import f1_score
 
-from src import assoc, config, data_prep, evaluate, models, reduce, viz
+from src import assoc, clustering, config, data_prep, evaluate, models, reduce, viz
 
 
 def _save(df: pd.DataFrame, name: str) -> None:
@@ -121,6 +121,14 @@ def stage_reduce(clean: pd.DataFrame) -> None:
     ranks = [reduce.rank_features(x_train, train[config.TARGET_CLS]).assign(dich=config.TARGET_CLS),
              reduce.rank_features(x_reg, train[config.TARGET_REG]).assign(dich=config.TARGET_REG)]
     _save(pd.concat(ranks, ignore_index=True), config.TBL_FEATURE_RANK)
+    _save(reduce.compare_with_reduction(train, test), config.TBL_REDUCTION_COMPARE)
+
+
+def stage_cluster(clean: pd.DataFrame) -> None:
+    """Phân cụm k-means (T008, Việt) trên tập huấn luyện; mỗi bảng của clustering.analyze một tệp."""
+    train, _ = data_prep.time_split(clean)
+    for key, table in clustering.analyze(train).items():
+        _save(table, config.TBL_CLUSTER[key])
 
 
 def _transactions_with_train_cuts(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
@@ -213,6 +221,7 @@ def main() -> int:
     stage_figures(clean)
     stage_models(clean)
     stage_reduce(clean)
+    stage_cluster(clean)
     stage_assoc(clean)
     stage_adjust(clean)
     stage_drop_corr(clean)

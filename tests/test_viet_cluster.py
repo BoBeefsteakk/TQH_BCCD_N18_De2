@@ -69,3 +69,9 @@ def test_daily_profiles_drop_incomplete_days_and_split_levels():
     by_hour = clustering.daily_profile_by_hour(profiles, labels)
     assert [str(h) for h in range(24)] == list(by_hour.columns[1:25])
     assert by_hour["so_mau"].sum() == len(profiles)
+
+
+def test_every_analyze_table_has_a_configured_file_name():
+    keys = {"chon_k", "cum_load_type", "tam_cum", "chon_k_ngay", "cum_ngay_theo_thang", "ho_so_cum_ngay"}
+    assert set(config.TBL_CLUSTER) == keys
+    assert len(set(config.TBL_CLUSTER.values())) == len(keys)
