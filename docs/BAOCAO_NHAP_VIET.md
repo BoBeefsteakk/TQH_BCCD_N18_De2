@@ -115,7 +115,7 @@ Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra
 
 ## 6.2 Các kết quả khác
 
-Phân cụm k-means tách được phụ tải nhẹ nhưng không tách được trung bình và cực đại [f_02]. Giảm chiều bằng PCA (14 cột còn 9 thành phần) không cải thiện mô hình phân lớp nào, nên nhóm giữ bản không giảm chiều [e_04]. Trọng số lớp cân bằng và đặc trưng trễ cũng không cải thiện kết quả trên tập kiểm tra [g_09].
+Luật "0h–6h → `Light_Load`" đúng 100% trên cả tập huấn luyện và tập kiểm tra, còn các luật dẫn tới `Maximum_Load` yếu đi rõ ở tập kiểm tra [d_03]. Phân cụm k-means tách được phụ tải nhẹ nhưng không tách được trung bình và cực đại [f_02]; phân cụm điện năng theo ngày cũng không tách được hai kiểu lịch [f_06]. Giảm chiều bằng PCA (14 cột còn 9 thành phần) không cải thiện mô hình phân lớp nào, nên nhóm giữ bản không giảm chiều [e_04]. Trọng số lớp cân bằng và đặc trưng trễ cũng không cải thiện kết quả trên tập kiểm tra [g_09].
 
 ## 6.3 Hạn chế
 
@@ -125,4 +125,4 @@ Phân cụm k-means tách được phụ tải nhẹ nhưng không tách đượ
 
 ## 6.4 Hướng phát triển
 
-Đề xuất, nhóm chưa thử: thêm đặc trưng cho biết giai đoạn trong năm và đánh giá trên nhiều đoạn thời gian thay vì một tập kiểm tra cuối năm; thử Random Forest; dự báo chế độ phụ tải của giờ kế tiếp.
+Đề xuất, nhóm chưa thử: thêm đặc trưng cho biết giai đoạn trong năm và đánh giá trên nhiều đoạn thời gian thay vì một tập kiểm tra cuối năm (nhóm đã thấy lịch của tháng 11, 12 nên nếu thêm đặc trưng giai đoạn thì kết quả trên tập kiểm tra hiện tại sẽ lạc quan); thử Random Forest; dự báo chế độ phụ tải của giờ kế tiếp.

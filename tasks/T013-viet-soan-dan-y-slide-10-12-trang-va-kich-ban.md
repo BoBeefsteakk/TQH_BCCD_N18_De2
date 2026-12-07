@@ -39,3 +39,5 @@ Chuyển từ Phi (19/11/2026). Soạn dàn ý slide 10–12 trang (mỗi trang:
 - Phi và Huấn xem phân công slide và thời lượng.
 - Hình ma trận nhầm lẫn, độ quan trọng thuộc tính, khuỷu tay và silhouette, bảng ca kiểm thử: chờ T009 (Huấn).
 - Thời gian chạy đo lại trên máy trình bày.
+
+**Sửa theo góp ý của Phi (07/12/2026):** slide 9 (hồi quy) chuyển cho Phi; Huấn giữ slide 4, 5 và nói ca kiểm thử ở slide 12; slide 12 rút còn 1 phút, tổng khoảng 9 phút 55 giây (Phi khoảng 4 phút 40 giây, Huấn khoảng 2 phút, Việt khoảng 3 phút 10 giây). Demo đổi tên `results\tables` thành `tables_truoc_demo` thay vì xóa, kèm cách trả lại nếu lỗi. Câu vấn đáp về PCA ghi rõ lý do là nhận định chưa kiểm; câu hồi quy chuyển sang Phi.

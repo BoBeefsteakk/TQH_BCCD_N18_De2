@@ -2,15 +2,17 @@
 
 Bản slide thật làm ngoài git; file này là dàn ý để cả nhóm thống nhất. Trình bày 10 phút, vấn đáp 5–10 phút (theo đề). Mọi số lấy từ `results/tables/` (tên bảng trong ngoặc vuông), hình từ `results/figures/`. Hình đánh dấu **[chờ T009]** là hình kết quả mô hình Huấn đang làm; số hình trong báo cáo dẫn sau khi chốt danh mục hình (T014).
 
-Trạng thái (07/12/2026): bản nháp đầu, chờ Phi và Huấn góp ý phân công.
+Trạng thái (07/12/2026): đã sửa theo góp ý của Phi (slide 9 chuyển cho Phi, Huấn nói ca kiểm thử ở slide 12, demo sao lưu bảng bằng đổi tên thư mục, câu vấn đáp về PCA ghi là nhận định chưa kiểm). Chờ hình của T009.
 
 ## 1. Phân công nói và thời lượng
 
 | Người | Slide | Thời lượng | Phần sẽ bị hỏi sâu khi vấn đáp |
 |---|---|---|---|
-| Phi | 1, 2, 3, 7, 8 | khoảng 4 phút | dữ liệu, rò rỉ, chia tập, mô hình phân lớp, phân tích lỗi |
-| Huấn | 4, 5, 9 | khoảng 2,5 phút | biểu đồ, từ điển dữ liệu, ca kiểm thử, hồi quy |
-| Việt | 6, 10, 11, 12 | khoảng 3,5 phút (gồm demo) | luật kết hợp, giảm chiều, phân cụm, kết luận, demo |
+| Phi | 1, 2, 3, 7, 8, 9 | khoảng 4 phút 40 giây | dữ liệu, rò rỉ, chia tập, mô hình phân lớp, phân tích lỗi, hồi quy |
+| Huấn | 4, 5, phần ca kiểm thử của 12 | khoảng 2 phút | biểu đồ, từ điển dữ liệu, ca kiểm thử |
+| Việt | 6, 10, 11, phần demo của 12 | khoảng 3 phút 10 giây | luật kết hợp, giảm chiều, phân cụm, kết luận, demo |
+
+Tổng khoảng 9 phút 55 giây. Bản trước dài khoảng 10 phút 25 giây, nên slide 12 rút còn 1 phút.
 
 Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời được phần của mình (mã chấm 7.3). Phần chung (câu hỏi phân tích, chia tập theo thời gian, lịch đổi theo giai đoạn) cả ba phải nói được.
 
@@ -51,7 +53,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - Ba bằng chứng: fold chứa tháng 1, 2 chỉ 0,593 [g_13]; tháng 11, 12 chỉ đúng 69,0% và 70,8% còn cuối tháng 10 đúng 98,7% [g_10]; 18–24h có 36,4% cực đại thật nhưng mô hình chỉ đoán 0,7% [g_11].
 - Đã thử trọng số lớp và đặc trưng trễ: không cải thiện [g_09]. Vì sao lịch đổi: **UNKNOWN** (cách gán nhãn không được mô tả).
 
-**Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Huấn, 55 giây)
+**Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Phi, 55 giây)
 - Đủ cột: cây hồi quy R² 0,999 vì `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03].
 - Bỏ 4 cột đó: RMSE 18,17 kWh, R² 0,665; quan trọng nhất là `NSM` (0,77) và ngày thường hay cuối tuần (0,21) [g_04, g_08].
 - Hình: độ quan trọng thuộc tính **[chờ T009]**.
@@ -67,8 +69,9 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - Hạn chế: một nhà máy một năm, tập kiểm tra cuối năm; nhãn do nguồn gán (**UNKNOWN**); hồi quy có quan hệ vật lý.
 - Hướng phát triển (đề xuất): đặc trưng giai đoạn trong năm, đánh giá nhiều đoạn thời gian, Random Forest.
 
-**Slide 12. Demo và kiểm thử** (Việt, khoảng 1 phút 30 giây)
-- Chạy lại từ dữ liệu gốc bằng một lệnh; bảng ca kiểm thử (Phụ lục D, Huấn) **[chờ T009]**. Kịch bản ở mục 3.
+**Slide 12. Demo và kiểm thử** (1 phút)
+- Việt, 30 giây: chạy lại từ dữ liệu gốc bằng một lệnh; kịch bản ở mục 3.
+- Huấn, 30 giây: bảng ca kiểm thử (Phụ lục D) **[chờ T009]**.
 
 ## 3. Kịch bản demo
 
@@ -82,14 +85,16 @@ Mục tiêu: chứng minh mọi số trong slide do mã của nhóm sinh ra từ
 **Thời gian chạy:** `python run_all.py` mất **176 giây** (khoảng 3 phút) trên máy của Việt ngày 07/12/2026, phần lâu nhất là phân cụm (tính silhouette). Quá dài để chạy và chờ giữa bài nói 10 phút, nên khởi động từ đầu buổi.
 
 **Trên lớp:**
-1. Trước slide 1: ở cửa sổ PowerShell, xóa bảng cũ để thấy bảng được sinh lại (`Remove-Item results\tables\*.csv`), rồi chạy `python run_all.py`. Để cửa sổ chạy trong khi trình bày slide 1 đến 11.
+1. Trước slide 1: ở cửa sổ PowerShell, **đổi tên** thư mục bảng cũ (không xóa) để giữ bản sao lưu và thấy bảng được sinh lại: `Rename-Item results\tables tables_truoc_demo`. Rồi chạy `python run_all.py` (nó tự tạo lại `results\tables`). Để cửa sổ chạy trong khi trình bày slide 1 đến 11.
 2. Slide 12 (lúc đó đã chạy xong): chuyển sang cửa sổ PowerShell, chỉ dòng `Xong. Bảng ở ...`; mở thư mục `results\tables` thấy các bảng vừa sinh (giờ sửa đổi là hôm nay).
 3. Mở `g_01_phan_lop_tung_lop.csv`: dòng `macro_avg` của `decision_tree` là 0,657, đúng số trên slide 7.
 4. Nếu còn thời gian: `python -m pytest` (khoảng 20 giây) để thấy toàn bộ test xanh.
 
 Chạy lại trên máy khác có thể lệch ở chữ số thập phân cuối (khoảng 15 chữ số sau dấu phẩy) do sai số dấu phẩy động; mọi số làm tròn trên slide không đổi. Đo lại thời gian trên máy trình bày khi chuẩn bị.
 
-**Phương án dự phòng:** quay màn hình một lần chạy đầy đủ trước buổi thi; nếu máy lớp lỗi thì chiếu video và mở các CSV có sẵn.
+**Phương án dự phòng:** quay màn hình một lần chạy đầy đủ trước buổi thi. Nếu chạy lỗi trên máy lớp: chiếu video, rồi trả lại bảng cũ để mở CSV (`Remove-Item results\tables -Recurse` nếu thư mục dở dang đã được tạo, sau đó `Rename-Item results\tables_truoc_demo tables`).
+
+**Sau buổi thi:** xóa `results\tables_truoc_demo` nếu chạy thành công; không commit thư mục này.
 
 ## 4. Câu hỏi vấn đáp dự kiến (mỗi người chuẩn bị phần mình)
 
@@ -99,9 +104,9 @@ Chạy lại trên máy khác có thể lệch ở chữ số thập phân cuố
 | Phi | Vì sao điểm kiểm định chéo 0,867 mà tập kiểm tra chỉ 0,657? | Lịch đổi theo giai đoạn [b_08, g_10, g_13] |
 | Phi | Vì sao chọn F1 macro làm độ đo chính? | Ba lớp lệch nhau (nhẹ khoảng một nửa), accuracy để lớp lớn lấn át |
 | Huấn | Heatmap giờ × thứ cho thấy gì? | 0h–6h luôn nhẹ, chủ nhật nhẹ, cực đại ban ngày ngày thường [b_06, b_07] |
-| Huấn | Vì sao hồi quy đủ cột R² gần 1 mà vẫn phải làm bản bỏ cột? | `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03, g_04] |
+| Phi | Vì sao hồi quy đủ cột R² gần 1 mà vẫn phải làm bản bỏ cột? | `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03, g_04] |
 | Huấn | Bảng ca kiểm thử kiểm những gì? | [chờ T009] |
 | Việt | Rời rạc hóa thế nào, vì sao dùng tam phân vị của tập huấn luyện? | Ba mức theo tam phân vị train để không nhìn tập kiểm tra; khung giờ theo `HOUR_BIN_EDGES` |
 | Việt | Chọn k thế nào? | Silhouette lớn nhất, k = 5; khuỷu tay ở khoảng k = 3 để đối chiếu [f_01] |
-| Việt | Vì sao PCA không giúp? | Cây cắt theo từng trục, thành phần chính trộn `NSM` với cột điện nên mất ngưỡng rõ; chỉ 14 cột nên không cần giảm cho tốc độ [e_04] |
+| Việt | Vì sao PCA không giúp? | Kết quả: không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618 [e_04]. Lý do là **nhận định chưa kiểm**: cây cắt theo từng trục, mà thành phần chính trộn `NSM` với cột điện nên có thể mất các ngưỡng rõ; chỉ 14 cột nên không cần giảm chiều cho tốc độ |
 | Việt | Vì sao phải chuẩn hóa trước PCA và k-means? | `NSM` tới 85.500 còn hệ số công suất 0–100; không chuẩn hóa thì khoảng cách gần như chỉ đo `NSM` |

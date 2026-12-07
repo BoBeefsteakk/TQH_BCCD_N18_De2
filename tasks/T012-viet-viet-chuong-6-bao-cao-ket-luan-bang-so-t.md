@@ -41,3 +41,5 @@ Chuyển từ Phi (19/11/2026). Viết Chương 6 (Kết luận, khoảng 1 tran
 - Ý "phân cụm theo ngày không tách được hai kiểu lịch [f_06, b_08]" cũng bị bỏ theo danh sách 3 ý; UNKNOWN về cách gán nhãn vẫn còn ở 6.3.
 
 **Còn lại:** dẫn số hình sau khi Huấn chốt danh mục hình (T014).
+
+**Sửa theo góp ý lần 2 của Phi (07/12/2026):** 6.2 thêm mệnh đề luật kết hợp [d_03] và nửa câu phân cụm theo ngày [f_06]; 6.4 khôi phục lưu ý kết quả sẽ lạc quan nếu thêm đặc trưng giai đoạn. Hai điểm "Cần Phi xem" ở trên đã xử lý xong.
