@@ -147,6 +147,20 @@ TBL_CLS_FOLDS = "g_13_diem_tung_fold.csv"
 CORR_FLAG_THRESHOLD = 0.9
 CORR_HIGH_PAIR = ["Leading_Current_Reactive_Power_kVarh", "Leading_Current_Power_Factor"]
 TBL_CLS_DROP_CORR = "g_14_thu_bo_cot_tuong_quan_cao.csv"
+# Dự đoán từng dòng của mọi mô hình phân lớp trên tập kiểm tra, để vẽ ma trận nhầm lẫn (T009) mà không phải tune lại
+TBL_CLS_PREDICTIONS = "g_15_du_doan_phan_lop_tap_kiem_tra.csv"
+# T010 (Việt): so sánh có và không giảm chiều PCA
+TBL_REDUCTION_COMPARE = "e_04_so_sanh_giam_chieu.csv"
+# T008 (Việt): phân cụm k-means. Khóa là tên bảng trong clustering.analyze; k chọn theo silhouette lớn nhất
+CLUSTER_DAY_WEEKSTATUS = "Weekday"  # phân cụm theo ngày chỉ lấy ngày thường
+TBL_CLUSTER = {
+    "chon_k": "f_01_chon_k.csv",
+    "cum_load_type": "f_02_cum_va_load_type.csv",
+    "tam_cum": "f_03_tam_cum.csv",
+    "chon_k_ngay": "f_04_chon_k_ngay.csv",
+    "cum_ngay_theo_thang": "f_05_cum_ngay_theo_thang.csv",
+    "ho_so_cum_ngay": "f_06_ho_so_cum_ngay.csv",
+}
 # Khối D (T005, Việt): luật khai phá trên train; kiểm lại cùng luật trên test bằng ngưỡng tam phân vị của train
 TBL_ASSOC_RULES = "d_01_luat_ket_hop.csv"
 TBL_CORRELATION = "d_02_tuong_quan.csv"

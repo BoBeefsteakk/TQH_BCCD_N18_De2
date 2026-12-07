@@ -124,7 +124,7 @@ def analyze(train: pd.DataFrame) -> dict[str, pd.DataFrame]:
     x, _ = standardize(train[config.FEATURE_COLS_NUMERIC])
     k_table = choose_k(x)
     labels = fit_clusters(x, best_k(k_table))
-    weekdays = train[train["WeekStatus"] == "Weekday"]
+    weekdays = train[train["WeekStatus"] == config.CLUSTER_DAY_WEEKSTATUS]
     profiles = daily_profiles(weekdays)
     day_k_table = choose_k(profiles)
     day_labels = fit_clusters(profiles, best_k(day_k_table))

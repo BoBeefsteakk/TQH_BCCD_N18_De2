@@ -63,6 +63,14 @@ def confusions_by_group(y_true, y_pred, groups) -> pd.DataFrame:
     return wrong.groupby(["nhom", "that", "doan"]).size().reset_index(name="so_luong")
 
 
+def predictions_table(times, y_true, preds: dict) -> pd.DataFrame:
+    """Mỗi dòng tập kiểm tra: thời điểm, nhãn thật `that`, và một cột `doan_<mô hình>` cho mỗi mô hình."""
+    out = pd.DataFrame({"thoi_gian": np.asarray(times), "that": np.asarray(y_true)})
+    for name, p in preds.items():
+        out[f"doan_{name}"] = np.asarray(p)
+    return out
+
+
 def feature_importance_table(model, feature_names: list[str]) -> pd.DataFrame:
     """Độ quan trọng đặc trưng của mô hình dạng cây (feature_importances_), sắp giảm dần."""
     est = getattr(model, "best_estimator_", model)

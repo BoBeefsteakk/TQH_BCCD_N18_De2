@@ -4,7 +4,7 @@ title: So sánh có và không giảm chiều (PCA) cho phân lớp và hồi qu
 phase: P3
 checklist: 4.2
 owner: viet
-status: review
+status: done
 due: 11/12/2026
 files: src/reduce.py
 depends: T006,T007

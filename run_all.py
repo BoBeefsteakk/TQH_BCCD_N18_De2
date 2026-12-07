@@ -11,7 +11,7 @@ from sklearn.tree import DecisionTreeClassifier
 
 from sklearn.metrics import f1_score
 
-from src import assoc, config, data_prep, evaluate, models, reduce, viz
+from src import assoc, clustering, config, data_prep, evaluate, models, reduce, viz
 
 
 def _save(df: pd.DataFrame, name: str) -> None:
@@ -71,13 +71,15 @@ def stage_models(clean: pd.DataFrame) -> None:
 
     xc_tr, xc_te = data_prep.make_features(train, test, "cls")
     clfs = models.train_classifiers(xc_tr, train[config.TARGET_CLS])
-    cv_rows, test_tables, confusions = [], [], []
+    cv_rows, test_tables, confusions, test_preds = [], [], [], {}
     for name, m in clfs.items():
         cv_rows.append({"mo_hinh": name, "tham_so_tot_nhat": str(m.best_params_), "f1_macro_cv": m.best_score_})
         pred = m.predict(xc_te)
+        test_preds[name] = pred
         t = evaluate.classification_report_table(test[config.TARGET_CLS], pred, labels)
         test_tables.append(t.assign(mo_hinh=name))
         confusions.append(evaluate.top_confusions(test[config.TARGET_CLS], pred, labels).assign(mo_hinh=name))
+    _save(evaluate.predictions_table(test[config.TIME_COL], test[config.TARGET_CLS], test_preds), config.TBL_CLS_PREDICTIONS)
     best = max(clfs, key=lambda n: clfs[n].best_score_)  # chọn theo F1 macro CV trên train, không nhìn test
     best_pred = clfs[best].predict(xc_te)
     _save(evaluate.error_by_group(test[config.TARGET_CLS], best_pred, test["hour"]), config.TBL_CLS_ERR_HOUR)
@@ -119,6 +121,14 @@ def stage_reduce(clean: pd.DataFrame) -> None:
     ranks = [reduce.rank_features(x_train, train[config.TARGET_CLS]).assign(dich=config.TARGET_CLS),
              reduce.rank_features(x_reg, train[config.TARGET_REG]).assign(dich=config.TARGET_REG)]
     _save(pd.concat(ranks, ignore_index=True), config.TBL_FEATURE_RANK)
+    _save(reduce.compare_with_reduction(train, test), config.TBL_REDUCTION_COMPARE)
+
+
+def stage_cluster(clean: pd.DataFrame) -> None:
+    """Phân cụm k-means (T008, Việt) trên tập huấn luyện; mỗi bảng của clustering.analyze một tệp."""
+    train, _ = data_prep.time_split(clean)
+    for key, table in clustering.analyze(train).items():
+        _save(table, config.TBL_CLUSTER[key])
 
 
 def _transactions_with_train_cuts(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
@@ -211,6 +221,7 @@ def main() -> int:
     stage_figures(clean)
     stage_models(clean)
     stage_reduce(clean)
+    stage_cluster(clean)
     stage_assoc(clean)
     stage_adjust(clean)
     stage_drop_corr(clean)
