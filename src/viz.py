@@ -527,3 +527,29 @@ def plot_feature_importance(
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
     return _save_fig(fig, _importance_filename(name))
+
+
+def plot_cluster_selection(k_table: pd.DataFrame, name: str = "mốc 15 phút") -> Path:
+    """Chọn k cho k-means: quán tính (khuỷu tay) và silhouette theo k; đánh dấu k có silhouette lớn nhất (bảng k, inertia, silhouette)."""
+    required = {"k", "inertia", "silhouette"}
+    if not required.issubset(k_table.columns):
+        raise ValueError(f"Bảng chọn k phải có các cột {sorted(required)}")
+    ks = k_table["k"].to_numpy()
+    best_k = int(ks[int(np.argmax(k_table["silhouette"].to_numpy()))])
+
+    fig = Figure(figsize=(11.0, 4.6))
+    ax1, ax2 = fig.subplots(1, 2)
+    ax1.plot(ks, k_table["inertia"], marker="o", color="#2b83ba")
+    ax1.set_title("Quán tính theo số cụm (khuỷu tay)", fontsize=11.5, fontweight="bold")
+    ax1.set_ylabel("Quán tính (tổng bình phương khoảng cách, không thứ nguyên)")
+    ax2.plot(ks, k_table["silhouette"], marker="o", color="#d7191c")
+    ax2.axvline(best_k, color="#333333", linestyle="--", linewidth=1.0)
+    ax2.set_title(f"Hệ số silhouette theo số cụm (lớn nhất ở k = {best_k})", fontsize=11.5, fontweight="bold")
+    ax2.set_ylabel("Hệ số silhouette (không thứ nguyên)")
+    for ax in (ax1, ax2):
+        ax.set_xlabel("Số cụm k")
+        ax.set_xticks(ks)
+        ax.grid(alpha=0.3)
+    fig.suptitle(f"Chọn số cụm k-means ({name})", fontsize=12.5, fontweight="bold")
+    fig.tight_layout()
+    return _save_fig(fig, "c_12_chon_k_phan_cum.png")
