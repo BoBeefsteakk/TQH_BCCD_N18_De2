@@ -4,7 +4,7 @@ title: Viết Chương 6 báo cáo (kết luận) bằng số từ results
 phase: P4
 checklist: 5.3
 owner: viet
-status: review
+status: done
 due: 23/12/2026
 files: docs/BAOCAO_NHAP_VIET.md
 depends: T005,T007,T008,T010
