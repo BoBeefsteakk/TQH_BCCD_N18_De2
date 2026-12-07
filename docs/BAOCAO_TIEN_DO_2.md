@@ -3,15 +3,15 @@
 Đề tài: phân loại chế độ phụ tải khách hàng công nghiệp (UCI Steel Industry Energy Consumption).
 Phạm vi: khối E, F, G (mã chấm 4.2 đến 5.3). Mốc nội bộ: 18/12/2026. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông) do `python run_all.py` sinh ra.
 
-> Bản chuẩn bị trước, số liệu tính đến **04/12/2026**. Phần đánh dấu **[chờ …]** điền khi task tương ứng xong. Trước khi dùng: cập nhật mục 1, điền các phần chờ, xóa khung này.
+> Bản chuẩn bị trước, số liệu tính đến **07/12/2026** (đã điền T008, T010). Phần đánh dấu **[chờ …]** điền khi task tương ứng xong. Trước khi dùng: cập nhật mục 1, điền các phần chờ, xóa khung này.
 
 ## 1. Tình trạng theo mã chấm
 
 | Mã | Nội dung | Người chính | Trạng thái 04/12 | Minh chứng |
 |---|---|---|---|---|
 | 4.2 | Phân lớp ít nhất 3 mô hình, hồi quy, kiểm định chéo | Phi | Xong | e_01, e_02, g_01, g_03, g_04 (T007) |
-| 4.2 | So sánh có và không giảm chiều | Việt | Chưa làm (hạn 11/12) | T010 |
-| 4.3 | Phân cụm k-means, chọn k, đối chiếu với `Load_Type` | Việt | Chưa làm (hạn 11/12) | T008 |
+| 4.2 | So sánh có và không giảm chiều | Việt | Xong | e_04 (T010) |
+| 4.3 | Phân cụm k-means, chọn k, đối chiếu với `Load_Type` | Việt | Xong | f_01 đến f_06 (T008) |
 | 4.4 | Chia tập theo thời gian, tránh rò rỉ, chỉnh tham số | Phi | Xong | b_03, e_03, g_13 |
 | 3.3 | Hình kết quả mô hình (ma trận nhầm lẫn, độ quan trọng, cụm) | Huấn | Chưa làm (hạn 18/12) | T009 |
 | 5.1 | Bảng ca kiểm thử (Phụ lục D) | Huấn | Chưa làm (hạn 18/12) | T009 |
@@ -43,11 +43,35 @@ Mốc đoán lớp đa số có accuracy 0,529. Cây quyết định tốt nhấ
 
 Bản đủ cột đạt R² gần 1 vì `Usage_kWh` trùng một công thức của công suất phản kháng và hệ số công suất. Năng lực dự báo thật là bản bỏ cột: cây hồi quy giảm RMSE từ 31,49 kWh (đoán bằng trung bình) xuống 18,17 kWh. Khi đó `NSM` (0,77) và loại ngày (0,21) là thuộc tính quan trọng nhất [g_08].
 
-**So sánh có và không giảm chiều** [chờ T010, Việt]: huấn luyện lại các mô hình trên 9 thành phần PCA (giữ 97,5% phương sai [b_04]), cùng tập chia và độ đo.
+**So sánh có và không giảm chiều** (T010) [e_04, b_04]. Huấn luyện lại các mô hình trên 9 thành phần PCA (giữ 97,5% phương sai, thay cho 14 cột), cùng tập chia, lưới tham số và độ đo; PCA khớp chỉ trên tập huấn luyện. Kết quả trên tập kiểm tra:
+
+| Bài toán | Mô hình | Độ đo | 14 cột | 9 thành phần PCA |
+|---|---|---|---|---|
+| Phân lớp | Cây quyết định | F1 macro | 0,657 | 0,618 |
+| Phân lớp | k láng giềng | F1 macro | 0,647 | 0,647 |
+| Phân lớp | Hồi quy logistic | F1 macro | 0,602 | 0,586 |
+| Hồi quy | Cây hồi quy | RMSE (kWh) | 1,04 | 4,92 |
+| Hồi quy | Hồi quy tuyến tính | RMSE (kWh) | 9,33 | 8,96 |
+
+Giảm chiều không cải thiện kết quả ở mô hình nào trừ hồi quy tuyến tính (RMSE giảm 0,37 kWh, R² tăng từ 0,912 lên 0,918); cây quyết định và cây hồi quy kém đi rõ nhất, k láng giềng không đổi. Nhóm giữ bản không giảm chiều. Giới hạn: PCA được khớp một lần trên toàn bộ tập huấn luyện trước khi chia fold, nên điểm kiểm định chéo của bản PCA hơi lạc quan (k láng giềng tăng từ 0,809 lên 0,823); kết luận dựa vào tập kiểm tra, không bị ảnh hưởng.
 
 ## 3. Khối F: phân cụm
 
-[chờ T008, Việt]: k-means trên đặc trưng số đã chuẩn hóa; chọn k bằng khuỷu tay và silhouette, thử k từ 2 đến 10; đối chiếu cụm với `Load_Type`. Nên kiểm thêm xem cụm có tách được hai kiểu lịch phụ tải theo mùa ở mục 4 hay không.
+**Phân cụm các mốc 15 phút** (T008) [f_01 đến f_03]. K-means (khởi tạo ngẫu nhiên cố định, 10 lần) trên 5 cột số đã chuẩn hóa bằng thống kê của tập huấn luyện, thử k từ 2 đến 10. Quy tắc chọn k: silhouette lớn nhất, đạt ở k = 5 (0,544; k = 3 và k = 4 là 0,533 và 0,524). Quán tính giảm mạnh đến k = 3 rồi chậm lại, nên khuỷu tay ở khoảng k = 3; nhóm dùng silhouette vì điểm gãy phải nhìn bằng mắt.
+
+| Cụm | Số mốc | Lớp chiếm nhiều nhất | Tỉ lệ |
+|---|---|---|---|
+| 1 (ban đêm, NSM trung bình khoảng 4 giờ sáng) | 9.352 | Light | 100,0% |
+| 4 (khoảng 23 giờ) | 1.570 | Light | 58,2% |
+| 3 (ban ngày, công suất phản kháng trễ trung bình 40,2 kVarh) | 6.331 | Maximum | 51,7% |
+| 2 | 5.379 | Medium | 51,1% |
+| 0 | 5.400 | Medium | 48,2% |
+
+Cụm tách được Light khỏi phần còn lại nhưng không tách được Medium và Maximum: bốn cụm ban ngày và tối đều lẫn hai lớp này. Điều đó trùng với chỗ mô hình phân lớp nhầm nhiều nhất [g_02].
+
+**Phân cụm theo ngày** [f_04 đến f_06]. Mỗi ngày thường của tập huấn luyện (210 ngày) là một hồ sơ 96 giá trị `Usage_kWh`; bỏ cuối tuần vì khác biệt ngày thường và cuối tuần đã rõ [b_07]. Silhouette thấp (cao nhất 0,287 ở k = 3) nên cấu trúc cụm yếu. Ba cụm gồm 127, 69 và 14 ngày. Cụm 69 ngày có tiêu thụ cao hơn: gồm 32 trong 43 ngày thường của tháng 1 và 2, nhưng cũng có 37 ngày từ tháng 3 đến tháng 10. Cụm 127 ngày chủ yếu là tháng 3 đến tháng 10; cụm 14 ngày tiêu thụ rất thấp (có thể là ngày nghỉ hoặc dừng máy, chưa kiểm tra). Hai cụm lớn có cùng hình dạng theo giờ (đỉnh quanh 9 đến 11 giờ và 14 đến 16 giờ), chỉ khác mức, rõ nhất ban đêm: 0 giờ trung bình 18,3 kWh ở cụm cao so với 4,5 kWh ở cụm còn lại.
+
+Vì vậy phân cụm theo điện năng không tách được hai kiểu lịch ở mục 4: giờ cao điểm của điện năng không dời sang buổi tối, trong khi nhãn Maximum thì dời [b_08]. Cách gán nhãn `Load_Type` không được mô tả nên nguyên nhân của chỗ lệch này là **UNKNOWN**.
 
 ## 4. Khối G: đánh giá và phân tích lỗi
 
@@ -89,7 +113,8 @@ Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp v�
 | Vấn đề | Ảnh hưởng | Cách xử lý |
 |---|---|---|
 | Lịch phụ tải đổi theo giai đoạn | Điểm tập kiểm tra thấp hơn kiểm định chéo nhiều | Đã phân tích và nêu rõ; đề xuất hướng cải thiện |
-| [chờ: tiến độ T008, T009, T010] | | |
+| Phân cụm theo ngày có cấu trúc yếu (silhouette 0,287) | Không dùng cụm để chứng minh hai kiểu lịch theo mùa | Chỉ nêu là không tách được, không suy diễn thêm |
+| [chờ: tiến độ T009] | | |
 
 ## 7. Kế hoạch đến hết tháng 12
 
