@@ -123,6 +123,6 @@ Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp v�
 | Việc | Người | Hạn |
 |---|---|---|
 | Chương 6 kết luận (T012) | Việt | 23/12 |
-| Dàn ý slide và kịch bản demo (T013) | Việt | 30/12 |
-| Danh mục hình, bảng, tài liệu tham khảo, định dạng (T014) | Huấn | 31/12 |
+| Dàn ý slide và kịch bản demo (T013) | Việt | 14/12 (có thể lùi đến 30/12) |
+| Danh mục hình, bảng, tài liệu tham khảo, định dạng (T014) | Huấn | 16/12 (có thể lùi đến 31/12) |
 | Ghép bản nháp toàn báo cáo; mọi người viết xong phần mình | Cả nhóm | 28/12 |

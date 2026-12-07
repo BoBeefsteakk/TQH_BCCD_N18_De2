@@ -30,7 +30,7 @@ Ngày thi: **10/01/2027** (Phi báo). Ngày giao đề và hạn nộp thật: *
 | M2 | 04/12/2026 | T004 (Huấn), T005, T011 (Việt); Phi chốt Chương 1, 4.1 | Báo cáo tiến độ 1 (khối B, C, D: 2.1 đến 4.1) + notebook |
 | M3 | 11/12/2026 | T008, T010 (Việt); Phi chốt 4.4 | Phân cụm; so sánh có/không giảm chiều |
 | M4 | 18/12/2026 | T009 (Huấn); Phi chốt 5.2, 5.3 | Báo cáo tiến độ 2 (khối E, F, G) + bản nháp toàn báo cáo |
-| M5 | 23/12 đến 31/12/2026 | T012 (23/12), T013 (30/12), T014 (31/12); mọi người viết xong phần mình trước 28/12 | Chương 6; dàn ý slide; danh mục, tài liệu tham khảo |
+| M5 | 23/12 đến 31/12/2026 | T012 (23/12), T013 (14/12, lùi tối đa 30/12), T014 (16/12, lùi tối đa 31/12); mọi người viết xong phần mình trước 28/12 | Chương 6; dàn ý slide; danh mục, tài liệu tham khảo |
 | M6 | 04/01/2027 | Chốt báo cáo (Phi ghép Google Docs, cả nhóm đọc); chạy `run_all.py` từ dữ liệu gốc | Báo cáo PDF, DOCX; bảng tự đánh giá (Phụ lục C) xác nhận |
 | M7 | 05/01/2027 | Tệp nén `D18CNPM1_Nhom18_De2.zip` | Hạn nội bộ nộp, sớm 3 ngày so với 08/01 |
 | M8 | 06/01 đến 09/01/2027 | Dự phòng, slide, tập trình bày 10 phút và vấn đáp | Mỗi người trả lời được phần mình và phần chung |
