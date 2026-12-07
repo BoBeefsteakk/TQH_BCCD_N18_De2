@@ -48,3 +48,31 @@ def test_rank_features_puts_signal_first():
 def test_rank_features_is_reproducible():
     x, y_cls, _ = _fake()
     pd.testing.assert_frame_equal(reduce.rank_features(x, y_cls), reduce.rank_features(x, y_cls))
+
+
+def _fake_frame(n=200):
+    """Bảng có đủ cột mà data_prep.make_features cần; Load_Type và Usage_kWh phụ thuộc NSM."""
+    rng = np.random.default_rng(config.SEED)
+    nsm = rng.integers(0, 96, n) * 900
+    df = pd.DataFrame({c: rng.uniform(0, 100, n) for c in config.FEATURE_COLS_NUMERIC})
+    df["NSM"] = nsm
+    df["WeekStatus"] = rng.choice(["Weekday", "Weekend"], n)
+    df["Day_of_week"] = rng.choice(["Monday", "Sunday"], n)
+    df[config.TARGET_CLS] = np.array(config.LOAD_CLASSES)[nsm * len(config.LOAD_CLASSES) // (96 * 900)]
+    df[config.TARGET_REG] = nsm / 900 + rng.normal(size=n)
+    return df
+
+
+def test_compare_with_reduction_table_shape():
+    df = _fake_frame()
+    train, test = df.iloc[:150], df.iloc[150:]
+    table = reduce.compare_with_reduction(train, test)
+    n_cls, n_reg = len(config.CLASSIFIER_GRID), len(config.REGRESSOR_GRID)
+    assert len(table) == 2 * (n_cls + n_reg)
+    assert set(table["dau_vao"]) == {reduce.INPUT_RAW, reduce.INPUT_PCA}
+    cls, reg = table[table["bai_toan"] == "cls"], table[table["bai_toan"] == "reg"]
+    assert cls[["f1_macro_cv", "f1_macro", "accuracy"]].notna().all().all()
+    assert cls[["rmse", "mae", "r2"]].isna().all().all()
+    assert reg[["rmse_cv", "mae", "rmse", "r2"]].notna().all().all()
+    raw, pca = table[table["dau_vao"] == reduce.INPUT_RAW], table[table["dau_vao"] == reduce.INPUT_PCA]
+    assert (pca["so_cot"].to_numpy() <= raw["so_cot"].to_numpy()).all()

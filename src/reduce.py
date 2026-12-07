@@ -1,4 +1,4 @@
-"""Khối B - giảm chiều, chọn thuộc tính (chủ: Việt). Task T006; T010 (so sánh có/không giảm chiều) nối thêm sau.
+"""Khối B - giảm chiều, chọn thuộc tính (chủ: Việt). Task T006; T010: so sánh có và không giảm chiều (compare_with_reduction).
 
 Mọi phép khớp (chuẩn hóa, PCA, xếp hạng thuộc tính) chỉ dùng tập huấn luyện rồi áp sang tập kiểm tra
 (docs/CONVENTIONS.md mục 2). Thông số lấy từ src/config.py.
@@ -12,7 +12,10 @@ from sklearn.feature_selection import mutual_info_classif, mutual_info_regressio
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src import config
+from src import config, data_prep, evaluate, models
+
+INPUT_RAW = "khong_giam_chieu"
+INPUT_PCA = "pca"
 
 
 def pca_reduce(x_train: pd.DataFrame, x_test: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, object]:
@@ -57,3 +60,45 @@ def rank_features(x_train: pd.DataFrame, y_train: pd.Series) -> pd.DataFrame:
     # Sắp ổn định: cột bằng điểm (WeekStatus_Weekday/Weekend) giữ thứ tự cột gốc trên mọi máy
     return pd.DataFrame({"feature": x_train.columns, "score": scores}).sort_values(
         "score", ascending=False, kind="stable", ignore_index=True)
+
+
+def _pca_frame(z: np.ndarray, index: pd.Index) -> pd.DataFrame:
+    return pd.DataFrame(z, index=index, columns=[f"PC{i + 1}" for i in range(z.shape[1])])
+
+
+def compare_with_reduction(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+    """So sánh có và không giảm chiều (T010): cùng mô hình, cùng tập chia, cùng độ đo như bản gốc (T007).
+
+    Mỗi bài toán ('cls': Load_Type, 'reg': Usage_kWh) lấy đặc trưng từ data_prep.make_features; bản PCA dùng
+    pca_reduce (chuẩn hóa và PCA khớp chỉ trên train, giữ config.PCA_VARIANCE). Cả hai bản đều tune bằng
+    models.train_classifiers / models.train_regressors (lưới và kiểm định chéo của config) rồi đo trên tập kiểm tra.
+
+    Trả mỗi (bài toán, đầu vào, mô hình) một dòng. Phân lớp điền f1_macro_cv, f1_macro, accuracy; hồi quy điền
+    rmse_cv, mae, rmse, r2; cột không áp dụng để trống.
+
+    Giới hạn: PCA khớp một lần trên toàn bộ train trước khi chia fold, nên điểm kiểm định chéo của bản PCA nhìn thấy
+    phân phối của fold kiểm định (không thấy nhãn). Điểm trên tập kiểm tra không bị ảnh hưởng.
+    """
+    rows = []
+    for task, target in (("cls", config.TARGET_CLS), ("reg", config.TARGET_REG)):
+        x_train, x_test = data_prep.make_features(train, test, task)
+        z_train, z_test, _ = pca_reduce(x_train, x_test)
+        inputs = {INPUT_RAW: (x_train, x_test),
+                  INPUT_PCA: (_pca_frame(z_train, x_train.index), _pca_frame(z_test, x_test.index))}
+        trainer = models.train_classifiers if task == "cls" else models.train_regressors
+        y_train, y_test = train[target], test[target]
+        for input_name, (xtr, xte) in inputs.items():
+            for name, m in trainer(xtr, y_train).items():
+                row = {"bai_toan": task, "dau_vao": input_name, "so_cot": xtr.shape[1], "mo_hinh": name,
+                       "tham_so_tot_nhat": str(m.best_params_)}
+                pred = m.predict(xte)
+                if task == "cls":
+                    rep = evaluate.classification_report_table(y_test, pred, config.LOAD_CLASSES).set_index("lop")
+                    row.update(f1_macro_cv=m.best_score_, f1_macro=rep.loc["macro_avg", "f1"],
+                               accuracy=rep.loc["accuracy", "f1"])
+                else:
+                    row.update(rmse_cv=-m.best_score_, **evaluate.regression_report(y_test, pred))
+                rows.append(row)
+    columns = ["bai_toan", "dau_vao", "so_cot", "mo_hinh", "tham_so_tot_nhat",
+               "f1_macro_cv", "f1_macro", "accuracy", "rmse_cv", "mae", "rmse", "r2"]
+    return pd.DataFrame(rows).reindex(columns=columns)
