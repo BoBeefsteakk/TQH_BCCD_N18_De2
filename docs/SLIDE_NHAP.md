@@ -1,0 +1,107 @@
+# Dàn ý slide và kịch bản demo (T013, Việt)
+
+Bản slide thật làm ngoài git; file này là dàn ý để cả nhóm thống nhất. Trình bày 10 phút, vấn đáp 5–10 phút (theo đề). Mọi số lấy từ `results/tables/` (tên bảng trong ngoặc vuông), hình từ `results/figures/`. Hình đánh dấu **[chờ T009]** là hình kết quả mô hình Huấn đang làm; số hình trong báo cáo dẫn sau khi chốt danh mục hình (T014).
+
+Trạng thái (07/12/2026): bản nháp đầu, chờ Phi và Huấn góp ý phân công.
+
+## 1. Phân công nói và thời lượng
+
+| Người | Slide | Thời lượng | Phần sẽ bị hỏi sâu khi vấn đáp |
+|---|---|---|---|
+| Phi | 1, 2, 3, 7, 8 | khoảng 4 phút | dữ liệu, rò rỉ, chia tập, mô hình phân lớp, phân tích lỗi |
+| Huấn | 4, 5, 9 | khoảng 2,5 phút | biểu đồ, từ điển dữ liệu, ca kiểm thử, hồi quy |
+| Việt | 6, 10, 11, 12 | khoảng 3,5 phút (gồm demo) | luật kết hợp, giảm chiều, phân cụm, kết luận, demo |
+
+Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời được phần của mình (mã chấm 7.3). Phần chung (câu hỏi phân tích, chia tập theo thời gian, lịch đổi theo giai đoạn) cả ba phải nói được.
+
+## 2. Dàn ý từng slide
+
+**Slide 1. Tiêu đề** (Phi, 15 giây)
+- Phân loại chế độ phụ tải của khách hàng công nghiệp; Đề 2, nhóm 18, lớp D18CNPM1; ba thành viên và vai trò.
+
+**Slide 2. Bài toán và câu hỏi phân tích** (Phi, 40 giây)
+- Bối cảnh: điện lực cần biết khi nào khách hàng lớn ở chế độ cực đại; nhà máy thép, mỗi 15 phút một bản ghi, cả năm 2018.
+- Ba câu hỏi: (1) chế độ phụ tải theo khung giờ, ngày; (2) mô hình nhận biết chính xác đến đâu; (3) thuộc tính nào ảnh hưởng nhiều nhất đến điện năng.
+- Quy trình CRISP-DM (Hình 3.1 của báo cáo).
+
+**Slide 3. Dữ liệu, tiền xử lý, rò rỉ** (Phi, 50 giây)
+- 35.040 dòng, 11 cột, không thiếu; ngoại lai 1,5×IQR chỉ đánh dấu, không xóa [b_01, b_02].
+- CO2 tương quan 0,988 với `Usage_kWh` nên bị loại; cây chỉ dùng `Usage_kWh` đoán `Load_Type` chỉ đúng 0,648 nên `Load_Type` không suy ra trực tiếp từ điện năng [b_03].
+- Chia theo thời gian: 80% đầu năm huấn luyện, 20% cuối năm (20/10 đến 31/12) kiểm tra; mọi phép khớp chỉ trên tập huấn luyện.
+
+**Slide 4. Chế độ phụ tải theo giờ và ngày** (Huấn, 50 giây)
+- Hình: `c_03_heatmap_gio_thu.png`, `c_01_phan_bo_usage_kwh_theo_load_type.png`.
+- 0h–6h: 100% `Light_Load`; 12–18h nhiều cực đại nhất (44,7%) [b_06]. Chủ nhật 80,9% nhẹ [b_07].
+
+**Slide 5. Quan hệ giữa các thuộc tính** (Huấn, 45 giây)
+- Hình: `c_04_tan_xa_phan_khang_tre_dien_nang.png`, `c_06_ma_tran_tuong_quan.png`.
+- Công suất phản kháng trễ tăng theo điện năng; cặp công suất phản kháng sớm và hệ số công suất sớm tương quan cao, nhóm thử bỏ từng cột và giữ cả hai [d_02, g_14].
+
+**Slide 6. Luật kết hợp** (Việt, 50 giây)
+- Rời rạc hóa: khung giờ, mức tiêu thụ, mức hệ số công suất (tam phân vị của tập huấn luyện); Apriori, vế phải là `Load_Type`; 52 luật qua ngưỡng [d_01].
+- "0h–6h → `Light_Load`": đúng 100% trên cả hai tập. Luật dẫn tới `Maximum_Load` có confidence 0,74–0,79 trên tập huấn luyện nhưng chỉ 0,28–0,29 trên tập kiểm tra [d_03]: dấu hiệu đầu tiên của việc lịch đổi theo giai đoạn.
+
+**Slide 7. Phân lớp `Load_Type`** (Phi, 60 giây)
+- Bảng: ba mô hình, F1 macro kiểm định chéo và trên tập kiểm tra [e_01, g_01]. Cây quyết định tốt nhất: accuracy 0,746, F1 macro 0,657; đoán lớp nhiều nhất chỉ 0,529 (tính từ số mẫu ở g_01).
+- F1 từng lớp: nhẹ 0,963, trung bình 0,559, cực đại 0,450; trung bình và cực đại nhầm lẫn nhau (775 và 733 mốc) [g_02].
+- Hình: ma trận nhầm lẫn của cây **[chờ T009]**.
+
+**Slide 8. Vì sao điểm kiểm tra thấp: lịch đổi theo giai đoạn** (Phi, 60 giây)
+- Bảng gọn từ b_08: tháng 3–10, cực đại vào 12–18h; tháng 11–2, cực đại chuyển sang 18–24h.
+- Ba bằng chứng: fold chứa tháng 1, 2 chỉ 0,593 [g_13]; tháng 11, 12 chỉ đúng 69,0% và 70,8% còn cuối tháng 10 đúng 98,7% [g_10]; 18–24h có 36,4% cực đại thật nhưng mô hình chỉ đoán 0,7% [g_11].
+- Đã thử trọng số lớp và đặc trưng trễ: không cải thiện [g_09]. Vì sao lịch đổi: **UNKNOWN** (cách gán nhãn không được mô tả).
+
+**Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Huấn, 55 giây)
+- Đủ cột: cây hồi quy R² 0,999 vì `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03].
+- Bỏ 4 cột đó: RMSE 18,17 kWh, R² 0,665; quan trọng nhất là `NSM` (0,77) và ngày thường hay cuối tuần (0,21) [g_04, g_08].
+- Hình: độ quan trọng thuộc tính **[chờ T009]**.
+
+**Slide 10. Giảm chiều và phân cụm** (Việt, 60 giây)
+- PCA: 14 cột còn 9 thành phần (97,5% phương sai [b_04]); không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618, nên giữ bản không giảm chiều [e_04].
+- k-means trên 5 cột số đã chuẩn hóa: chọn k = 5 theo silhouette (0,544) [f_01]; một cụm 100% nhẹ, các cụm còn lại lẫn trung bình và cực đại [f_02].
+- Phân cụm điện năng theo ngày không tách được hai kiểu lịch: giờ cao điểm điện năng không dời sang tối [f_06], trong khi nhãn cực đại thì dời [b_08].
+- Hình: khuỷu tay và silhouette **[chờ T009]**.
+
+**Slide 11. Kết luận và hạn chế** (Việt, 50 giây)
+- Trả lời ngắn ba câu hỏi (theo mục 6.1 của báo cáo).
+- Hạn chế: một nhà máy một năm, tập kiểm tra cuối năm; nhãn do nguồn gán (**UNKNOWN**); hồi quy có quan hệ vật lý.
+- Hướng phát triển (đề xuất): đặc trưng giai đoạn trong năm, đánh giá nhiều đoạn thời gian, Random Forest.
+
+**Slide 12. Demo và kiểm thử** (Việt, khoảng 1 phút 30 giây)
+- Chạy lại từ dữ liệu gốc bằng một lệnh; bảng ca kiểm thử (Phụ lục D, Huấn) **[chờ T009]**. Kịch bản ở mục 3.
+
+## 3. Kịch bản demo
+
+Mục tiêu: chứng minh mọi số trong slide do mã của nhóm sinh ra từ dữ liệu gốc (mã chấm 7.2).
+
+**Chuẩn bị trước buổi thi** (máy trình bày, đã clone repo và tải dữ liệu theo `README.md`):
+1. `.\.venv\Scripts\Activate.ps1`, `$env:PYTHONUTF8=1`, `python scripts\doctor.py` không có lỗi về thư viện hay dữ liệu.
+2. Chạy trọn `python run_all.py` một lần trước để chắc chạy được, ghi lại thời gian chạy.
+3. Mở sẵn: một cửa sổ PowerShell ở thư mục repo; thư mục `results\tables` trong Explorer; tệp `results\tables\g_01_phan_lop_tung_lop.csv`.
+
+**Thời gian chạy:** `python run_all.py` mất **176 giây** (khoảng 3 phút) trên máy của Việt ngày 07/12/2026, phần lâu nhất là phân cụm (tính silhouette). Quá dài để chạy và chờ giữa bài nói 10 phút, nên khởi động từ đầu buổi.
+
+**Trên lớp:**
+1. Trước slide 1: ở cửa sổ PowerShell, xóa bảng cũ để thấy bảng được sinh lại (`Remove-Item results\tables\*.csv`), rồi chạy `python run_all.py`. Để cửa sổ chạy trong khi trình bày slide 1 đến 11.
+2. Slide 12 (lúc đó đã chạy xong): chuyển sang cửa sổ PowerShell, chỉ dòng `Xong. Bảng ở ...`; mở thư mục `results\tables` thấy các bảng vừa sinh (giờ sửa đổi là hôm nay).
+3. Mở `g_01_phan_lop_tung_lop.csv`: dòng `macro_avg` của `decision_tree` là 0,657, đúng số trên slide 7.
+4. Nếu còn thời gian: `python -m pytest` (khoảng 20 giây) để thấy toàn bộ test xanh.
+
+Chạy lại trên máy khác có thể lệch ở chữ số thập phân cuối (khoảng 15 chữ số sau dấu phẩy) do sai số dấu phẩy động; mọi số làm tròn trên slide không đổi. Đo lại thời gian trên máy trình bày khi chuẩn bị.
+
+**Phương án dự phòng:** quay màn hình một lần chạy đầy đủ trước buổi thi; nếu máy lớp lỗi thì chiếu video và mở các CSV có sẵn.
+
+## 4. Câu hỏi vấn đáp dự kiến (mỗi người chuẩn bị phần mình)
+
+| Người | Câu hỏi | Ý trả lời và bảng |
+|---|---|---|
+| Phi | Vì sao chia theo thời gian, không chia ngẫu nhiên? | Mốc 15 phút liền kề gần giống nhau, chia ngẫu nhiên thì tập kiểm tra gần như đã thấy; chia theo thời gian giống cách dùng thật |
+| Phi | Vì sao điểm kiểm định chéo 0,867 mà tập kiểm tra chỉ 0,657? | Lịch đổi theo giai đoạn [b_08, g_10, g_13] |
+| Phi | Vì sao chọn F1 macro làm độ đo chính? | Ba lớp lệch nhau (nhẹ khoảng một nửa), accuracy để lớp lớn lấn át |
+| Huấn | Heatmap giờ × thứ cho thấy gì? | 0h–6h luôn nhẹ, chủ nhật nhẹ, cực đại ban ngày ngày thường [b_06, b_07] |
+| Huấn | Vì sao hồi quy đủ cột R² gần 1 mà vẫn phải làm bản bỏ cột? | `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03, g_04] |
+| Huấn | Bảng ca kiểm thử kiểm những gì? | [chờ T009] |
+| Việt | Rời rạc hóa thế nào, vì sao dùng tam phân vị của tập huấn luyện? | Ba mức theo tam phân vị train để không nhìn tập kiểm tra; khung giờ theo `HOUR_BIN_EDGES` |
+| Việt | Chọn k thế nào? | Silhouette lớn nhất, k = 5; khuỷu tay ở khoảng k = 3 để đối chiếu [f_01] |
+| Việt | Vì sao PCA không giúp? | Cây cắt theo từng trục, thành phần chính trộn `NSM` với cột điện nên mất ngưỡng rõ; chỉ 14 cột nên không cần giảm cho tốc độ [e_04] |
+| Việt | Vì sao phải chuẩn hóa trước PCA và k-means? | `NSM` tới 85.500 còn hệ số công suất 0–100; không chuẩn hóa thì khoảng cách gần như chỉ đo `NSM` |

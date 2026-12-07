@@ -4,7 +4,7 @@ title: Soạn dàn ý slide 10-12 trang và kịch bản demo
 phase: P4
 checklist: 7.2
 owner: viet
-status: todo
+status: doing
 due: 30/12/2026
 files: docs/SLIDE_NHAP.md
 depends: T007
@@ -29,4 +29,13 @@ Chuyển từ Phi (19/11/2026). Soạn dàn ý slide 10–12 trang (mỗi trang:
 - `python -m pytest` không có test đỏ.
 
 ## Kết quả (người làm điền)
-(Đã làm gì, lệnh đã chạy, kết quả test/số liệu, chỗ còn dở hoặc không chắc.)
+**Bản nháp đầu (07/12/2026)** ở `docs/SLIDE_NHAP.md`; task vẫn `doing`.
+- 12 slide, mỗi slide: người nói, thời lượng, ý chính, bảng hoặc hình từ `results/`. Phân công: Phi slide 1, 2, 3, 7, 8 (khoảng 4 phút); Huấn 4, 5, 9 (khoảng 2,5 phút); Việt 6, 10, 11, 12 (khoảng 3,5 phút, gồm demo). Mỗi người nói phần mình viết mã.
+- Kịch bản demo: `python run_all.py` chạy hết 176 giây trên máy Việt (đo ngày 07/12), nên khởi động trước slide 1 và mở kết quả ở slide 12. Chạy lại cho 3 bảng (b_03, f_01, f_04) chỉ lệch ở chữ số thập phân cuối so với bản trên main, mọi số làm tròn không đổi; mình không commit các bảng đó.
+- Thêm bảng câu hỏi vấn đáp dự kiến cho từng người (mã chấm 7.3).
+- Số trên slide đối chiếu với CSV: b_03, b_04, b_06, b_07, b_08, d_01, d_03, e_04, f_01, f_02, g_01, g_02, g_04, g_08, g_10, g_11, g_13.
+
+**Còn dở / cần Phi, Huấn xem:**
+- Phi và Huấn xem phân công slide và thời lượng.
+- Hình ma trận nhầm lẫn, độ quan trọng thuộc tính, khuỷu tay và silhouette, bảng ca kiểm thử: chờ T009 (Huấn).
+- Thời gian chạy đo lại trên máy trình bày.
