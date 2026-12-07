@@ -46,13 +46,12 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 | **Bảng 3.2** | 3.4 | Tổng hợp thuật toán, độ đo và lý do lựa chọn | `docs/BAOCAO_NHAP_VIET.md`, `src/config.py` |
 | **Bảng 4.1** | 4.1.1 | Kết quả kiểm tra chất lượng dữ liệu trước và sau làm sạch | `b_01_chat_luong_truoc.csv`, `b_02_chat_luong_sau.csv` |
 | **Bảng 4.2** | 4.1.2 | Kết quả kiểm tra rò rỉ thông tin (`CO2(tCO2)`, `Usage_kWh → Load_Type`) | `b_03_kiem_ro_ri.csv` |
-| **Bảng 4.3** | 4.1.4 | Phương sai giải thích của các thành phần chính PCA và xếp hạng thông tin tương hỗ | `b_04_pca_phuong_sai.csv`, `b_05_xep_hang_thuoc_tinh.csv` |
-| **Bảng 4.4** | 4.3 | Các luật kết hợp hàng đầu (vế phải `Load_Type`) trên tập huấn luyện và kiểm chứng trên tập kiểm tra | `d_01_luat_ket_hop.csv`, `d_03_luat_tren_tap_kiem_tra.csv` |
-| **Bảng 4.5** | 4.3 | Các cặp thuộc tính số có hệ số tương quan cao (Pearson và Spearman) | `d_02_tuong_quan.csv`, `g_14_thu_bo_cot_tuong_quan_cao.csv` |
-| **Bảng 4.6** | 4.4.2 | Lưới siêu tham số và kết quả chọn trên tập huấn luyện (kiểm định chéo 5 lần) | `e_01_phan_lop_cv.csv`, `e_02_hoi_quy_cv.csv`, `e_03_chinh_tham_so.csv` |
-| **Bảng 4.7** | 4.4.3 | So sánh hiệu năng các mô hình khi có và không giảm chiều PCA (14 cột so với 9 thành phần) | `e_04_so_sanh_giam_chieu.csv` |
-| **Bảng 4.8** | 4.5 | Chỉ số inertia, silhouette chọn k và đối chiếu 5 cụm k-means với `Load_Type` | `f_01_chon_k.csv`, `f_02_cum_va_load_type.csv`, `f_03_tam_cum.csv` |
-| **Bảng 4.9** | 4.5 | Phân cụm hồ sơ điện năng theo ngày thường (chọn k, phân bố theo tháng và hồ sơ cụm) | `f_04_chon_k_ngay.csv`, `f_05_cum_ngay_theo_thang.csv`, `f_06_ho_so_cum_ngay.csv` |
+| **Bảng 4.3** | 4.3 | Các luật kết hợp hàng đầu theo lift (vế phải `Load_Type`) và kiểm chứng trên tập kiểm tra | `d_01_luat_ket_hop.csv`, `d_03_luat_tren_tap_kiem_tra.csv` |
+| **Bảng 4.4** | 4.4.2 | Lưới tham số và kết quả chọn trên tập huấn luyện (khớp bản nháp của Phi) | `e_01_phan_lop_cv.csv`, `e_02_hoi_quy_cv.csv`, `e_03_chinh_tham_so.csv` |
+| **Bảng 4.5** | 4.4.3 | So sánh hiệu năng các mô hình khi có và không giảm chiều PCA (14 cột so với 9 thành phần; khớp bản nháp của Phi) | `e_04_so_sanh_giam_chieu.csv`, `b_04_pca_phuong_sai.csv` |
+| **Bảng 4.6** | 4.5 | Chỉ số chọn k, đối chiếu 5 cụm k-means với `Load_Type` và hồ sơ phân cụm theo ngày | `f_01_chon_k.csv` đến `f_06_ho_so_cum_ngay.csv` |
+| *(Bổ sung 4.1.4)* | 4.1.4 | Phương sai giải thích từng thành phần PCA và xếp hạng thông tin tương hỗ *(chèn số liền mạch nếu đưa thành bảng riêng ở T018)* | `b_04_pca_phuong_sai.csv`, `b_05_xep_hang_thuoc_tinh.csv` |
+| *(Bổ sung 4.3)* | 4.3 | Cặp thuộc tính số tương quan cao và thử nghiệm giữ/bỏ cặp tương quan cao *(chèn số liền mạch nếu đưa thành bảng riêng ở T018)* | `d_02_tuong_quan.csv`, `g_14_thu_bo_cot_tuong_quan_cao.csv` |
 | **Bảng 5.1** | 5.2.1 | So sánh các mô hình phân lớp trên tập kiểm tra (7.008 bản ghi) | `g_01_phan_lop_tung_lop.csv`, `e_01_phan_lop_cv.csv` |
 | **Bảng 5.2** | 5.2.1 | Precision, Recall và F1 theo từng lớp của mô hình Cây quyết định | `g_01_phan_lop_tung_lop.csv` |
 | **Bảng 5.3** | 5.2.2 | Kết quả hồi quy `Usage_kWh` (bản đủ cột và bản đối chứng bỏ 4 cột vật lý) | `g_03_hoi_quy_kiem_tra.csv`, `g_04_hoi_quy_bo_cot_vat_ly.csv` |
@@ -68,8 +67,8 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 | **Phụ lục B** | Phụ lục | Kế hoạch, phân công, nhật ký tiến độ hằng tuần và bảng rủi ro | `docs/PROJECT_RECORDS.md` |
 | **Phụ lục C** | Phụ lục | Bảng tự đánh giá đóng góp cá nhân (tổng 100%, cả nhóm xác nhận) | `docs/PROJECT_RECORDS.md` |
 | **Phụ lục D** | Phụ lục / 5.1 | Bảng ca kiểm thử hệ thống và mô hình (`KT01`–`KT12`) | `docs/TESTCASES.md` |
-| **Phụ lục E** | Phụ lục | Khai báo công cụ AI và mục đích sử dụng (mỗi thành viên tự khai trung thực) | Cả nhóm tự điền trước khi nộp |
-| **Phụ lục F** | Phụ lục | Hướng dẫn chạy mã (`python run_all.py`) và bảng truy vết hình/bảng | `README.md`, `docs/trace_huan.md` |
+| **Phụ lục E** | Phụ lục | Khai báo công cụ AI và mục đích sử dụng (yêu cầu của đề; mỗi thành viên tự khai trung thực) | Cả nhóm tự điền trước khi nộp |
+| **Phụ lục F** | Phụ lục | Hướng dẫn chạy mã (`python run_all.py`) và bảng truy vết hình/bảng *(quy ước nhóm tự bổ sung, không phải yêu cầu bắt buộc của đề)* | `README.md`, `docs/trace_huan.md` |
 
 ### 2.2 Kiểm kê đủ 37 tệp bảng CSV trong `results/tables/`
 
@@ -115,13 +114,14 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 
 ## 4. Tài liệu tham khảo (chuẩn IEEE nhất quán)
 
-> **Quy tắc trích dẫn trong thân bài:** Ghi số thứ tự trong ngoặc vuông `[1]`, `[2]`, … ngay sau câu hoặc bảng/hình có sử dụng nguồn. **Không đưa tài liệu chưa đọc/chưa dùng.** Các mục đánh dấu `NOT VERIFIED` cần đối chiếu lại thông tin xuất bản chính xác trên slide học phần trước khi xuất bản cuối.
+> **Quy tắc trích dẫn trong thân bài:** Ghi số thứ tự trong ngoặc vuông `[1]`, `[2]`, … ngay sau câu hoặc bảng/hình có sử dụng nguồn. **Không đưa tài liệu chưa đọc/chưa dùng.**
+> **Lưu ý soát trước khi xuất cuối (T018):** Các mục `[3]`, `[4]`, `[5]` phải đối chiếu trực tiếp với slide học phần; **mục nào nhóm chưa đọc hoặc không có trong slide thì xóa khỏi danh mục** (không giữ lại cho đủ số).
 
-1. **[1]** UCI Machine Learning Repository, *Steel Industry Energy Consumption Dataset*, 2023. [Online]. Available: https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip (truy cập ngày 18/11/2026; SHA-256 xác nhận trong `src/config.py`).
+1. **[1]** UCI Machine Learning Repository, *Steel Industry Energy Consumption Dataset*, năm phát hành: `UNKNOWN`. [Online]. Available: https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip (ngày truy cập trang nguồn: `UNKNOWN`; tệp dữ liệu được tải về kiểm tra ở T001 và chốt SHA-256 trong `src/config.py`).
 2. **[2]** C. Shearer, "The CRISP-DM model: The new blueprint for data mining," *Journal of Data Warehousing*, vol. 5, no. 4, pp. 13–22, 2000.
-3. **[3]** J. Han, M. Kamber, and J. Pei, *Data Mining: Concepts and Techniques*, 3rd ed. Waltham, MA, USA: Morgan Kaufmann, 2012. *(tài liệu học phần; kiểm lại ấn bản chính xác ghi trên slide)*
-4. **[4]** S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed. Hoboken, NJ, USA: Pearson, 2022. *(`NOT VERIFIED` chương/mục trích theo slide học phần)*
-5. **[5]** Lê Văn Phùng và Quách Xuân Trưởng, *Giáo trình Khai phá dữ liệu*, 2017. *(`NOT VERIFIED` tên sách đầy đủ và nhà xuất bản theo slide học phần — cần đối chiếu lại trước khi nộp)*
+3. **[3]** J. Han, M. Kamber, and J. Pei, *Data Mining: Concepts and Techniques*, 3rd ed. Waltham, MA, USA: Morgan Kaufmann, 2012. *(`NOT VERIFIED` — cần đối chiếu slide học phần ở T018; nếu chưa đọc hoặc không có trong slide thì xóa)*
+4. **[4]** S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed. Hoboken, NJ, USA: Pearson, 2022. *(`NOT VERIFIED` — cần đối chiếu slide học phần ở T018; nếu chưa đọc hoặc không có trong slide thì xóa)*
+5. **[5]** Lê Văn Phùng và Quách Xuân Trưởng *(tên tác giả `NOT VERIFIED`)*, *Giáo trình Khai phá dữ liệu* *(tên sách, năm xuất bản `2017` và nhà xuất bản đều `NOT VERIFIED`)* — ghi theo dàn ý sơ bộ; **cần đối chiếu trực tiếp slide học phần ở T018, nếu không xác minh được hoặc chưa đọc thì xóa**.
 6. **[6]** F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011. [Online]. Available: https://scikit-learn.org/ (thư viện dùng trong mã nguồn: `scikit-learn 1.9.1`).
 7. **[7]** S. Raschka, "MLxtend: Providing machine learning and data science utilities and extensions to Python's scientific computing stack," *Journal of Open Source Software*, vol. 3, no. 24, p. 638, Apr. 2018. [Online]. Available: https://rasbt.github.io/mlxtend/ (thư viện dùng trong mã nguồn: `mlxtend 0.25.0`).
 8. **[8]** C. R. Harris *et al.*, "Array programming with NumPy," *Nature*, vol. 585, pp. 357–362, Sep. 2020. (`numpy 2.5.5`).
@@ -134,7 +134,7 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 
 ### 5.1 Thiết lập trang và kiểu chữ trên Google Docs
 - [ ] **Khổ giấy:** A4 (21,0 × 29,7 cm), hướng dọc (*Portrait*).
-- [ ] **Căn lề:** Lề trái `3,0 cm`; lề trên, dưới, phải `2,0 cm` (nhất quán toàn văn bản).
+- [ ] **Căn lề:** Lề trái `3,0 cm`; lề trên, dưới, phải `2,0 cm` *(quy ước nhóm để thống nhất trình bày khi in/đóng quyển, không phải yêu cầu bắt buộc của đề)*.
 - [ ] **Phông chữ & cỡ chữ:** `Times New Roman`, cỡ **13 pt** cho toàn bộ nội dung chính; đoạn mã hoặc tên cột giữ nhất quán (`Consolas`/`Courier New` 11 pt hoặc in nghiêng/nền nhạt).
 - [ ] **Giãn dòng & đoạn:** Giãn dòng **1,3** (*Line spacing = 1.3*), khoảng cách sau đoạn `6 pt`, căn đều hai bên (*Justify*).
 - [ ] **Hệ thống tiêu đề (Heading):**
@@ -155,13 +155,13 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 - [ ] **Trích dẫn:** Mọi nguồn dữ liệu, tài liệu và thư viện trích dẫn nhất quán chuẩn **IEEE** (`[1]`–`[10]`), khớp danh mục ở Mục 4.
 
 ### 5.4 Phụ lục, xuất tệp và đóng gói nộp bài
-- [ ] **Phụ lục đủ A–F:**
+- [ ] **Phụ lục đủ A–F** *(A–D là 4 mẫu biểu của đề; E là yêu cầu khai báo AI của đề; F là quy ước nhóm tự bổ sung, không phải yêu cầu bắt buộc của đề)*:
   - Phụ lục A: Phiếu đăng ký nhóm và đề tài (`docs/PROJECT_RECORDS.md`).
   - Phụ lục B: Kế hoạch, phân công, nhật ký tuần, bảng rủi ro (`docs/PROJECT_RECORDS.md`).
   - Phụ lục C: Bảng tự đánh giá đóng góp tổng 100%, **cả 3 thành viên xác nhận**.
   - Phụ lục D: Bảng ca kiểm thử `KT01`–`KT12` (`docs/TESTCASES.md`).
-  - Phụ lục E: **Khai báo công cụ AI** và mục đích sử dụng (mỗi thành viên tự khai đúng thực tế).
-  - Phụ lục F: Hướng dẫn chạy mã (`README.md`) và bảng truy vết hình/bảng (`docs/trace_huan.md`).
+  - Phụ lục E: **Khai báo công cụ AI** và mục đích sử dụng (yêu cầu của đề; mỗi thành viên tự khai đúng thực tế).
+  - Phụ lục F *(quy ước nhóm)*: Hướng dẫn chạy mã (`README.md`) và bảng truy vết hình/bảng (`docs/trace_huan.md`).
 - [ ] **Xuất đủ 2 định dạng:** Tải từ Google Docs ra cả **PDF** và **DOCX**; mở kiểm tra lại bản PDF và DOCX để chắc chắn không vỡ bảng, không rớt tiêu đề bảng/hình sang trang khác, mục lục đúng số trang.
 - [ ] **Đóng gói tệp nén `D18CNPM1_Nhom18_De2.zip`:** Gồm báo cáo (`PDF` + `DOCX`), mã nguồn (`src/`, `run_all.py`, `notebooks/`, `tests/`, `README.md`, `requirements.txt`), dữ liệu sạch (`data/clean/steel_clean.csv`) + từ điển dữ liệu (`docs/DATA_DICTIONARY.md`), slide thuyết trình (10–12 trang), hồ sơ làm việc nhóm.
 - [ ] **Kiểm tra tái lập cuối cùng:** Chạy lại `python run_all.py`, `python -m pytest`, `python scripts\doctor.py` không có lỗi trước khi nén nộp (hạn nội bộ `05/01/2027`, trước buổi báo cáo tối thiểu 2 ngày).
