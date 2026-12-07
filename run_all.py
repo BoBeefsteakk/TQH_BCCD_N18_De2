@@ -127,8 +127,10 @@ def stage_reduce(clean: pd.DataFrame) -> None:
 def stage_cluster(clean: pd.DataFrame) -> None:
     """Phân cụm k-means (T008, Việt) trên tập huấn luyện; mỗi bảng của clustering.analyze một tệp."""
     train, _ = data_prep.time_split(clean)
-    for key, table in clustering.analyze(train).items():
+    tables = clustering.analyze(train)
+    for key, table in tables.items():
         _save(table, config.TBL_CLUSTER[key])
+    print("  hình", viz.plot_cluster_selection(tables["chon_k"]).name)
 
 
 def _transactions_with_train_cuts(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:

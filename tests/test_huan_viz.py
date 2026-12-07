@@ -191,3 +191,13 @@ def test_t009_deliverables_figures_trace_and_testcases():
     for code in ("KT01", "KT05", "KT08", "KT12"):
         assert code in tc_text, f"Thiếu ca kiểm thử {code} trong docs/TESTCASES.md"
     assert "(điền từ" not in tc_text, "docs/TESTCASES.md vẫn còn chỗ giữ mẫu chưa điền"
+
+
+def test_plot_cluster_selection(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "FIG_DIR", tmp_path)
+    table = pd.DataFrame({"k": [2, 3, 4], "inertia": [30.0, 20.0, 15.0], "silhouette": [0.5, 0.6, 0.4]})
+    path = viz.plot_cluster_selection(table)
+    assert path.name == "c_12_chon_k_phan_cum.png"
+    _assert_valid_png(path)
+    with pytest.raises(ValueError):
+        viz.plot_cluster_selection(pd.DataFrame({"k": [2]}))
