@@ -4,7 +4,7 @@ title: Viết Chương 6 báo cáo (kết luận) bằng số từ results
 phase: P4
 checklist: 5.3
 owner: viet
-status: todo
+status: doing
 due: 23/12/2026
 files: docs/BAOCAO_NHAP_VIET.md
 depends: T005,T007,T008,T010
@@ -29,4 +29,12 @@ Chuyển từ Phi (19/11/2026). Viết Chương 6 (Kết luận, khoảng 1 tran
 - `python -m pytest` không có test đỏ.
 
 ## Kết quả (người làm điền)
-(Đã làm gì, lệnh đã chạy, kết quả test/số liệu, chỗ còn dở hoặc không chắc.)
+**Bản nháp đầu (07/12/2026)** ở cuối `docs/BAOCAO_NHAP_VIET.md`, đẩy sớm để Phi xem; task vẫn `doing`.
+- 6.1 trả lời ba câu hỏi phân tích; 6.2 các kết quả khác (luật kết hợp, phân cụm, giảm chiều, điều chỉnh); 6.3 hạn chế (một nhà máy một năm, tập kiểm tra cuối năm, nhãn do nguồn gán, hồi quy có quan hệ vật lý); 6.4 hướng phát triển, ghi rõ là đề xuất chưa thử.
+- Mọi số lấy trực tiếp từ CSV trong `results/tables/` sau khi merge main ngày 07/12 (có e_04, f_01 đến f_06); mỗi kết luận dẫn tên bảng.
+- Chỗ lệch theo mùa viết theo cách nói của Phi ở PR 15: phân cụm điện năng không tách được hai kiểu lịch, giờ cao điểm điện năng không dời sang tối [f_06] trong khi nhãn Maximum dời [b_08], nguyên nhân **UNKNOWN**. Không nhắc giả thuyết biểu giá.
+
+**Còn dở:**
+- Dài khoảng 880 chữ, hơn mức khoảng 1 trang; sẽ rút sau khi Phi góp ý nội dung.
+- Chưa dẫn số hình (Hình 4.x, 5.x) vì danh mục hình chưa chốt (T014).
+- Nếu bảng ca kiểm thử (T009) có kết quả đáng nêu thì thêm vào 6.2.
