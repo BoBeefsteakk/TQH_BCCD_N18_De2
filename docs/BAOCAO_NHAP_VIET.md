@@ -109,24 +109,20 @@ Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra
 
 **Câu hỏi 1: chế độ phụ tải phụ thuộc thế nào vào khung giờ và ngày trong tuần?** Phụ thuộc mạnh vào cả hai. Từ 0h đến 6h, toàn bộ 8.760 mốc là `Light_Load`; khung 12–18h có tỉ lệ `Maximum_Load` cao nhất (44,7%) [b_06]. Chủ nhật 80,9% là phụ tải nhẹ, thứ bảy 57,4%, còn thứ hai đến thứ sáu chỉ 43,9% đến 45,0% [b_07]. Giờ cực đại không cố định trong năm: từ tháng 3 đến tháng 10, `Maximum_Load` rơi vào 12–18h (52,6% đến 66,3%) và 18–24h không có mốc cực đại nào; từ tháng 11 đến tháng 2, nó chuyển sang 18–24h (36,8% đến 48,8%) [b_08].
 
-**Câu hỏi 2: mô hình nhận biết chế độ phụ tải chính xác đến mức nào?** Cây quyết định tốt nhất trong ba mô hình: accuracy 0,746 và F1 macro 0,657 trên tập kiểm tra (20/10 đến 31/12), so với 0,529 nếu luôn đoán lớp nhiều nhất [g_01]. Mô hình nhận biết tốt phụ tải nhẹ (F1 0,963) nhưng kém ở trung bình (0,559) và cực đại (0,450); hai lớp này nhầm lẫn nhau: 775 mốc trung bình bị đoán là cực đại và 733 mốc cực đại bị đoán là trung bình [g_02]. Lỗi gắn với giai đoạn trong năm: 12 ngày cuối tháng 10 đúng 98,7%, tháng 11 và 12 chỉ 69,0% và 70,8% [g_10]; trong kiểm định chéo, phần đánh giá chứa tháng 1 và 2 chỉ đạt F1 macro 0,593 so với 0,914 đến 0,950 ở bốn phần còn lại [g_13]. Điểm kiểm định chéo (0,867) vì vậy cao hơn nhiều so với điểm trên tập kiểm tra.
+**Câu hỏi 2: mô hình nhận biết chế độ phụ tải chính xác đến mức nào?** Cây quyết định tốt nhất trong ba mô hình: accuracy 0,746 và F1 macro 0,657 trên tập kiểm tra (20/10 đến 31/12) [g_01], so với 0,529 nếu luôn đoán lớp nhiều nhất (tính từ số mẫu ở g_01: 3.704 trên 7.008 mốc là `Light_Load`). Mô hình nhận biết tốt phụ tải nhẹ (F1 0,963) nhưng kém ở trung bình (0,559) và cực đại (0,450); hai lớp này nhầm lẫn nhau: 775 mốc trung bình bị đoán là cực đại và 733 mốc cực đại bị đoán là trung bình [g_02]. Lỗi gắn với giai đoạn trong năm: 12 ngày cuối tháng 10 đúng 98,7%, tháng 11 và 12 chỉ 69,0% và 70,8% [g_10]; trong kiểm định chéo, phần đánh giá chứa tháng 1 và 2 chỉ đạt F1 macro 0,593 so với 0,914 đến 0,950 ở bốn phần còn lại [g_13]. Điểm kiểm định chéo (0,867) vì vậy cao hơn nhiều so với điểm trên tập kiểm tra.
 
 **Câu hỏi 3: thuộc tính nào ảnh hưởng nhiều nhất đến điện năng mỗi 15 phút?** Khi có công suất phản kháng và hệ số công suất, cây hồi quy đạt R² 0,999 (RMSE 1,04 kWh) [g_03], vì `Usage_kWh` gần như tính được từ các đại lượng này; đó là quan hệ kỹ thuật điện, không phải phát hiện mới. Khi bỏ chúng, RMSE tăng lên 18,17 kWh và R² còn 0,665 [g_04]; khi đó thời điểm trong ngày `NSM` (độ quan trọng 0,77) và ngày thường hay cuối tuần (0,21) là hai thuộc tính chính [g_08].
 
 ## 6.2 Các kết quả khác
 
-- **Luật kết hợp.** Luật "0h–6h → `Light_Load`" đúng 100% trên cả tập huấn luyện và tập kiểm tra. Các luật dẫn tới `Maximum_Load` có confidence 0,739 đến 0,785 trên tập huấn luyện nhưng chỉ 0,276 đến 0,290 trên tập kiểm tra [d_03], cùng nguyên nhân giai đoạn ở câu hỏi 2.
-- **Phân cụm.** K-means với k = 5 (silhouette 0,544 [f_01]) tách được phụ tải nhẹ (một cụm 100% `Light_Load`) nhưng không tách được trung bình và cực đại (các cụm còn lại có lớp nhiều nhất chỉ chiếm 48% đến 58%) [f_02]. Phân cụm điện năng theo ngày cũng không tách được hai kiểu lịch ở câu hỏi 1: giờ cao điểm của điện năng không dời sang buổi tối [f_06], trong khi nhãn `Maximum_Load` thì dời [b_08]. Cách gán nhãn `Load_Type` không được mô tả, nên nguyên nhân của chỗ lệch này là **UNKNOWN**.
-- **Giảm chiều.** PCA rút 14 cột còn 9 thành phần nhưng không cải thiện mô hình nào trừ hồi quy tuyến tính (RMSE 9,33 xuống 8,96 kWh); F1 macro của cây quyết định giảm từ 0,657 xuống 0,618 [e_04]. Nhóm giữ bản không giảm chiều.
-- **Điều chỉnh.** Trọng số lớp cân bằng và đặc trưng trễ 1 giờ không cải thiện tập kiểm tra (F1 macro 0,644 đến 0,656 so với 0,657 của bản gốc) [g_09].
+Phân cụm k-means tách được phụ tải nhẹ nhưng không tách được trung bình và cực đại [f_02]. Giảm chiều bằng PCA (14 cột còn 9 thành phần) không cải thiện mô hình phân lớp nào, nên nhóm giữ bản không giảm chiều [e_04]. Trọng số lớp cân bằng và đặc trưng trễ cũng không cải thiện kết quả trên tập kiểm tra [g_09].
 
 ## 6.3 Hạn chế
 
-1. Dữ liệu của **một nhà máy trong một năm** (2018), nên chưa biết các kết luận có đúng với nhà máy khác hay năm khác không, và chưa kiểm được hai kiểu lịch phụ tải có lặp lại hằng năm không.
-2. **Tập kiểm tra là cuối năm**, chủ yếu thuộc kiểu lịch chỉ chiếm khoảng hai tháng của tập huấn luyện. Điểm trên tập kiểm tra vì vậy phản ánh khả năng dùng cho giai đoạn này, không phải cho cả năm.
-3. **Nhãn `Load_Type` do nguồn dữ liệu gán**, cách gán không được mô tả. Vì vậy nhóm không giải thích được vì sao giờ cực đại đổi giữa hai giai đoạn (**UNKNOWN**).
-4. **Hồi quy có quan hệ vật lý**: bản đủ cột gần như tính lại công thức, nên năng lực dự báo thật là bản bỏ cột vật lý (R² 0,665 [g_04]).
+1. Dữ liệu của **một nhà máy trong một năm** (2018), với **tập kiểm tra là cuối năm**, chủ yếu thuộc kiểu lịch chỉ chiếm khoảng hai tháng của tập huấn luyện. Kết luận chưa kiểm được với nhà máy khác, năm khác hay giai đoạn khác.
+2. **Nhãn `Load_Type` do nguồn dữ liệu gán** và cách gán không được mô tả, nên chưa giải thích được vì sao giờ cực đại đổi giữa hai giai đoạn (**UNKNOWN**).
+3. **Hồi quy có quan hệ vật lý**: bản đủ cột gần như tính lại công thức, nên năng lực dự báo thật là bản bỏ cột vật lý (R² 0,665 [g_04]).
 
 ## 6.4 Hướng phát triển
 
-Các hướng dưới đây là **đề xuất, nhóm chưa thử**: thêm đặc trưng cho biết giai đoạn trong năm và đánh giá trên nhiều đoạn thời gian thay vì một tập kiểm tra cuối năm (lưu ý nhóm đã thấy lịch của tháng 11, 12 nên kết quả trên tập kiểm tra hiện tại sẽ lạc quan); thử Random Forest; dự báo điện năng hoặc chế độ phụ tải của giờ kế tiếp; khi có thêm dữ liệu nhiều năm, xây dựng khuyến nghị dịch chuyển phụ tải ra khỏi khung giờ cực đại.
+Đề xuất, nhóm chưa thử: thêm đặc trưng cho biết giai đoạn trong năm và đánh giá trên nhiều đoạn thời gian thay vì một tập kiểm tra cuối năm; thử Random Forest; dự báo chế độ phụ tải của giờ kế tiếp.
