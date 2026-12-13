@@ -1,8 +1,10 @@
 # Báo cáo — phần của Việt (bản viết để chép sang Google Docs)
 
-Gồm: Chương 3 (T011), Chương 6 (T012). Sau này thêm 4.1.4, 4.3, 4.4.3, 4.5. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
+Gồm: Chương 3 (T011), mục 4.3 (T016), Chương 6 (T012). Sau này thêm phần giảm chiều của 4.1, 4.5. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
 
 Trạng thái (07/12/2026): bản nháp đầy đủ của Chương 3 (Bảng 3.1 chờ Huấn xác nhận; Hình 3.1 chưa vẽ) và bản nháp đầu của Chương 6.
+
+Cập nhật 13/12/2026: bản nháp đầu của mục 4.3 (T016). Chưa có hình trực quan luật kết hợp (Hình 4.8 trong dàn ý); xem task T016.
 
 ---
 
@@ -100,6 +102,71 @@ Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra
 1. **Tập kiểm tra là cuối năm** (từ 20/10 đến 31/12). Tập huấn luyện có tháng 1 và 2 nhưng phần lớn là tháng 3 đến 10, nên mô hình chủ yếu học lịch phụ tải của các tháng này. Vì vậy kết quả trên tập kiểm tra có thể thấp hơn trường hợp chia ngẫu nhiên. Đổi lại, con số đó gần với cách dùng thật: học từ quá khứ để nhận biết tương lai.
 2. **Tỉ lệ lớp chỉ gần nhau trên tổng thể.** `Light_Load` chiếm 51,3% ở tập huấn luyện và 52,9% ở tập kiểm tra. Nhưng chia theo khung giờ thì hai tập lệch nhiều: ở tập kiểm tra, buổi chiều ít phụ tải cực đại hơn hẳn còn buổi tối nhiều hơn hẳn so với tập huấn luyện, vì giờ cao điểm đổi theo mùa. Mô hình học "buổi chiều thường là cực đại" từ tập huấn luyện sẽ sai ở các giờ này.
 3. **Kiểm định chéo không đi theo chiều thời gian.** Các lần chia không xáo trộn nhưng cũng không chỉ học từ quá khứ: trong bốn trên năm lần, một phần dữ liệu huấn luyện nằm sau phần dùng để đánh giá (lần đầu, đánh giá tháng 1 và 2, học hoàn toàn từ các tháng sau). Ngoài ra bốn trên năm phần đánh giá thuộc tháng 3 đến 10, chỉ phần đầu có lịch mùa lạnh giống tập kiểm tra, nên điểm trung bình chưa phản ánh đủ sự đổi mùa. Vì vậy điểm kiểm định chéo có thể cao hơn điểm trên tập kiểm tra; nhóm dùng nó để so các mô hình với nhau, còn kết quả cuối là điểm trên tập kiểm tra.
+
+---
+
+# CHƯƠNG 4. CÀI ĐẶT (phần của Việt)
+
+## 4.3 Mẫu thường xuyên, luật kết hợp và tương quan
+
+Mục này tìm các tổ hợp điều kiện (khung giờ, mức tiêu thụ, mức hệ số công suất, loại ngày) hay đi cùng một chế độ phụ tải, rồi kiểm xem các luật học từ tập huấn luyện có còn đúng ở tập kiểm tra cuối năm hay không. Phần cuối mục xét tương quan giữa các thuộc tính số để biết cặp nào trùng thông tin.
+
+### 4.3.1 Rời rạc hóa và cách khai phá
+
+Luật kết hợp làm việc trên các mục rời rạc, nên mỗi mốc 15 phút được coi là một giao dịch gồm năm mục:
+
+- **Khung giờ**: bốn khung 0–6h, 6–12h, 12–18h, 18–24h (`HOUR_BIN_EDGES` trong `src/config.py`).
+- **Mức tiêu thụ** (`Usage_kWh`) và **mức hệ số công suất trễ** (`Lagging_Current_Power_Factor`): mỗi thuộc tính chia ba mức thấp, trung bình, cao theo tam phân vị. Ngưỡng tam phân vị chỉ tính trên tập huấn luyện rồi áp nguyên cho tập kiểm tra, để bước rời rạc hóa không nhìn thấy dữ liệu kiểm tra. Nhóm không dùng hệ số công suất sớm vì giá trị của nó dồn ở 100: trung vị và tứ phân vị trên đều bằng 100 [b_09], nên các ngưỡng tam phân vị trùng nhau và không chia được ba mức.
+- **Loại ngày** (`WeekStatus`: ngày thường hay cuối tuần).
+- **Chế độ phụ tải** (`Load_Type`).
+
+Nhóm dùng thuật toán Apriori của thư viện mlxtend với ngưỡng support ≥ 0,05, confidence ≥ 0,6 và lift ≥ 1,0 (`MIN_SUPPORT`, `MIN_CONFIDENCE`, `MIN_LIFT` trong `src/config.py`), và chỉ giữ luật có vế phải là đúng một mục `Load_Type`. Với luật X → Y: support là tỉ lệ mốc có cả X và Y; confidence là tỉ lệ mốc có Y trong số các mốc có X; lift là confidence chia cho tỉ lệ của Y trong toàn tập, lift lớn hơn 1 nghĩa là X làm Y hay gặp hơn mức bình thường.
+
+Trên tập huấn luyện thu được **52 luật**: 34 luật dẫn tới `Light_Load`, 12 luật dẫn tới `Medium_Load` và 6 luật dẫn tới `Maximum_Load` [d_01]. Để kiểm độ bền, nhóm tính lại support, confidence và lift của đúng 52 luật này trên tập kiểm tra (20/10 đến 31/12), với ngưỡng mức cắt từ tập huấn luyện [d_03].
+
+Cần lưu ý khi đọc lift: lift bị chặn trên bởi 1 chia tỉ lệ lớp. `Light_Load` chiếm khoảng một nửa số mốc, nên một luật dẫn tới `Light_Load` dù đúng 100% cũng chỉ có lift 1,95 [d_01], trong khi luật dẫn tới hai lớp ít hơn có thể đạt lift trên 3. Vì vậy sắp theo lift đưa các luật của `Maximum_Load` và `Medium_Load` lên đầu, chưa chắc vì chúng đáng tin hơn.
+
+**Bảng 4.3.** Một số luật tiêu biểu trong 52 luật, kèm kết quả trên tập kiểm tra [d_01, d_03]
+
+| # | Luật (vế trái → vế phải) | Support (huấn luyện) | Confidence (huấn luyện) | Lift (huấn luyện) | Confidence (kiểm tra) | Lift (kiểm tra) |
+|---|---|---|---|---|---|---|
+| 1 | 12–18h, HSCS trễ trung bình, tiêu thụ cao → `Maximum_Load` | 0,082 | 0,785 | 3,76 | 0,285 | 1,41 |
+| 2 | 12–18h, tiêu thụ cao → `Maximum_Load` | 0,106 | 0,746 | 3,57 | 0,279 | 1,38 |
+| 3 | HSCS trễ cao, tiêu thụ trung bình, ngày thường → `Medium_Load` | 0,082 | 0,860 | 3,09 | 0,658 | 2,44 |
+| 4 | 18–24h, HSCS trễ cao, ngày thường → `Medium_Load` | 0,075 | 0,832 | 2,99 | 0,590 | 2,19 |
+| 5 | 18–24h → `Medium_Load` | 0,161 | 0,646 | 2,32 | 0,344 | 1,28 |
+| 6 | 0–6h → `Light_Load` | 0,250 | 1,000 | 1,95 | 1,000 | 1,89 |
+| 7 | HSCS trễ thấp → `Light_Load` | 0,313 | 0,937 | 1,83 | 0,907 | 1,72 |
+| 8 | Tiêu thụ thấp → `Light_Load` | 0,310 | 0,922 | 1,80 | 0,978 | 1,85 |
+| 9 | Cuối tuần → `Light_Load` | 0,191 | 0,680 | 1,33 | 0,735 | 1,39 |
+
+HSCS: hệ số công suất. Danh sách đủ 52 luật ở tệp `d_01_luat_ket_hop.csv` và `d_03_luat_tren_tap_kiem_tra.csv`.
+
+### 4.3.2 Diễn giải các luật
+
+**Luật 6: 0–6h → `Light_Load`.** Đúng 100% trên cả hai tập, với support 0,25, tức một phần tư số mốc. Điều này khớp với bảng tỉ lệ lớp theo khung giờ: toàn bộ 8.760 mốc từ 0h đến 6h trong năm đều là phụ tải nhẹ [b_06]. Về vận hành, ban đêm là nền phụ tải nhẹ ổn định của nhà máy, không đổi giữa đầu và cuối năm.
+
+**Luật 1 và 2: chiều 12–18h, tiêu thụ cao → `Maximum_Load`.** Đây là các luật có lift cao nhất (3,57 đến 3,76) và confidence 0,75 đến 0,79 trên tập huấn luyện. Trên tập kiểm tra, confidence chỉ còn khoảng 0,28; cả 6 luật dẫn tới `Maximum_Load` đều không còn đạt ngưỡng 0,6 [d_03]. Bảng tỉ lệ lớp theo tháng cho thấy vì sao luật mất hiệu lực: tháng 3 và tháng 10, `Maximum_Load` chiếm 64,0% và 61,7% khung 12–18h, nhưng tháng 11 và 12 chỉ còn 15,0% và 11,8% [b_08]. Luật mô tả đúng lịch của phần lớn tập huấn luyện, không mô tả lịch cuối năm. Lift trên tập kiểm tra vẫn lớn hơn 1 (khoảng 1,4), nên khung chiều với mức tiêu thụ cao vẫn hay là cực đại hơn mức trung bình, chỉ không còn là phần lớn. Cả 6 luật dẫn tới `Maximum_Load` đều có khung 12–18h ở vế trái; không có luật nào dẫn tới cực đại từ khung 18–24h [d_01], phù hợp với việc từ tháng 3 đến tháng 10, khung 18–24h không có mốc cực đại nào [b_08].
+
+**Luật 5: 18–24h → `Medium_Load`.** Đây là mặt còn lại của cùng hiện tượng. Trên tập huấn luyện, buổi tối nghiêng về phụ tải trung bình (confidence 0,646), nhưng trên tập kiểm tra chỉ còn 0,344. Theo b_08, `Medium_Load` chiếm 79,0% và 76,2% khung 18–24h ở tháng 3 và tháng 10, còn ở tháng 11 và 12 chỉ 30,0% và 23,7%, trong khi `Maximum_Load` lên 48,8% và 38,4%. Như vậy ở cuối năm, giờ cực đại dời từ chiều sang tối; nguyên nhân của sự đổi lịch này nhóm không biết (**UNKNOWN**), vì nguồn dữ liệu không mô tả cách gán nhãn. Hiện tượng này cũng là nguồn lỗi chính của mô hình phân lớp ở mục 4.4 [g_10, g_11].
+
+**Luật 3 và 4: hệ số công suất trễ cao → `Medium_Load`.** Luật 3 có confidence cao nhất trong nhóm `Medium_Load` (0,860) và giữ được 0,658 trên tập kiểm tra. Trong 12 luật dẫn tới `Medium_Load`, chỉ hai luật còn đạt ngưỡng 0,6 ở tập kiểm tra, và cả hai đều không chứa khung giờ: luật 3 và luật "HSCS trễ cao, ngày thường" (0,601) [d_03]. Các luật có khung 18–24h, như luật 4, giảm xuống 0,344 đến 0,590. Nói cách khác, mức hệ số công suất giữ quan hệ với phụ tải trung bình tốt hơn so với giờ trong ngày; nhóm chưa kiểm vì sao. Đây là thông tin cho mục 4.4: hệ số công suất trễ là một đặc trưng của mô hình phân lớp, còn khung giờ thì đổi theo giai đoạn.
+
+**Luật 7 và 8: tiêu thụ thấp hoặc hệ số công suất trễ thấp → `Light_Load`.** Hai luật có support cao nhất (khoảng 0,31) và giữ confidence 0,907 đến 0,978 trên tập kiểm tra. Cả 34 luật dẫn tới `Light_Load` đều vẫn đạt confidence ≥ 0,6 ở tập kiểm tra [d_03], nên phụ tải nhẹ là chế độ ổn định nhất trong năm. Lưu ý: `Usage_kWh` không được dùng làm đặc trưng của mô hình phân lớp (`CLS_EXCLUDE_COLS`), nên luật 8 chỉ có giá trị mô tả, còn luật 7 dùng thuộc tính mà mô hình có.
+
+**Luật 9: cuối tuần → `Light_Load`.** Confidence 0,680 ở tập huấn luyện và 0,735 ở tập kiểm tra. Luật này khớp với bảng theo thứ: chủ nhật 80,9% là phụ tải nhẹ, thứ bảy 57,4%, còn ngày thường chỉ 43,9% đến 45,0% [b_07]. Confidence của luật thấp hơn của luật 0–6h vì thứ bảy vẫn có 42,6% số mốc không phải phụ tải nhẹ [b_07].
+
+**Tóm lại**, luật kết hợp cho cùng một bức tranh với phân lớp: phụ tải nhẹ rõ ràng và ổn định (ban đêm, cuối tuần, tiêu thụ thấp); phụ tải trung bình và cực đại phụ thuộc vào khung giờ, mà khung giờ của chúng đổi giữa đầu và cuối năm. Luật có lift cao trên tập huấn luyện không chắc đúng ở giai đoạn sau; vì vậy cần kiểm luật trên một đoạn thời gian khác như nhóm đã làm ở d_03.
+
+### 4.3.3 Tương quan giữa các thuộc tính số
+
+Nhóm tính hệ số Pearson (quan hệ tuyến tính) và Spearman (quan hệ đơn điệu, kể cả phi tuyến) cho mọi cặp trong 8 thuộc tính số trên tập huấn luyện, được 28 cặp [d_02]; ma trận tương quan được vẽ ở Hình 4.7 (`c_06_ma_tran_tuong_quan.png`). Các cặp đáng chú ý:
+
+- **`NSM` và `hour`: 0,999.** Hai cột cùng là thời điểm trong ngày. `hour` chỉ dùng để tạo khung giờ cho luật kết hợp và biểu đồ; mô hình dùng `NSM` (`FEATURE_COLS_NUMERIC`).
+- **`Usage_kWh` và `CO2(tCO2)`: 0,987.** CO2 gần như suy ra được từ điện năng, nên nhóm loại cột này khỏi mọi mô hình để tránh rò rỉ thông tin (mục 4.1, [b_03]).
+- **`Usage_kWh` và công suất phản kháng trễ: 0,888.** Điện năng có quan hệ kỹ thuật với công suất phản kháng; đây là lý do mô hình hồi quy được báo cáo thêm bản bỏ các cột vật lý (mục 4.4, [g_03, g_04]).
+- **Công suất phản kháng sớm và hệ số công suất sớm: −0,939 (Spearman −0,967).** Hai cột gần như trùng thông tin. Nhóm thử bỏ từng cột: F1 macro của cây quyết định trên tập kiểm tra là 0,657 khi giữ cả hai, 0,656 khi bỏ công suất phản kháng sớm và 0,653 khi bỏ hệ số công suất sớm [g_14]. Bỏ cột không cải thiện kết quả, nên nhóm giữ cả hai.
+- **Pearson và Spearman có thể khác nhau nhiều.** Với công suất phản kháng trễ và hệ số công suất trễ, Pearson là 0,157 nhưng Spearman là −0,339, khác cả dấu [d_02]. Chỉ nhìn Pearson sẽ kết luận hai cột gần như không liên quan; vì vậy nhóm báo cả hai hệ số.
 
 ---
 
