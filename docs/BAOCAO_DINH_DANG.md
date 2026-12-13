@@ -9,7 +9,7 @@
 
 ### 1.1 Các biểu đồ đã sinh bằng mã (`results/figures/`, truy vết tại `docs/trace_huan.md`)
 
-Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh nhóm, thời gian, quan hệ/tương quan, kết quả mô hình), vượt yêu cầu tối thiểu của đề (**≥ 8 hình thuộc ≥ 4 loại**). Mọi hình đều có tiêu đề, nhãn trục, đơn vị và nhận xét tương ứng trong `docs/trace_huan.md`.
+Hiện nhóm đã có **13 biểu đồ thuộc 5 loại** (phân bố, so sánh nhóm, thời gian, quan hệ/tương quan, kết quả mô hình), vượt yêu cầu tối thiểu của đề (**≥ 8 hình thuộc ≥ 4 loại**). Mọi hình đều có tiêu đề, nhãn trục, đơn vị và nhận xét tương ứng trong `docs/trace_huan.md`.
 
 | Số hình trong báo cáo | Mục | Loại biểu đồ | Tiêu đề hình (chú thích đặt dưới hình) | Tệp nguồn (`results/figures/`) | Mã task |
 |---|---|---|---|---|---|
@@ -19,6 +19,7 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 | **Hình 4.6a** | 4.2 | Quan hệ | Quan hệ giữa công suất phản kháng trễ và điện năng tiêu thụ `Usage_kWh` theo chế độ phụ tải | `c_04_tan_xa_phan_khang_tre_dien_nang.png` | T004 |
 | **Hình 4.6b** | 4.2 | Quan hệ | Quan hệ giữa công suất phản kháng sớm và điện năng tiêu thụ `Usage_kWh` theo chế độ phụ tải | `c_05_tan_xa_phan_khang_som_dien_nang.png` | T004 |
 | **Hình 4.7** | 4.2 | Quan hệ / Tương quan | Ma trận tương quan Pearson giữa các thuộc tính số | `c_06_ma_tran_tuong_quan.png` | T004 |
+| **Hình 4.8** | 4.3 | Quan hệ | Tán xạ support và confidence của 52 luật kết hợp, màu theo vế phải, cỡ điểm theo lift | `c_13_luat_ket_hop_support_confidence.png` | T005 (Phi thêm) |
 | **Hình 4.9a** | 4.4 | Kết quả mô hình | Ma trận nhầm lẫn của mô hình Cây quyết định (Decision Tree) trên tập kiểm tra | `c_07_ma_tran_nham_lan_decision_tree.png` | T009 |
 | **Hình 4.9b** | 4.4 | Kết quả mô hình | Ma trận nhầm lẫn của mô hình k láng giềng gần nhất (k-NN) trên tập kiểm tra | `c_08_ma_tran_nham_lan_knn.png` | T009 |
 | **Hình 4.9c** | 4.4 | Kết quả mô hình | Ma trận nhầm lẫn của mô hình Hồi quy logistic trên tập kiểm tra | `c_09_ma_tran_nham_lan_logistic_regression.png` | T009 |
@@ -29,7 +30,7 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 ### 1.2 Sơ đồ / hình dự kiến bổ sung khi hoàn thiện Google Docs (đối chiếu Bảng 3.1 ở `docs/BAOCAO_NHAP_VIET.md`)
 
 - **Hình 3.1** (Mục 3.1): *Sơ đồ quy trình CRISP-DM áp dụng cho đề tài* — vẽ sơ đồ 6 pha (có mũi tên lặp giữa Hiểu dữ liệu ↔ Chuẩn bị dữ liệu và Đánh giá → Hiểu nghiệp vụ) trực tiếp bằng Google Drawings/Mermaid khi ghép báo cáo.
-- **Lưu ý đánh số lại khi ghép Google Docs:** Nếu không bổ sung các hình tùy chọn dự kiến ban đầu trong dàn ý (Hình 4.1 scree PCA, Hình 4.5 đường phụ tải ngày điển hình, Hình 4.8 tán xạ luật kết hợp, Hình 4.12 cụm trên 2 thành phần chính), khi chép sang Google Docs nhóm đánh số liền mạch từ **Hình 4.1** đến **Hình 4.12** (tương ứng `c_01` đến `c_12`) và cập nhật lại Bảng 3.1 ở Chương 3 cho khớp 1-1.
+- **Lưu ý đánh số lại khi ghép Google Docs:** Nếu không bổ sung các hình tùy chọn dự kiến ban đầu trong dàn ý (Hình 4.1 scree PCA, Hình 4.5 đường phụ tải ngày điển hình, Hình 4.12 cụm trên 2 thành phần chính), khi chép sang Google Docs nhóm đánh số liền mạch từ **Hình 4.1** đến **Hình 4.13** (theo thứ tự mục, gồm `c_01` đến `c_13`) và cập nhật lại Bảng 3.1 ở Chương 3 cho khớp 1-1.
 
 ---
 
@@ -149,7 +150,7 @@ Hiện nhóm đã có **12 biểu đồ thuộc 5 loại** (phân bố, so sánh
 - [ ] **Đánh số trang:** Trang bìa không đánh số; phần mở đầu đánh số La Mã (`i, ii, ...`); từ Chương 1 đến hết đánh số Ả Rập (`1, 2, ...`), căn giữa hoặc góc phải chân trang.
 
 ### 5.3 Định dạng hình, bảng và số liệu
-- [ ] **Hình ảnh:** Đủ **≥ 8 hình thuộc ≥ 4 loại** (hiện có 12 hình `c_01`–`c_12` thuộc 5 loại); mọi hình sắc nét, căn giữa, chú thích đặt **dưới hình** (*Hình x.y. ...*), đều được nhắc trong văn bản và có ít nhất 1 nhận xét rút ra.
+- [ ] **Hình ảnh:** Đủ **≥ 8 hình thuộc ≥ 4 loại** (hiện có 13 hình `c_01`–`c_13` thuộc 5 loại); mọi hình sắc nét, căn giữa, chú thích đặt **dưới hình** (*Hình x.y. ...*), đều được nhắc trong văn bản và có ít nhất 1 nhận xét rút ra.
 - [ ] **Bảng biểu:** Tiêu đề đặt **trên bảng** (*Bảng x.y. ...*); hàng tiêu đề in đậm, nền xám nhạt, bật lặp hàng tiêu đề nếu bảng sang trang; chữ căn trái, số căn phải; không để bảng tràn lề.
 - [ ] **Số liệu & ngôn ngữ:** Dùng **dấu phẩy thập phân** (`0,746`, `18,17 kWh`) và dấu chấm phân tách hàng nghìn (`35.040`, `7.008`) nhất quán trong toàn bộ văn bản; soát lại không còn chỗ `[chờ …]`, `[…]` hoặc nhãn `UNKNOWN`/`NOT VERIFIED` chưa giải thích rõ.
 - [ ] **Trích dẫn:** Mọi nguồn dữ liệu, tài liệu và thư viện trích dẫn nhất quán chuẩn **IEEE** (`[1]`–`[10]`), khớp danh mục ở Mục 4.

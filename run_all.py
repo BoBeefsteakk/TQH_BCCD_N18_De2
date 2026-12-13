@@ -168,6 +168,7 @@ def stage_assoc(clean: pd.DataFrame) -> None:
     train, test = data_prep.time_split(clean)
     rules = assoc.mine_rules(assoc.discretize(train))
     _save(rules, config.TBL_ASSOC_RULES)
+    print("  hình", viz.plot_rules_scatter(rules).name)
     _save(assoc.correlation_table(train), config.TBL_CORRELATION)
     _save(_rules_on(_transactions_with_train_cuts(train, test), rules), config.TBL_ASSOC_RULES_TEST)
 
