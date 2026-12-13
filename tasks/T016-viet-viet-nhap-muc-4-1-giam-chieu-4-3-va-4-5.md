@@ -44,8 +44,14 @@ Viết thêm vào `docs/BAOCAO_NHAP_VIET.md` (giữ nguyên Chương 3 và 6 đ�
 - 4.5.3 phân cụm 210 ngày thường: k = 3, silhouette 0,287 [f_04]; cụm 1 chứa 32/43 ngày tháng 1–2 nhưng khác cụm 0 ở mức tiêu thụ, không ở hình dạng; đường trung bình không thấy đỉnh dời sang tối [f_05, f_06]. Vì sao 14 ngày tiêu thụ thấp và cách gán nhãn: UNKNOWN. Chưa xét riêng đường điện năng tháng 1–2.
 - Mọi số đã đối chiếu lại với CSV bằng script. Dài 963 âm tiết kể cả bảng, ước khoảng 1,5–1,7 trang.
 
+**Mục 4.1.4 và 4.4.3, bản nháp đầu (13/12/2026)**:
+- 4.1.4 giảm chiều: PCA sau chuẩn hóa, ngưỡng `PCA_VARIANCE`, 14 cột còn 9 thành phần (97,5%; 8 thành phần chỉ 93,7%) [b_04]; xếp hạng thông tin tương hỗ cho Load_Type và Usage_kWh [b_05], đối chiếu độ quan trọng của cây [g_07]. Khoảng 390 âm tiết.
+- 4.4.3 so sánh có và không giảm chiều (chỗ Phi để trống cho Việt ở BAOCAO_NHAP_PHI, T010): Bảng 4.5 năm mô hình trên tập kiểm tra [e_04]; nêu giới hạn PCA khớp trước khi chia fold; lý do cây kém đi ghi là "chưa kiểm". Khoảng 350 âm tiết.
+- Mọi số đã đối chiếu lại với CSV.
+
 **Còn dở / cần Phi, Huấn xem:**
 - Đã rút (13/12) từ khoảng 1.780 xuống 874 âm tiết kể cả bảng, ước khoảng 1,5 trang; số trang thật đo khi chép sang Google Docs.
 - Chưa có hình trực quan luật kết hợp (Hình 4.8 tán xạ support–confidence trong dàn ý, mã 3.2). `src/viz.py` là của Huấn; cần Phi quyết có thêm hình hay bỏ (BAOCAO_DINH_DANG đang ghi là hình tùy chọn).
-- Phần giảm chiều của 4.1 chưa làm.
+- Hình 4.1 (phương sai tích lũy PCA) trong dàn ý chưa có hình; 4.1.4 đang nêu số từ b_04 trong lời văn. Cần Phi quyết như Hình 4.8 và 4.12.
+- Phi xem 4.4.3 rồi thay chỗ để trống trong `docs/BAOCAO_NHAP_PHI.md` (file của Phi).
 - Hình 4.12 (cụm trên 2 thành phần chính, tùy chọn trong dàn ý) chưa có; cần Phi quyết như Hình 4.8.

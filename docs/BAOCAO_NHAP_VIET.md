@@ -1,10 +1,10 @@
 # Báo cáo — phần của Việt (bản viết để chép sang Google Docs)
 
-Gồm: Chương 3 (T011), mục 4.3 và 4.5 (T016), Chương 6 (T012). Sau này thêm phần giảm chiều của 4.1. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
+Gồm: Chương 3 (T011), mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016), Chương 6 (T012). Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
 
 Trạng thái (07/12/2026): bản nháp đầy đủ của Chương 3 (Bảng 3.1 chờ Huấn xác nhận; Hình 3.1 chưa vẽ) và bản nháp đầu của Chương 6.
 
-Cập nhật 13/12/2026: bản nháp đầu của mục 4.3 và 4.5 (T016). Chưa có hình trực quan luật kết hợp (Hình 4.8 trong dàn ý); xem task T016.
+Cập nhật 13/12/2026: bản nháp đầu của mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016). Chưa có hình trực quan luật kết hợp (Hình 4.8 trong dàn ý); xem task T016.
 
 ---
 
@@ -107,6 +107,20 @@ Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra
 
 # CHƯƠNG 4. CÀI ĐẶT (phần của Việt)
 
+## 4.1.4 Giảm chiều và xếp hạng thuộc tính (thuộc mục 4.1)
+
+Nhóm thử hai cách giảm chiều trên 14 cột đặc trưng của mục 4.1.3, đều chỉ khớp trên tập huấn luyện rồi áp sang tập kiểm tra.
+
+**PCA.** Nhóm chuẩn hóa 14 cột rồi giữ số thành phần chính nhỏ nhất đạt ít nhất 95% phương sai (`PCA_VARIANCE` trong `src/config.py`). Phải chuẩn hóa trước vì `NSM` lên tới 85.500 còn hệ số công suất chỉ từ 0 đến 100 [b_09]; nếu không, thành phần chính đầu tiên gần như chỉ là `NSM`. Kết quả còn 9 thành phần, giữ 97,5% phương sai; 8 thành phần mới đạt 93,7%, chưa đủ ngưỡng [b_04]. Hai thành phần đầu giải thích 27,1% và 16,5%, còn PC4 đến PC7 mỗi thành phần gần đúng 8,3%. Phương sai trải khá đều trên nhiều hướng, nên PCA chỉ bớt được 5 trong 14 cột.
+
+**Xếp hạng thuộc tính.** Nhóm đo thông tin tương hỗ (mutual information) giữa từng cột và đích. Cách đo này bắt được cả quan hệ phi tuyến và không phụ thuộc mô hình nào [b_05].
+
+- Với `Load_Type`, ba cột đứng đầu là `NSM` (0,627), hệ số công suất (HSCS) trễ (0,406) và công suất phản kháng trễ (0,328). Các cột thứ trong tuần đều dưới 0,03, cao nhất là chủ nhật (0,029).
+- Với `Usage_kWh`, HSCS trễ (1,335) và công suất phản kháng trễ (0,874) đứng trên `NSM` (0,466), phù hợp với quan hệ kỹ thuật giữa điện năng và các đại lượng này (mục 4.4).
+- Hai cột ngày thường và cuối tuần luôn có điểm bằng nhau vì cột này là phần bù của cột kia.
+
+Xếp hạng này không hoàn toàn trùng với độ quan trọng của cây quyết định: cây cũng xếp `NSM` đầu (0,73) nhưng HSCS trễ chỉ được 0,029 [g_07]. Hai cách đo trả lời hai câu hỏi khác nhau: thông tin tương hỗ xét từng cột riêng lẻ, còn độ quan trọng của cây xét một cột khi mô hình đã có các cột khác. Nhóm dùng bảng xếp hạng để đối chiếu, không dùng để bỏ cột; quyết định có dùng PCA hay không dựa trên so sánh ở mục 4.4.3.
+
 ## 4.3 Mẫu thường xuyên, luật kết hợp và tương quan
 
 ### 4.3.1 Rời rạc hóa và khai phá luật
@@ -143,6 +157,26 @@ Nhóm dùng Apriori (thư viện mlxtend) với support ≥ 0,05, confidence ≥
 ### 4.3.3 Tương quan giữa các thuộc tính số
 
 Nhóm tính hệ số Pearson và Spearman cho 28 cặp trong 8 thuộc tính số trên tập huấn luyện [d_02]; ma trận tương quan ở Hình 4.7 (`c_06_ma_tran_tuong_quan.png`). `NSM` và `hour` gần như trùng nhau (0,999), nên mô hình chỉ dùng `NSM`. `Usage_kWh` và `CO2(tCO2)` tương quan 0,987, nên CO2 bị loại khỏi mô hình (mục 4.1). Công suất phản kháng sớm và HSCS sớm tương quan −0,939; bỏ một trong hai cột không cải thiện F1 macro của cây quyết định trên tập kiểm tra (0,657 khi giữ cả hai, 0,656 và 0,653 khi bỏ từng cột [g_14]), nên nhóm giữ cả hai. Với công suất phản kháng trễ và HSCS trễ, Pearson là 0,157 nhưng Spearman là −0,339, khác cả dấu, nên nhóm báo cả hai hệ số thay vì chỉ Pearson.
+
+## 4.4.3 So sánh có và không giảm chiều (thuộc mục 4.4)
+
+Nhóm huấn luyện lại đúng các mô hình của mục 4.4.2 trên 9 thành phần chính, với cùng tập chia, cùng lưới tham số và cùng độ đo, rồi so với bản 14 cột (Bảng 4.5) [e_04].
+
+**Bảng 4.5.** Kết quả trên tập kiểm tra khi có và không giảm chiều bằng PCA [e_04]
+
+| Bài toán (độ đo) | Mô hình | 14 cột gốc | 9 thành phần chính |
+|---|---|---|---|
+| Phân lớp (F1 macro) | Cây quyết định | 0,657 | 0,618 |
+| Phân lớp (F1 macro) | k láng giềng | 0,647 | 0,647 |
+| Phân lớp (F1 macro) | Hồi quy logistic | 0,602 | 0,586 |
+| Hồi quy (RMSE, kWh) | Cây hồi quy | 1,04 | 4,92 |
+| Hồi quy (RMSE, kWh) | Tuyến tính | 9,33 | 8,96 |
+
+PCA không cải thiện mô hình phân lớp nào. Cây quyết định giảm rõ nhất (F1 macro từ 0,657 xuống 0,618, accuracy từ 0,746 xuống 0,699), k láng giềng gần như không đổi, hồi quy logistic giảm nhẹ. Với hồi quy, cây hồi quy kém đi rõ (RMSE từ 1,04 lên 4,92 kWh); chỉ hồi quy tuyến tính tốt lên một chút (từ 9,33 xuống 8,96 kWh). Vì sao cây kém đi thì nhóm chưa kiểm. Một khả năng là cây chia theo từng cột, còn mỗi thành phần chính trộn nhiều cột (trong đó có `NSM`), nên các ngưỡng rõ theo giờ trong ngày bị mờ đi.
+
+Một giới hạn của phép so sánh: PCA được khớp một lần trên toàn bộ tập huấn luyện trước khi chia fold, nên điểm kiểm định chéo của bản PCA đã nhìn thấy phân phối (không có nhãn) của fold đánh giá. Điểm trên tập kiểm tra ở Bảng 4.5 không bị ảnh hưởng.
+
+Vì vậy nhóm dùng 14 đặc trưng gốc cho mọi mô hình cuối: PCA không cho kết quả tốt hơn, và giữ cột gốc thì mới đọc được độ quan trọng theo từng thuộc tính ở mục 4.4.4.
 
 ## 4.5 Phân cụm
 
