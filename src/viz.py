@@ -553,3 +553,34 @@ def plot_cluster_selection(k_table: pd.DataFrame, name: str = "mốc 15 phút") 
     fig.suptitle(f"Chọn số cụm k-means ({name})", fontsize=12.5, fontweight="bold")
     fig.tight_layout()
     return _save_fig(fig, "c_12_chon_k_phan_cum.png")
+
+
+def plot_rules_scatter(rules: pd.DataFrame) -> Path:
+    """Trực quan luật kết hợp (mã 3.2): tán xạ support - confidence, màu theo vế phải, cỡ điểm theo lift.
+
+    rules là bảng d_01 (ve_phai dạng "Load_Type=...", support, confidence, lift).
+    """
+    required = {"ve_phai", "support", "confidence", "lift"}
+    if not required.issubset(rules.columns) or rules.empty:
+        raise ValueError(f"Bảng luật phải khác rỗng và có các cột {sorted(required)}")
+    classes = rules["ve_phai"].str.split("=").str[-1]
+
+    fig = Figure(figsize=(10.0, 6.0))
+    ax = fig.subplots()
+    handles = []
+    for cls in config.LOAD_CLASSES:
+        sub = rules[classes == cls]
+        if sub.empty:
+            continue
+        ax.scatter(sub["support"], sub["confidence"], s=30 * sub["lift"] ** 2, color=LOAD_COLORS[cls],
+                   alpha=0.6, edgecolors="#333333", linewidths=0.6)
+        handles.append(Patch(color=LOAD_COLORS[cls], label=f"{LOAD_LABELS_VI[cls]}: {len(sub)} luật"))
+    ax.axhline(config.MIN_CONFIDENCE, color="#777777", linestyle="--", linewidth=1.0)
+    ax.axvline(config.MIN_SUPPORT, color="#777777", linestyle="--", linewidth=1.0)
+    ax.set_title(f"{len(rules)} luật kết hợp trên tập huấn luyện (cỡ điểm tỉ lệ với lift²)",
+                 fontsize=12.5, fontweight="bold")
+    ax.set_xlabel("Support (tỉ lệ số mốc 15 phút); đường đứt là ngưỡng tối thiểu")
+    ax.set_ylabel("Confidence (tỉ lệ)")
+    ax.grid(alpha=0.3)
+    ax.legend(handles=handles, title="Vế phải của luật", loc="upper left", bbox_to_anchor=(1.01, 1.0))
+    return _save_fig(fig, "c_13_luat_ket_hop_support_confidence.png")
