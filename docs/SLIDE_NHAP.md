@@ -1,8 +1,10 @@
 # Dàn ý slide và kịch bản demo (T013, Việt)
 
-Bản slide thật làm ngoài git; file này là dàn ý để cả nhóm thống nhất. Trình bày 10 phút, vấn đáp 5–10 phút (theo đề). Mọi số lấy từ `results/tables/` (tên bảng trong ngoặc vuông), hình từ `results/figures/`. Hình đánh dấu **[chờ T009]** là hình kết quả mô hình Huấn đang làm; số hình trong báo cáo dẫn sau khi chốt danh mục hình (T014).
+Bản slide thật làm ngoài git; file này là dàn ý để cả nhóm thống nhất. Trình bày 10 phút, vấn đáp 5–10 phút (theo đề). Mọi số lấy từ `results/tables/` (tên bảng trong ngoặc vuông), hình từ `results/figures/`. Hình ghi theo tên tệp; số hình (Hình 4.x) lấy theo danh mục hình ở `docs/BAOCAO_DINH_DANG.md` khi ghép báo cáo.
 
-Trạng thái (07/12/2026): đã sửa theo góp ý của Phi (slide 9 chuyển cho Phi, Huấn nói ca kiểm thử ở slide 12, demo sao lưu bảng bằng đổi tên thư mục, câu vấn đáp về PCA ghi là nhận định chưa kiểm). Chờ hình của T009.
+Trạng thái (07/12/2026): đã sửa theo góp ý của Phi (slide 9 chuyển cho Phi, Huấn nói ca kiểm thử ở slide 12, demo sao lưu bảng bằng đổi tên thư mục, câu vấn đáp về PCA ghi là nhận định chưa kiểm).
+
+Cập nhật 13/12/2026: T009 xong, đã điền tên tệp hình cho slide 7, 9, 10 và ý về bảng ca kiểm thử ở slide 12 và mục 4.
 
 ## 1. Phân công nói và thời lượng
 
@@ -46,7 +48,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 **Slide 7. Phân lớp `Load_Type`** (Phi, 60 giây)
 - Bảng: ba mô hình, F1 macro kiểm định chéo và trên tập kiểm tra [e_01, g_01]. Cây quyết định tốt nhất: accuracy 0,746, F1 macro 0,657; đoán lớp nhiều nhất chỉ 0,529 (tính từ số mẫu ở g_01).
 - F1 từng lớp: nhẹ 0,963, trung bình 0,559, cực đại 0,450; trung bình và cực đại nhầm lẫn nhau (775 và 733 mốc) [g_02].
-- Hình: ma trận nhầm lẫn của cây **[chờ T009]**.
+- Hình: ma trận nhầm lẫn của cây (`c_07_ma_tran_nham_lan_decision_tree.png`).
 
 **Slide 8. Vì sao điểm kiểm tra thấp: lịch đổi theo giai đoạn** (Phi, 60 giây)
 - Bảng gọn từ b_08: tháng 3–10, cực đại vào 12–18h; tháng 11–2, cực đại chuyển sang 18–24h.
@@ -56,13 +58,13 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 **Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Phi, 55 giây)
 - Đủ cột: cây hồi quy R² 0,999 vì `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03].
 - Bỏ 4 cột đó: RMSE 18,17 kWh, R² 0,665; quan trọng nhất là `NSM` (0,77) và ngày thường hay cuối tuần (0,21) [g_04, g_08].
-- Hình: độ quan trọng thuộc tính **[chờ T009]**.
+- Hình: độ quan trọng thuộc tính của cây hồi quy bản bỏ 4 cột (`c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png`).
 
 **Slide 10. Giảm chiều và phân cụm** (Việt, 60 giây)
 - PCA: 14 cột còn 9 thành phần (97,5% phương sai [b_04]); không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618, nên giữ bản không giảm chiều [e_04].
 - k-means trên 5 cột số đã chuẩn hóa: chọn k = 5 theo silhouette (0,544) [f_01]; một cụm 100% nhẹ, các cụm còn lại lẫn trung bình và cực đại [f_02].
 - Phân cụm điện năng theo ngày không tách được hai kiểu lịch: giờ cao điểm điện năng không dời sang tối [f_06], trong khi nhãn cực đại thì dời [b_08].
-- Hình: khuỷu tay và silhouette **[chờ T009]**.
+- Hình: khuỷu tay và silhouette theo mốc 15 phút (`c_12_chon_k_phan_cum.png`, vẽ từ f_01).
 
 **Slide 11. Kết luận và hạn chế** (Việt, 50 giây)
 - Trả lời ngắn ba câu hỏi (theo mục 6.1 của báo cáo).
@@ -71,7 +73,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 
 **Slide 12. Demo và kiểm thử** (1 phút)
 - Việt, 30 giây: chạy lại từ dữ liệu gốc bằng một lệnh; kịch bản ở mục 3.
-- Huấn, 30 giây: bảng ca kiểm thử (Phụ lục D) **[chờ T009]**.
+- Huấn, 30 giây: bảng ca kiểm thử (Phụ lục D, `docs/TESTCASES.md`): 12 ca, 9 đạt, 3 chưa đạt (KT05–KT07, đều về lớp cực đại và lịch đổi theo giai đoạn).
 
 ## 3. Kịch bản demo
 
@@ -105,7 +107,7 @@ Chạy lại trên máy khác có thể lệch ở chữ số thập phân cuố
 | Phi | Vì sao chọn F1 macro làm độ đo chính? | Ba lớp lệch nhau (nhẹ khoảng một nửa), accuracy để lớp lớn lấn át |
 | Huấn | Heatmap giờ × thứ cho thấy gì? | 0h–6h luôn nhẹ, chủ nhật nhẹ, cực đại ban ngày ngày thường [b_06, b_07] |
 | Phi | Vì sao hồi quy đủ cột R² gần 1 mà vẫn phải làm bản bỏ cột? | `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03, g_04] |
-| Huấn | Bảng ca kiểm thử kiểm những gì? | [chờ T009] |
+| Huấn | Bảng ca kiểm thử kiểm những gì? | 12 ca KT01–KT12 trong `docs/TESTCASES.md`: làm sạch, rò rỉ, ba mô hình phân lớp so với mốc 0,529, từng lớp, độ ổn định theo fold và tháng, thử điều chỉnh, hồi quy, PCA, cặp tương quan cao, luật và cụm, kiểm thử tự động. 9 đạt; 3 chưa đạt (KT05 recall cực đại, KT06 ổn định theo tháng, KT07 thử trọng số lớp và đặc trưng trễ) [g_01, g_09, g_10, g_13] |
 | Việt | Rời rạc hóa thế nào, vì sao dùng tam phân vị của tập huấn luyện? | Ba mức theo tam phân vị train để không nhìn tập kiểm tra; khung giờ theo `HOUR_BIN_EDGES` |
 | Việt | Chọn k thế nào? | Silhouette lớn nhất, k = 5; khuỷu tay ở khoảng k = 3 để đối chiếu [f_01] |
 | Việt | Vì sao PCA không giúp? | Kết quả: không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618 [e_04]. Lý do là **nhận định chưa kiểm**: cây cắt theo từng trục, mà thành phần chính trộn `NSM` với cột điện nên có thể mất các ngưỡng rõ; chỉ 14 cột nên không cần giảm chiều cho tốc độ |
