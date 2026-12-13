@@ -44,4 +44,4 @@ Chuyển từ Phi (19/11/2026). Vào `docs/BAOCAO_DINH_DANG.md`: danh mục hìn
 
 **Lưu ý cho Phi:**
 - Đã cập nhật khớp thêm hình `c_12_chon_k_phan_cum.png` sau PR #19 và kéo hạn PR #20.
-- Khi ghép báo cáo ở T018, nhóm sẽ soát lại các mục `NOT VERIFIED` ở danh mục tài liệu tham khảo (`[3]`, `[4]`, `[5]`) theo slide học phần và chốt lại đánh số hình liền mạch từ Hình 4.1 đến 4.12 nếu không vẽ thêm hình phụ.
+- **Cập nhật sau review PR #21 (08/12/2026):** đã sửa đủ 3 điểm Phi góp ý ngay trong `docs/BAOCAO_DINH_DANG.md`: (1) ghi `UNKNOWN` năm phát hành & ngày truy cập trang nguồn của `[1]` (UCI), ghi rõ `[3]`, `[4]`, `[5]` (kể cả tên tác giả `[5]`) là `NOT VERIFIED` và phải xóa nếu chưa đọc/không có trong slide ở T018; (2) đánh số lại Chương 4 khớp bản nháp của Phi (Bảng 4.4 lưới tham số, Bảng 4.5 so sánh giảm chiều PCA); (3) ghi chú rõ lề `3/2 cm` và `Phụ lục F` là quy ước nhóm, không phải yêu cầu bắt buộc của đề.
