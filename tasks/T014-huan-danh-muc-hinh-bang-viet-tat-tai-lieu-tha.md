@@ -4,7 +4,7 @@ title: Danh mục hình/bảng/viết tắt, tài liệu tham khảo, định d�
 phase: P4
 checklist: 7.1
 owner: huan
-status: review
+status: done
 due: 16/12/2026
 due_max: 31/12/2026
 files: docs/BAOCAO_DINH_DANG.md
