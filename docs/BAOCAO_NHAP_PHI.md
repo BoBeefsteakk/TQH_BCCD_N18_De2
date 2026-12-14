@@ -120,7 +120,23 @@ Nhận xét. Với cây phân lớp, độ sâu 10 tốt hơn cả độ sâu 3 
 
 ## 4.4.3 So sánh có và không giảm chiều
 
-[Việt viết ở T010: huấn luyện lại cùng các mô hình trên đặc trưng sau PCA (14 cột còn 9 thành phần, giữ 97,5% phương sai [b_04]), cùng tập chia và cùng độ đo. Chèn Bảng 4.5 khi có kết quả.]
+Nhóm huấn luyện lại đúng các mô hình của mục 4.4.2 trên 9 thành phần chính (giữ 97,5% phương sai [b_04], xem mục 4.1.4), với cùng tập chia, cùng lưới tham số và cùng độ đo, rồi so với bản 14 cột (Bảng 4.5) [e_04].
+
+**Bảng 4.5. Kết quả trên tập kiểm tra khi có và không giảm chiều bằng PCA**
+
+| Bài toán (độ đo) | Mô hình | 14 cột gốc | 9 thành phần chính |
+|---|---|---|---|
+| Phân lớp (F1 macro) | Cây quyết định | 0,657 | 0,618 |
+| Phân lớp (F1 macro) | k láng giềng | 0,647 | 0,647 |
+| Phân lớp (F1 macro) | Hồi quy logistic | 0,602 | 0,586 |
+| Hồi quy (RMSE, kWh) | Cây hồi quy | 1,04 | 4,92 |
+| Hồi quy (RMSE, kWh) | Tuyến tính | 9,33 | 8,96 |
+
+Trên tập kiểm tra, PCA không cải thiện đáng kể mô hình phân lớp nào. Cây quyết định giảm rõ nhất (F1 macro từ 0,657 xuống 0,618, accuracy từ 0,746 xuống 0,699), hồi quy logistic giảm nhẹ, còn k láng giềng gần như không đổi dù điểm kiểm định chéo tăng từ 0,809 lên 0,823. Với hồi quy, cây hồi quy kém đi rõ (RMSE từ 1,04 lên 4,92 kWh); chỉ hồi quy tuyến tính tốt lên một chút (từ 9,33 xuống 8,96 kWh). Vì sao cây kém đi thì nhóm chưa kiểm. Một khả năng là cây chia theo từng cột, còn mỗi thành phần chính trộn nhiều cột (trong đó có `NSM`), nên các ngưỡng rõ theo giờ trong ngày bị mờ đi.
+
+Một giới hạn của phép so sánh: PCA được khớp một lần trên toàn bộ tập huấn luyện trước khi chia fold, nên điểm kiểm định chéo của bản PCA đã nhìn thấy phân phối (không có nhãn) của fold đánh giá. Điểm trên tập kiểm tra ở Bảng 4.5 không bị ảnh hưởng.
+
+Vì vậy nhóm dùng 14 đặc trưng gốc cho mọi mô hình cuối: PCA không cho kết quả tốt hơn, và giữ cột gốc thì mới đọc được độ quan trọng theo từng thuộc tính ở mục 4.4.4.
 
 ## 4.4.4 Ma trận nhầm lẫn và độ quan trọng thuộc tính
 
