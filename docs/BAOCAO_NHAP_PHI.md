@@ -291,9 +291,9 @@ Nhóm 18, lớp D18CNPM1 gồm ba thành viên (Bảng 7.1). Phi là nhóm trư�
 
 | STT | Họ và tên | Mã sinh viên | Vai trò |
 |---|---|---|---|
-| 1 | Nguyễn Bảo Phi | 23810310017 | Nhóm trưởng; dữ liệu, tiền xử lý, mô hình, đánh giá; hồ sơ nhóm, ghép báo cáo, đóng gói |
-| 2 | Đỗ Minh Huấn | 23810310075 | Từ điển dữ liệu, trực quan hóa, bảng ca kiểm thử, định dạng báo cáo |
-| 3 | Nguyễn Serov Trọng Việt | 23810310019 | Luật kết hợp, phân cụm, giảm chiều, so sánh có và không giảm chiều, Chương 3 và 6, dàn ý slide |
+| 1 | Nguyễn Bảo Phi | 23810310017 | Nhóm trưởng; dữ liệu, tiền xử lý, mô hình, đánh giá; hồ sơ nhóm, duyệt báo cáo, đóng gói |
+| 2 | Đỗ Minh Huấn | 23810310075 | Từ điển dữ liệu, trực quan hóa, bảng ca kiểm thử, Chương 2, mục 4.2 và 5.1, định dạng và ghép báo cáo |
+| 3 | Nguyễn Serov Trọng Việt | 23810310019 | Luật kết hợp, phân cụm, giảm chiều, so sánh có và không giảm chiều, Chương 3 và 6, mục 4.1.4, 4.3 và 4.5, dàn ý và file slide |
 
 Phân công theo nguyên tắc mỗi tệp mã nguồn có đúng một chủ. Cụ thể Phi phụ trách `data_prep`, `models`, `evaluate`, cấu hình và `run_all.py`; Huấn phụ trách `viz.py`, từ điển dữ liệu và bảng ca kiểm thử; Việt phụ trách `assoc`, `clustering`, `reduce`. Phân công được chia lại hai lần ngày 19/11/2026 để cân tải, ghi trong nhật ký quyết định của nhóm.
 
@@ -316,14 +316,14 @@ Ngày thi là 10/01/2027. Ngày giao đề và hạn nộp thật chưa rõ (**U
 
 ## 7.3 Cách tổ chức làm việc và theo dõi tiến độ
 
-Nhóm làm việc trên một kho mã duy nhất. Có đúng bốn nhánh: nhánh chính chỉ nhận thay đổi qua yêu cầu hợp nhất (pull request) và ba nhánh cá nhân; chỉ trưởng nhóm hợp nhất vào nhánh chính. Mỗi thay đổi phải qua kiểm tra tự động (chạy kiểm thử, kiểm tra mẫu thông điệp commit, tệp lớn và dữ liệu thô). Việc được chia thành các task có mã (T001 đến T014), mỗi task có người nhận, hạn và trạng thái; công cụ `scripts/tasks.py` kiểm tra file mà mỗi người được sửa. Mọi quyết định đổi thông số hoặc quy ước đều ghi vào nhật ký quyết định có ngày và lý do. Mọi tham số của phân tích (hạt giống ngẫu nhiên, tỉ lệ chia, lưới tham số, ngưỡng) nằm ở một tệp cấu hình duy nhất, và các kiểm thử tự động chặn số "ma thuật" ngoài tệp đó. Nhờ vậy ba người chạy lại cho cùng một kết quả.
+Nhóm làm việc trên một kho mã duy nhất. Nhánh chính chỉ nhận thay đổi qua yêu cầu hợp nhất (pull request) và chỉ trưởng nhóm hợp nhất. Mỗi thành viên làm trên nhánh cá nhân của mình; trưởng nhóm có mở thêm vài nhánh ngắn cho các thay đổi riêng. Mỗi thay đổi phải qua kiểm tra tự động (chạy kiểm thử, kiểm tra mẫu thông điệp commit, tệp lớn và dữ liệu thô). Việc được chia thành các task có mã (T001 đến T018), mỗi task có người nhận, hạn và trạng thái; công cụ `scripts/tasks.py` kiểm tra file mà mỗi người được sửa. Mọi quyết định đổi thông số hoặc quy ước đều ghi vào nhật ký quyết định có ngày và lý do. Mọi tham số của phân tích (hạt giống ngẫu nhiên, tỉ lệ chia, lưới tham số, ngưỡng) nằm ở một tệp cấu hình duy nhất, và các kiểm thử tự động chặn số "ma thuật" ngoài tệp đó. Nhờ vậy ba người chạy lại cho cùng một kết quả.
 
-Đến ngày 22/11/2026: 5 yêu cầu hợp nhất đã được merge, 54 kiểm thử đạt, 4 trong 14 task đã xong. [Cập nhật số khi chép sang Docs.]
+Đến ngày 14/12/2026: 27 yêu cầu hợp nhất đã được merge, 83 kiểm thử đạt, 16 trong 18 task đã xong. [Cập nhật số khi chép sang Docs.]
 
 ## 7.4 Báo cáo tiến độ và nhật ký tuần
 
-[Báo cáo tiến độ 1 (M2, 04/12/2026): chèn nội dung khi có.]
-[Báo cáo tiến độ 2 (M4, 18/12/2026): chèn nội dung khi có.]
+Báo cáo tiến độ 1 (mốc M2, khối B, C, D) lưu ở `docs/BAOCAO_TIEN_DO_1.md`. Báo cáo tiến độ 2 (mốc M4, khối E, F, G) lưu ở `docs/BAOCAO_TIEN_DO_2.md`.
+[Chèn nội dung hai báo cáo tiến độ khi ghép.]
 Nhật ký tiến độ hằng tuần và bảng rủi ro cập nhật ở `docs/PROJECT_RECORDS.md`, sao chép vào Phụ lục B khi nộp.
 
 ## 7.5 Quản lý rủi ro
@@ -334,9 +334,10 @@ Nhật ký tiến độ hằng tuần và bảng rủi ro cập nhật ở `docs
 |---|---|---|---|
 | Rò rỉ thông tin làm điểm mô hình cao giả | Cao | Kiểm CO2 và công thức công suất; báo cả bản bỏ cột; chia tập theo thời gian | Đã xảy ra, đã xử lý (mục 4.1.2, 5.2) |
 | Phân lớp nhầm lẫn giữa Medium và Maximum | Trung bình | Thử trọng số lớp và đặc trưng trễ; ghi trung thực kết quả | Đã thử, không cải thiện (mục 5.3.4) |
-| Chương 5 (phân cụm) chưa có tài liệu | Trung bình | Chọn k-means, ghi rõ cách chọn k | Chưa làm (Việt, T008) |
+| Chương 5 (phân cụm) chưa có tài liệu | Trung bình | Chọn k-means, ghi rõ cách chọn k | Đã làm (T008, mục 4.5); tài liệu học phần vẫn chưa có (**UNKNOWN**) |
 | Ngày giao đề và hạn nộp thật chưa biết | Cao | Hạn nội bộ tính lùi từ ngày thi; sửa khi có hạn thật | Đang theo dõi |
-| Một thành viên chậm tiến độ làm chậm cả nhóm | Cao | Theo dõi hằng tuần theo task; con đường găng T006, T010, T012 và T004, T009 | Đang theo dõi |
+| Một thành viên chậm tiến độ làm chậm cả nhóm | Cao | Theo dõi hằng tuần theo task; đặt hạn sớm và hạn lùi tối đa | Đã xảy ra một lần (T003 trễ hạn 27/11); đến 14/12 còn T017, T018 chưa đến hạn |
+| Báo cáo dài hơn giới hạn 20–30 trang | Trung bình | Ghép thử sớm, đếm trang từng chương rồi cắt | Ước tính có thể vượt, chưa dàn trang thử (T018) |
 
 ## 7.6 Bảng tự đánh giá đóng góp (Phụ lục C)
 

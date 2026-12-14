@@ -42,8 +42,9 @@ Phi: Chương 1, 4.1, 4.4, 5.2, 5.3, 7, hồ sơ, ghép báo cáo, đóng gói: 
 |---|---|---|---|---|
 | Rò rỉ làm mô hình đạt điểm cao giả | Đã xảy ra, đã xử lý (T002, g_03, g_04) | Cao | `Load_Type` không suy ra trực tiếp từ `Usage_kWh` (accuracy 0,648); CO2 bị loại (tương quan 0,988); hồi quy giữ công suất phản kháng và hệ số công suất nhưng báo kèm bản bỏ 4 cột đó (R² 0,999 và 0,665) | Phi |
 | Phân lớp Medium/Maximum nhầm nhau nhiều (F1 0,56 và 0,45) | Đã xảy ra | Trung bình | Đã thử class_weight và đặc trưng trễ (g_09): không cải thiện; nguyên nhân chính là lịch phụ tải đổi theo giai đoạn (b_08, g_10 đến g_13); ghi vào báo cáo 5.3 | Phi |
-| Khối C và từ điển dữ liệu trễ so với mốc M1, M2 | Đã xảy ra (01/12) | Cao | Hỏi tiến độ trong ngày 02/12; thống nhất phương án trước 04/12 | Phi |
-| Chương 5 (phân cụm) chưa có tài liệu | Cao | Trung bình | Chọn k-means, ghi rõ cách chọn k; hỏi giảng viên | Việt |
+| Khối C và từ điển dữ liệu trễ so với mốc M1, M2 | Đã xảy ra (01/12), đã xử lý (T003 ngày 03/12, T004 ngày 04/12) | Cao | Theo dõi theo task, hỏi tiến độ sớm | Phi |
+| Báo cáo dài hơn giới hạn 20–30 trang | Ước tính có thể xảy ra, chưa dàn trang thử | Trung bình | Ghép thử sớm (T018), đếm trang từng chương rồi cắt | Phi, Huấn |
+| Chương 5 (phân cụm) chưa có tài liệu | Đã làm phần phân cụm (T008); tài liệu vẫn UNKNOWN | Trung bình | Ghi rõ cách chọn k; hỏi giảng viên | Việt |
 | Đề không nói rõ AI viết code có được không | UNKNOWN | Cao | Mỗi người tự chịu trách nhiệm, tự giải thích được phần mình khi vấn đáp | Cả nhóm |
 | Ngày giao đề, hạn thật chưa biết | Cao | Cao | Hỏi giảng viên; điền ngày thật vào tài liệu này | Phi |
 
