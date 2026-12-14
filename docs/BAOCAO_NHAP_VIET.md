@@ -1,8 +1,10 @@
 # Báo cáo — phần của Việt (bản viết để chép sang Google Docs)
 
-Gồm: Chương 3 (T011), Chương 6 (T012). Sau này thêm 4.1.4, 4.3, 4.4.3, 4.5. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
+Gồm: Chương 3 (T011), mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016), Chương 6 (T012). Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông); số về chia tập lấy từ `src/config.py` và `data_prep.time_split`, khớp mục 4.4.1 của Phi. Nhãn **UNKNOWN** giữ nguyên đến khi có bằng chứng. Dấu phẩy thập phân trong văn bản.
 
 Trạng thái (07/12/2026): bản nháp đầy đủ của Chương 3 (Bảng 3.1 chờ Huấn xác nhận; Hình 3.1 chưa vẽ) và bản nháp đầu của Chương 6.
+
+Cập nhật 13/12/2026: bản nháp đầu của mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016). 14/12: sửa theo góp ý của Phi, dẫn Hình 4.8 (`c_13`) ở mục 4.3.
 
 ---
 
@@ -100,6 +102,125 @@ Ba nguyên tắc đi kèm để không rò rỉ thông tin từ tập kiểm tra
 1. **Tập kiểm tra là cuối năm** (từ 20/10 đến 31/12). Tập huấn luyện có tháng 1 và 2 nhưng phần lớn là tháng 3 đến 10, nên mô hình chủ yếu học lịch phụ tải của các tháng này. Vì vậy kết quả trên tập kiểm tra có thể thấp hơn trường hợp chia ngẫu nhiên. Đổi lại, con số đó gần với cách dùng thật: học từ quá khứ để nhận biết tương lai.
 2. **Tỉ lệ lớp chỉ gần nhau trên tổng thể.** `Light_Load` chiếm 51,3% ở tập huấn luyện và 52,9% ở tập kiểm tra. Nhưng chia theo khung giờ thì hai tập lệch nhiều: ở tập kiểm tra, buổi chiều ít phụ tải cực đại hơn hẳn còn buổi tối nhiều hơn hẳn so với tập huấn luyện, vì giờ cao điểm đổi theo mùa. Mô hình học "buổi chiều thường là cực đại" từ tập huấn luyện sẽ sai ở các giờ này.
 3. **Kiểm định chéo không đi theo chiều thời gian.** Các lần chia không xáo trộn nhưng cũng không chỉ học từ quá khứ: trong bốn trên năm lần, một phần dữ liệu huấn luyện nằm sau phần dùng để đánh giá (lần đầu, đánh giá tháng 1 và 2, học hoàn toàn từ các tháng sau). Ngoài ra bốn trên năm phần đánh giá thuộc tháng 3 đến 10, chỉ phần đầu có lịch mùa lạnh giống tập kiểm tra, nên điểm trung bình chưa phản ánh đủ sự đổi mùa. Vì vậy điểm kiểm định chéo có thể cao hơn điểm trên tập kiểm tra; nhóm dùng nó để so các mô hình với nhau, còn kết quả cuối là điểm trên tập kiểm tra.
+
+---
+
+# CHƯƠNG 4. CÀI ĐẶT (phần của Việt)
+
+## 4.1.4 Giảm chiều và xếp hạng thuộc tính (thuộc mục 4.1)
+
+Nhóm thử hai cách giảm chiều trên 14 cột đặc trưng của mục 4.1.3, đều chỉ khớp trên tập huấn luyện rồi áp sang tập kiểm tra.
+
+**PCA.** Nhóm chuẩn hóa 14 cột rồi giữ số thành phần chính nhỏ nhất đạt ít nhất 95% phương sai (`PCA_VARIANCE` trong `src/config.py`). Phải chuẩn hóa trước vì `NSM` lên tới 85.500 còn hệ số công suất chỉ từ 0 đến 100 [b_09]; nếu không, thành phần chính đầu tiên gần như chỉ là `NSM`. Kết quả còn 9 thành phần, giữ 97,5% phương sai; 8 thành phần mới đạt 93,7%, chưa đủ ngưỡng [b_04]. Hai thành phần đầu giải thích 27,1% và 16,5%, còn PC4 đến PC7 mỗi thành phần gần đúng 8,3%. Phương sai trải khá đều trên nhiều hướng, nên PCA chỉ bớt được 5 trong 14 cột.
+
+**Xếp hạng thuộc tính.** Nhóm đo thông tin tương hỗ (mutual information) giữa từng cột và đích. Cách đo này bắt được cả quan hệ phi tuyến và không phụ thuộc mô hình nào [b_05].
+
+- Với `Load_Type`, ba cột đứng đầu là `NSM` (0,627), hệ số công suất (HSCS) trễ (0,406) và công suất phản kháng trễ (0,328). Các cột thứ trong tuần đều dưới 0,03, cao nhất là chủ nhật (0,029).
+- Với `Usage_kWh`, HSCS trễ (1,335) và công suất phản kháng trễ (0,874) đứng trên `NSM` (0,466), phù hợp với quan hệ kỹ thuật giữa điện năng và các đại lượng này (mục 4.4).
+- Hai cột ngày thường và cuối tuần luôn có điểm bằng nhau vì cột này là phần bù của cột kia.
+
+Xếp hạng này không hoàn toàn trùng với độ quan trọng của cây quyết định: cây cũng xếp `NSM` đầu (0,73) nhưng HSCS trễ chỉ được 0,029 [g_07]. Hai cách đo trả lời hai câu hỏi khác nhau: thông tin tương hỗ xét từng cột riêng lẻ, còn độ quan trọng của cây xét một cột khi mô hình đã có các cột khác. Nhóm dùng bảng xếp hạng để đối chiếu, không dùng để bỏ cột; quyết định có dùng PCA hay không dựa trên so sánh ở mục 4.4.3.
+
+## 4.3 Mẫu thường xuyên, luật kết hợp và tương quan
+
+### 4.3.1 Rời rạc hóa và khai phá luật
+
+Mỗi mốc 15 phút là một giao dịch gồm năm mục: khung giờ (0–6h, 6–12h, 12–18h, 18–24h), mức tiêu thụ `Usage_kWh`, mức hệ số công suất (HSCS) trễ, loại ngày `WeekStatus` và nhãn `Load_Type`. Hai thuộc tính số được chia ba mức thấp, trung bình, cao theo tam phân vị của tập huấn luyện; tập kiểm tra dùng lại đúng các ngưỡng đó. HSCS sớm không chia được ba mức vì trung vị và tứ phân vị trên của nó đều bằng 100 [b_09].
+
+Nhóm dùng Apriori (thư viện mlxtend) với support ≥ 0,05, confidence ≥ 0,6, lift ≥ 1,0 (`src/config.py`) và chỉ giữ luật có vế phải là `Load_Type`. Kết quả có 52 luật: 34 luật dẫn tới `Light_Load`, 12 tới `Medium_Load`, 6 tới `Maximum_Load` [d_01]. Để kiểm độ bền, nhóm tính lại 52 luật này trên tập kiểm tra (20/10 đến 31/12) [d_03]. Lift không vượt quá 1 chia tỉ lệ của lớp ở vế phải, nên luật dẫn tới `Light_Load` (khoảng một nửa số mốc) dù đúng 100% cũng chỉ có lift 1,95; lift cao của các luật dẫn tới cực đại không có nghĩa là chúng đáng tin hơn.
+
+Hình 4.8 (`c_13_luat_ket_hop_support_confidence.png`) biểu diễn cả 52 luật theo support và confidence, màu theo vế phải, cỡ điểm theo lift. Các luật dẫn tới cực đại có lift cao nhất (3,54–3,76) nhưng support thấp (dưới 0,11) [d_01]; ngược lại, các luật dẫn tới `Light_Load` có lift thấp nhất nhưng chiếm hết các điểm có support trên 0,17.
+
+**Bảng 4.3.** Sáu luật tiêu biểu trên tập huấn luyện và tập kiểm tra [d_01, d_03]
+
+| # | Luật | Support | Confidence huấn luyện | Lift huấn luyện | Confidence kiểm tra |
+|---|---|---|---|---|---|
+| 1 | 12–18h, tiêu thụ cao → `Maximum_Load` | 0,106 | 0,746 | 3,57 | 0,279 |
+| 2 | HSCS trễ cao, tiêu thụ trung bình, ngày thường → `Medium_Load` | 0,082 | 0,860 | 3,09 | 0,658 |
+| 3 | 18–24h → `Medium_Load` | 0,161 | 0,646 | 2,32 | 0,344 |
+| 4 | 0–6h → `Light_Load` | 0,250 | 1,000 | 1,95 | 1,000 |
+| 5 | HSCS trễ thấp → `Light_Load` | 0,313 | 0,937 | 1,83 | 0,907 |
+| 6 | Cuối tuần → `Light_Load` | 0,191 | 0,680 | 1,33 | 0,735 |
+
+### 4.3.2 Diễn giải
+
+**Luật 4.** Đúng 100% trên cả hai tập và chiếm một phần tư số mốc: cả 8.760 mốc từ 0h đến 6h trong năm đều là phụ tải nhẹ [b_06]. Ban đêm là nền phụ tải nhẹ ổn định của nhà máy.
+
+**Luật 1.** Có lift cao nhất trong Bảng 4.3 nhưng confidence giảm từ 0,746 xuống 0,279 ở tập kiểm tra, và không luật nào trong 6 luật dẫn tới cực đại còn đạt 0,6 [d_03]. Ở tháng 3 và tháng 10, cực đại chiếm 64,0% và 61,7% khung 12–18h; ở tháng 11 và 12 chỉ còn 15,0% và 11,8% [b_08]. Luật đúng với lịch của phần lớn năm, không đúng với lịch cuối năm.
+
+**Luật 3.** Là mặt còn lại của cùng hiện tượng: confidence giảm từ 0,646 xuống 0,344. Từ tháng 3 đến tháng 10, khung 18–24h không có mốc cực đại nào, còn ở tháng 11 và 12 cực đại chiếm 48,8% và 38,4% khung này [b_08]. Vì sao giờ cực đại dời sang tối thì chưa rõ (**UNKNOWN**, nguồn dữ liệu không mô tả cách gán nhãn); đây cũng là nguồn lỗi chính của mô hình phân lớp ở mục 4.4 [g_10, g_11].
+
+**Luật 2.** Có confidence cao nhất trong các luật dẫn tới `Medium_Load` (0,860) và còn 0,658 ở tập kiểm tra. Chỉ 2 trong 12 luật dẫn tới `Medium_Load` còn đạt 0,6 ở tập kiểm tra, và cả hai đều không chứa khung giờ; các luật có khung 18–24h chỉ còn 0,344 đến 0,590 [d_03]. Như vậy mức HSCS trễ gắn với phụ tải trung bình ổn định hơn giờ trong ngày; nhóm chưa kiểm vì sao.
+
+**Luật 5.** Có support cao nhất (0,313) và còn 0,907 ở tập kiểm tra. Cả 34 luật dẫn tới `Light_Load` vẫn đạt confidence ≥ 0,6 ở tập kiểm tra [d_03], nên phụ tải nhẹ là chế độ ổn định nhất trong năm.
+
+**Luật 6.** Confidence 0,680 ở tập huấn luyện và 0,735 ở tập kiểm tra, khớp với tỉ lệ theo thứ: chủ nhật 80,9% là phụ tải nhẹ, thứ bảy 57,4%, ngày thường 43,9% đến 45,0% [b_07].
+
+### 4.3.3 Tương quan giữa các thuộc tính số
+
+Nhóm tính hệ số Pearson và Spearman cho 28 cặp trong 8 thuộc tính số trên tập huấn luyện [d_02]; ma trận tương quan ở Hình 4.7 (`c_06_ma_tran_tuong_quan.png`). `NSM` và `hour` gần như trùng nhau (0,999), nên mô hình chỉ dùng `NSM`. `Usage_kWh` và `CO2(tCO2)` tương quan 0,987, nên CO2 bị loại khỏi mô hình (mục 4.1). Công suất phản kháng sớm và HSCS sớm tương quan −0,939; bỏ một trong hai cột không cải thiện F1 macro của cây quyết định trên tập kiểm tra (0,657 khi giữ cả hai, 0,656 và 0,653 khi bỏ từng cột [g_14]), nên nhóm giữ cả hai. Với công suất phản kháng trễ và HSCS trễ, Pearson là 0,157 nhưng Spearman là −0,339, khác cả dấu, nên nhóm báo cả hai hệ số thay vì chỉ Pearson.
+
+## 4.4.3 So sánh có và không giảm chiều (thuộc mục 4.4)
+
+Nhóm huấn luyện lại đúng các mô hình của mục 4.4.2 trên 9 thành phần chính, với cùng tập chia, cùng lưới tham số và cùng độ đo, rồi so với bản 14 cột (Bảng 4.5) [e_04].
+
+**Bảng 4.5.** Kết quả trên tập kiểm tra khi có và không giảm chiều bằng PCA [e_04]
+
+| Bài toán (độ đo) | Mô hình | 14 cột gốc | 9 thành phần chính |
+|---|---|---|---|
+| Phân lớp (F1 macro) | Cây quyết định | 0,657 | 0,618 |
+| Phân lớp (F1 macro) | k láng giềng | 0,647 | 0,647 |
+| Phân lớp (F1 macro) | Hồi quy logistic | 0,602 | 0,586 |
+| Hồi quy (RMSE, kWh) | Cây hồi quy | 1,04 | 4,92 |
+| Hồi quy (RMSE, kWh) | Tuyến tính | 9,33 | 8,96 |
+
+PCA không cải thiện mô hình phân lớp nào. Cây quyết định giảm rõ nhất (F1 macro từ 0,657 xuống 0,618, accuracy từ 0,746 xuống 0,699), k láng giềng gần như không đổi, hồi quy logistic giảm nhẹ. Với hồi quy, cây hồi quy kém đi rõ (RMSE từ 1,04 lên 4,92 kWh); chỉ hồi quy tuyến tính tốt lên một chút (từ 9,33 xuống 8,96 kWh). Vì sao cây kém đi thì nhóm chưa kiểm. Một khả năng là cây chia theo từng cột, còn mỗi thành phần chính trộn nhiều cột (trong đó có `NSM`), nên các ngưỡng rõ theo giờ trong ngày bị mờ đi.
+
+Một giới hạn của phép so sánh: PCA được khớp một lần trên toàn bộ tập huấn luyện trước khi chia fold, nên điểm kiểm định chéo của bản PCA đã nhìn thấy phân phối (không có nhãn) của fold đánh giá. Điểm trên tập kiểm tra ở Bảng 4.5 không bị ảnh hưởng.
+
+Vì vậy nhóm dùng 14 đặc trưng gốc cho mọi mô hình cuối: PCA không cho kết quả tốt hơn, và giữ cột gốc thì mới đọc được độ quan trọng theo từng thuộc tính ở mục 4.4.4.
+
+## 4.5 Phân cụm
+
+Nhóm chạy k-means theo hai cách, đều chỉ trên tập huấn luyện: theo từng mốc 15 phút, để xem cụm có trùng với `Load_Type` không; và theo ngày, để xem có tách được hai kiểu lịch phụ tải trong năm (mục 4.3, [b_08]) không.
+
+### 4.5.1 Cách chọn tham số
+
+Nội dung phân cụm của học phần nhóm chưa có tài liệu (**UNKNOWN**), nên cách chọn tham số được ghi rõ ở đây. Nhóm dùng k-means của scikit-learn với 10 lần khởi tạo (`N_KMEANS_INIT`) và hạt giống chung `SEED`, thử k từ 2 đến 10 (`KMEANS_K_MIN`, `KMEANS_K_MAX`) và lấy k có hệ số silhouette lớn nhất. Đường quán tính (khuỷu tay) chỉ dùng để đối chiếu, vì điểm gãy phải nhìn bằng mắt.
+
+Phân cụm theo mốc dùng 5 đặc trưng số của mô hình (hai công suất phản kháng, hai HSCS, `NSM`), chuẩn hóa về trung bình 0 và độ lệch chuẩn 1. Nếu không chuẩn hóa, khoảng cách gần như chỉ đo `NSM` (tới 85.500) vì HSCS chỉ từ 0 đến 100 [b_09].
+
+Hình 4.11 (`c_12_chon_k_phan_cum.png`) cho thấy silhouette lớn nhất ở k = 5 (0,544), nên nhóm chọn k = 5 [f_01]. Khuỷu tay rõ nhất ở k = 3: quán tính giảm từ 74.116 (k = 2) xuống 39.458 (k = 3), sau đó giảm chậm dần (27.295 ở k = 4, 21.299 ở k = 5). Silhouette của k = 3 là 0,533, chỉ kém k = 5 là 0,011; nhóm giữ k = 5 theo luật chọn và chưa so kết quả với k = 3.
+
+### 4.5.2 Mô tả cụm và đối chiếu với `Load_Type`
+
+**Bảng 4.6.** Năm cụm k-means trên 28.032 mốc của tập huấn luyện: trung bình đặc trưng và số mốc theo `Load_Type` [f_02, f_03]
+
+| Cụm | Số mốc | Giờ trung bình (từ `NSM`) | CS phản kháng trễ (kVarh) | CS phản kháng sớm (kVarh) | HSCS trễ | Nhẹ / Trung bình / Cực đại | Lớp nhiều nhất |
+|---|---|---|---|---|---|---|---|
+| 1 | 9.352 | 4,1h | 5,07 | 0,00 | 57,9 | 9.352 / 0 / 0 | Nhẹ, 100% |
+| 4 | 1.570 | 23,1h | 4,93 | 0,00 | 58,6 | 913 / 602 / 55 | Nhẹ, 58,2% |
+| 3 | 6.331 | 13,1h | 40,23 | 0,02 | 87,2 | 1.205 / 1.856 / 3.270 | Cực đại, 51,7% |
+| 0 | 5.400 | 15,6h | 11,32 | 1,96 | 96,2 | 466 / 2.604 / 2.330 | Trung bình, 48,2% |
+| 2 | 5.379 | 16,9h | 0,12 | 18,12 | 99,7 | 2.432 / 2.746 / 201 | Trung bình, 51,1% |
+
+CS: công suất. Số thứ tự cụm do k-means đặt, không mang ý nghĩa.
+
+Cụm 1 là cụm "ban đêm": 9.352 mốc, toàn bộ là phụ tải nhẹ, giờ trung bình khoảng 4h và HSCS trễ thấp; cụm này khớp với luật 0–6h → `Light_Load` ở mục 4.3. Cụm 4 có đặc trưng điện gần giống cụm 1 nhưng rơi vào khoảng 23h, và chỉ 58,2% là phụ tải nhẹ.
+
+Ba cụm ban ngày (0, 2, 3) đều không thuần; lớp nhiều nhất chỉ chiếm 48,2% đến 51,7%. Cụm 3 có công suất phản kháng trễ cao nhất (40,2 kVarh) và nghiêng về cực đại. Cụm 0 chia gần đều giữa trung bình và cực đại. Cụm 2 khác hẳn ở phía sớm (công suất phản kháng sớm 18,1 kVarh, HSCS sớm trung bình 24,0 so với trên 95 ở các cụm khác) và lẫn phụ tải nhẹ với trung bình (2.432 và 2.746 mốc), cực đại chỉ 201 mốc.
+
+Nếu gán cho mỗi cụm lớp chiếm nhiều nhất thì đúng 67,4% số mốc (tính từ f_02). Như vậy k-means tách được phụ tải nhẹ ban đêm nhưng không tách được trung bình và cực đại, giống chỗ mô hình phân lớp hay nhầm (mục 4.4, [g_02]). Luật kết hợp thì khác: trên tập huấn luyện vẫn có luật dẫn tới phụ tải trung bình với confidence tới 0,860, chỉ ở tập kiểm tra mới còn 2 trong 12 luật đạt 0,6 (mục 4.3, [d_01, d_03]).
+
+### 4.5.3 Phân cụm theo ngày
+
+Mỗi ngày thường đủ mốc của tập huấn luyện là một vectơ 96 giá trị `Usage_kWh`, tổng cộng 210 ngày [f_05]. Nhóm bỏ cuối tuần vì khác biệt giữa ngày thường và cuối tuần đã rõ [b_07] và sẽ lấn át khác biệt theo giai đoạn. Nhóm không chuẩn hóa từng mốc vì mọi cột cùng đơn vị kWh. Silhouette lớn nhất ở k = 3 nhưng chỉ đạt 0,287 [f_04], tức các cụm ngày tách nhau kém. Theo f_05 và f_06:
+
+- **Cụm 0** (127 ngày): 120 ngày thuộc tháng 3 đến 10.
+- **Cụm 1** (69 ngày): tiêu thụ cao hơn cụm 0 ở mọi giờ, kể cả ban đêm (18,3 so với 4,5 kWh mỗi mốc lúc 0h). Cụm này chứa 32 trong 43 ngày thường của tháng 1 và 2, cùng 37 ngày rải từ tháng 3 đến 10.
+- **Cụm 2** (14 ngày): ngày thường nhưng tiêu thụ rất thấp cả ngày (cao nhất 15,6 kWh mỗi mốc, lúc 10h); vì sao các ngày này thấp thì nhóm không biết (**UNKNOWN**).
+
+Hai cụm chính khác nhau ở mức tiêu thụ hơn là ở hình dạng. Đường trung bình theo giờ của cả hai cụm đều giảm lúc 12h và có buổi tối thấp hơn buổi chiều: cụm 1 là 79,5 kWh mỗi mốc lúc 19h so với 93,3 lúc 14h, cụm 0 là 43,6 so với 61,2 [f_06]. Trong khi đó, nhãn cực đại ở tháng 1 và 2 lại dời sang 18–24h [b_08]. Vậy sự dời giờ cực đại thấy ở nhãn không hiện ra trong đường điện năng trung bình của các cụm ngày. Nhóm chưa xét riêng đường điện năng của tháng 1 và 2; cách nguồn gán nhãn cũng chưa rõ (**UNKNOWN**, mục 6.3).
 
 ---
 
