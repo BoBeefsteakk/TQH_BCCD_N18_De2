@@ -120,7 +120,23 @@ Nhận xét. Với cây phân lớp, độ sâu 10 tốt hơn cả độ sâu 3 
 
 ## 4.4.3 So sánh có và không giảm chiều
 
-[Việt viết ở T010: huấn luyện lại cùng các mô hình trên đặc trưng sau PCA (14 cột còn 9 thành phần, giữ 97,5% phương sai [b_04]), cùng tập chia và cùng độ đo. Chèn Bảng 4.5 khi có kết quả.]
+Nhóm huấn luyện lại đúng các mô hình của mục 4.4.2 trên 9 thành phần chính (giữ 97,5% phương sai [b_04], xem mục 4.1.4), với cùng tập chia, cùng lưới tham số và cùng độ đo, rồi so với bản 14 cột (Bảng 4.5) [e_04].
+
+**Bảng 4.5. Kết quả trên tập kiểm tra khi có và không giảm chiều bằng PCA**
+
+| Bài toán (độ đo) | Mô hình | 14 cột gốc | 9 thành phần chính |
+|---|---|---|---|
+| Phân lớp (F1 macro) | Cây quyết định | 0,657 | 0,618 |
+| Phân lớp (F1 macro) | k láng giềng | 0,647 | 0,647 |
+| Phân lớp (F1 macro) | Hồi quy logistic | 0,602 | 0,586 |
+| Hồi quy (RMSE, kWh) | Cây hồi quy | 1,04 | 4,92 |
+| Hồi quy (RMSE, kWh) | Tuyến tính | 9,33 | 8,96 |
+
+Trên tập kiểm tra, PCA không cải thiện đáng kể mô hình phân lớp nào. Cây quyết định giảm rõ nhất (F1 macro từ 0,657 xuống 0,618, accuracy từ 0,746 xuống 0,699), hồi quy logistic giảm nhẹ, còn k láng giềng gần như không đổi dù điểm kiểm định chéo tăng từ 0,809 lên 0,823. Với hồi quy, cây hồi quy kém đi rõ (RMSE từ 1,04 lên 4,92 kWh); chỉ hồi quy tuyến tính tốt lên một chút (từ 9,33 xuống 8,96 kWh). Vì sao cây kém đi thì nhóm chưa kiểm. Một khả năng là cây chia theo từng cột, còn mỗi thành phần chính trộn nhiều cột (trong đó có `NSM`), nên các ngưỡng rõ theo giờ trong ngày bị mờ đi.
+
+Một giới hạn của phép so sánh: PCA được khớp một lần trên toàn bộ tập huấn luyện trước khi chia fold, nên điểm kiểm định chéo của bản PCA đã nhìn thấy phân phối (không có nhãn) của fold đánh giá. Điểm trên tập kiểm tra ở Bảng 4.5 không bị ảnh hưởng.
+
+Vì vậy nhóm dùng 14 đặc trưng gốc cho mọi mô hình cuối: PCA không cho kết quả tốt hơn, và giữ cột gốc thì mới đọc được độ quan trọng theo từng thuộc tính ở mục 4.4.4.
 
 ## 4.4.4 Ma trận nhầm lẫn và độ quan trọng thuộc tính
 
@@ -275,9 +291,9 @@ Nhóm 18, lớp D18CNPM1 gồm ba thành viên (Bảng 7.1). Phi là nhóm trư�
 
 | STT | Họ và tên | Mã sinh viên | Vai trò |
 |---|---|---|---|
-| 1 | Nguyễn Bảo Phi | 23810310017 | Nhóm trưởng; dữ liệu, tiền xử lý, mô hình, đánh giá; hồ sơ nhóm, ghép báo cáo, đóng gói |
-| 2 | Đỗ Minh Huấn | 23810310075 | Từ điển dữ liệu, trực quan hóa, bảng ca kiểm thử, định dạng báo cáo |
-| 3 | Nguyễn Serov Trọng Việt | 23810310019 | Luật kết hợp, phân cụm, giảm chiều, so sánh có và không giảm chiều, Chương 3 và 6, dàn ý slide |
+| 1 | Nguyễn Bảo Phi | 23810310017 | Nhóm trưởng; dữ liệu, tiền xử lý, mô hình, đánh giá; hồ sơ nhóm, duyệt báo cáo, đóng gói |
+| 2 | Đỗ Minh Huấn | 23810310075 | Từ điển dữ liệu, trực quan hóa, bảng ca kiểm thử, Chương 2, mục 4.2 và 5.1, định dạng và ghép báo cáo |
+| 3 | Nguyễn Serov Trọng Việt | 23810310019 | Luật kết hợp, phân cụm, giảm chiều, so sánh có và không giảm chiều, Chương 3 và 6, mục 4.1.4, 4.3 và 4.5, dàn ý và file slide |
 
 Phân công theo nguyên tắc mỗi tệp mã nguồn có đúng một chủ. Cụ thể Phi phụ trách `data_prep`, `models`, `evaluate`, cấu hình và `run_all.py`; Huấn phụ trách `viz.py`, từ điển dữ liệu và bảng ca kiểm thử; Việt phụ trách `assoc`, `clustering`, `reduce`. Phân công được chia lại hai lần ngày 19/11/2026 để cân tải, ghi trong nhật ký quyết định của nhóm.
 
@@ -300,14 +316,14 @@ Ngày thi là 10/01/2027. Ngày giao đề và hạn nộp thật chưa rõ (**U
 
 ## 7.3 Cách tổ chức làm việc và theo dõi tiến độ
 
-Nhóm làm việc trên một kho mã duy nhất. Có đúng bốn nhánh: nhánh chính chỉ nhận thay đổi qua yêu cầu hợp nhất (pull request) và ba nhánh cá nhân; chỉ trưởng nhóm hợp nhất vào nhánh chính. Mỗi thay đổi phải qua kiểm tra tự động (chạy kiểm thử, kiểm tra mẫu thông điệp commit, tệp lớn và dữ liệu thô). Việc được chia thành các task có mã (T001 đến T014), mỗi task có người nhận, hạn và trạng thái; công cụ `scripts/tasks.py` kiểm tra file mà mỗi người được sửa. Mọi quyết định đổi thông số hoặc quy ước đều ghi vào nhật ký quyết định có ngày và lý do. Mọi tham số của phân tích (hạt giống ngẫu nhiên, tỉ lệ chia, lưới tham số, ngưỡng) nằm ở một tệp cấu hình duy nhất, và các kiểm thử tự động chặn số "ma thuật" ngoài tệp đó. Nhờ vậy ba người chạy lại cho cùng một kết quả.
+Nhóm làm việc trên một kho mã duy nhất. Nhánh chính chỉ nhận thay đổi qua yêu cầu hợp nhất (pull request) và chỉ trưởng nhóm hợp nhất. Mỗi thành viên làm trên nhánh cá nhân của mình; trưởng nhóm có mở thêm vài nhánh ngắn cho các thay đổi riêng. Mỗi thay đổi phải qua kiểm tra tự động (chạy kiểm thử, kiểm tra mẫu thông điệp commit, tệp lớn và dữ liệu thô). Việc được chia thành các task có mã (T001 đến T018), mỗi task có người nhận, hạn và trạng thái; công cụ `scripts/tasks.py` kiểm tra file mà mỗi người được sửa. Mọi quyết định đổi thông số hoặc quy ước đều ghi vào nhật ký quyết định có ngày và lý do. Mọi tham số của phân tích (hạt giống ngẫu nhiên, tỉ lệ chia, lưới tham số, ngưỡng) nằm ở một tệp cấu hình duy nhất, và các kiểm thử tự động chặn số "ma thuật" ngoài tệp đó. Nhờ vậy ba người chạy lại cho cùng một kết quả.
 
-Đến ngày 22/11/2026: 5 yêu cầu hợp nhất đã được merge, 54 kiểm thử đạt, 4 trong 14 task đã xong. [Cập nhật số khi chép sang Docs.]
+Đến ngày 14/12/2026: 27 yêu cầu hợp nhất đã được merge, 83 kiểm thử đạt, 16 trong 18 task đã xong. [Cập nhật số khi chép sang Docs.]
 
 ## 7.4 Báo cáo tiến độ và nhật ký tuần
 
-[Báo cáo tiến độ 1 (M2, 04/12/2026): chèn nội dung khi có.]
-[Báo cáo tiến độ 2 (M4, 18/12/2026): chèn nội dung khi có.]
+Báo cáo tiến độ 1 (mốc M2, khối B, C, D) lưu ở `docs/BAOCAO_TIEN_DO_1.md`. Báo cáo tiến độ 2 (mốc M4, khối E, F, G) lưu ở `docs/BAOCAO_TIEN_DO_2.md`.
+[Chèn nội dung hai báo cáo tiến độ khi ghép.]
 Nhật ký tiến độ hằng tuần và bảng rủi ro cập nhật ở `docs/PROJECT_RECORDS.md`, sao chép vào Phụ lục B khi nộp.
 
 ## 7.5 Quản lý rủi ro
@@ -318,9 +334,10 @@ Nhật ký tiến độ hằng tuần và bảng rủi ro cập nhật ở `docs
 |---|---|---|---|
 | Rò rỉ thông tin làm điểm mô hình cao giả | Cao | Kiểm CO2 và công thức công suất; báo cả bản bỏ cột; chia tập theo thời gian | Đã xảy ra, đã xử lý (mục 4.1.2, 5.2) |
 | Phân lớp nhầm lẫn giữa Medium và Maximum | Trung bình | Thử trọng số lớp và đặc trưng trễ; ghi trung thực kết quả | Đã thử, không cải thiện (mục 5.3.4) |
-| Chương 5 (phân cụm) chưa có tài liệu | Trung bình | Chọn k-means, ghi rõ cách chọn k | Chưa làm (Việt, T008) |
+| Chương 5 (phân cụm) chưa có tài liệu | Trung bình | Chọn k-means, ghi rõ cách chọn k | Đã làm (T008, mục 4.5); tài liệu học phần vẫn chưa có (**UNKNOWN**) |
 | Ngày giao đề và hạn nộp thật chưa biết | Cao | Hạn nội bộ tính lùi từ ngày thi; sửa khi có hạn thật | Đang theo dõi |
-| Một thành viên chậm tiến độ làm chậm cả nhóm | Cao | Theo dõi hằng tuần theo task; con đường găng T006, T010, T012 và T004, T009 | Đang theo dõi |
+| Một thành viên chậm tiến độ làm chậm cả nhóm | Cao | Theo dõi hằng tuần theo task; đặt hạn sớm và hạn lùi tối đa | Đã xảy ra một lần (T003 trễ hạn 27/11); đến 14/12 còn T017, T018 chưa đến hạn |
+| Báo cáo dài hơn giới hạn 20–30 trang | Trung bình | Ghép thử sớm, đếm trang từng chương rồi cắt | Ước tính có thể vượt, chưa dàn trang thử (T018) |
 
 ## 7.6 Bảng tự đánh giá đóng góp (Phụ lục C)
 
