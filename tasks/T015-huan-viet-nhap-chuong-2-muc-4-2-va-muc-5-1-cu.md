@@ -4,7 +4,7 @@ title: Viết nháp Chương 2, mục 4.2 và mục 5.1 của báo cáo
 phase: P4
 checklist: 7.1
 owner: huan
-status: review
+status: done
 due: 18/12/2026
 due_max: 23/12/2026
 files: docs/BAOCAO_NHAP_HUAN.md
