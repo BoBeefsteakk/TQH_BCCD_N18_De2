@@ -4,7 +4,7 @@ title: Soạn dàn ý slide 10-12 trang và kịch bản demo
 phase: P4
 checklist: 7.2
 owner: viet
-status: review
+status: done
 due: 14/12/2026
 due_max: 30/12/2026
 files: docs/SLIDE_NHAP.md

@@ -38,10 +38,10 @@
 
 | id | owner | status | due | checklist | tiêu đề |
 |---|---|---|---|---|---|
-| T013 | viet | doing | 14/12/2026 | 7.2 | [Soạn dàn ý slide 10-12 trang và kịch bản demo](T013-viet-soan-dan-y-slide-10-12-trang-va-kich-ban.md) |
+| T013 | viet | done | 14/12/2026 | 7.2 | [Soạn dàn ý slide 10-12 trang và kịch bản demo](T013-viet-soan-dan-y-slide-10-12-trang-va-kich-ban.md) |
 | T014 | huan | done | 16/12/2026 | 7.1 | [Danh mục hình/bảng/viết tắt, tài liệu tham khảo, định dạng báo cáo](T014-huan-danh-muc-hinh-bang-viet-tat-tai-lieu-tha.md) |
-| T015 | huan | todo | 18/12/2026 | 7.1 | [Viết nháp Chương 2, mục 4.2 và mục 5.1 của báo cáo](T015-huan-viet-nhap-chuong-2-muc-4-2-va-muc-5-1-cu.md) |
-| T016 | viet | todo | 18/12/2026 | 7.1 | [Viết nháp mục 4.1 (giảm chiều), 4.3 và 4.5 của báo cáo](T016-viet-viet-nhap-muc-4-1-giam-chieu-4-3-va-4-5.md) |
+| T015 | huan | done | 18/12/2026 | 7.1 | [Viết nháp Chương 2, mục 4.2 và mục 5.1 của báo cáo](T015-huan-viet-nhap-chuong-2-muc-4-2-va-muc-5-1-cu.md) |
+| T016 | viet | done | 18/12/2026 | 7.1 | [Viết nháp mục 4.1 (giảm chiều), 4.3 và 4.5 của báo cáo](T016-viet-viet-nhap-muc-4-1-giam-chieu-4-3-va-4-5.md) |
 | T012 | viet | done | 23/12/2026 | 5.3 | [Viết Chương 6 báo cáo (kết luận) bằng số từ results](T012-viet-viet-chuong-6-bao-cao-ket-luan-bang-so-t.md) |
 | T017 | viet | todo | 23/12/2026 | 7.2 | [Làm slide thật 10-12 trang và tập demo](T017-viet-lam-slide-that-10-12-trang-va-tap-demo.md) |
 | T018 | huan | todo | 28/12/2026 | 7.1 | [Ghép báo cáo hoàn chỉnh, đếm trang và đối chiếu số liệu](T018-huan-ghep-bao-cao-hoan-chinh-dem-trang-va-doi.md) |

@@ -4,7 +4,7 @@ title: Viết nháp mục 4.1 (giảm chiều), 4.3 và 4.5 của báo cáo
 phase: P4
 checklist: 7.1
 owner: viet
-status: review
+status: done
 due: 18/12/2026
 due_max: 23/12/2026
 files: docs/BAOCAO_NHAP_VIET.md
