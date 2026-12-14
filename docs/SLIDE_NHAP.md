@@ -62,7 +62,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 
 **Slide 10. Giảm chiều và phân cụm** (Việt, 60 giây)
 - PCA: 14 cột còn 9 thành phần (97,5% phương sai [b_04]); không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618, nên giữ bản không giảm chiều [e_04].
-- k-means trên 5 cột số đã chuẩn hóa: chọn k = 5 theo silhouette (0,544) [f_01]; một cụm 100% nhẹ, các cụm còn lại lẫn trung bình và cực đại [f_02].
+- k-means trên 5 cột số đã chuẩn hóa: chọn k = 5 theo silhouette (0,544) [f_01]; một cụm 100% nhẹ; các cụm ban ngày không thuần (lớp nhiều nhất 48–52%), trung bình và cực đại không tách được [f_02].
 - Phân cụm điện năng theo ngày không tách được hai kiểu lịch: giờ cao điểm điện năng không dời sang tối [f_06], trong khi nhãn cực đại thì dời [b_08].
 - Hình: khuỷu tay và silhouette theo mốc 15 phút (`c_12_chon_k_phan_cum.png`, vẽ từ f_01).
 

@@ -4,7 +4,7 @@ Gồm: Chương 3 (T011), mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016), Chương 6 (T0
 
 Trạng thái (07/12/2026): bản nháp đầy đủ của Chương 3 (Bảng 3.1 chờ Huấn xác nhận; Hình 3.1 chưa vẽ) và bản nháp đầu của Chương 6.
 
-Cập nhật 13/12/2026: bản nháp đầu của mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016). Chưa có hình trực quan luật kết hợp (Hình 4.8 trong dàn ý); xem task T016.
+Cập nhật 13/12/2026: bản nháp đầu của mục 4.1.4, 4.3, 4.4.3 và 4.5 (T016). 14/12: sửa theo góp ý của Phi, dẫn Hình 4.8 (`c_13`) ở mục 4.3.
 
 ---
 
@@ -129,6 +129,8 @@ Mỗi mốc 15 phút là một giao dịch gồm năm mục: khung giờ (0–6h
 
 Nhóm dùng Apriori (thư viện mlxtend) với support ≥ 0,05, confidence ≥ 0,6, lift ≥ 1,0 (`src/config.py`) và chỉ giữ luật có vế phải là `Load_Type`. Kết quả có 52 luật: 34 luật dẫn tới `Light_Load`, 12 tới `Medium_Load`, 6 tới `Maximum_Load` [d_01]. Để kiểm độ bền, nhóm tính lại 52 luật này trên tập kiểm tra (20/10 đến 31/12) [d_03]. Lift không vượt quá 1 chia tỉ lệ của lớp ở vế phải, nên luật dẫn tới `Light_Load` (khoảng một nửa số mốc) dù đúng 100% cũng chỉ có lift 1,95; lift cao của các luật dẫn tới cực đại không có nghĩa là chúng đáng tin hơn.
 
+Hình 4.8 (`c_13_luat_ket_hop_support_confidence.png`) biểu diễn cả 52 luật theo support và confidence, màu theo vế phải, cỡ điểm theo lift. Các luật dẫn tới cực đại có lift cao nhất (3,54–3,76) nhưng support thấp (dưới 0,11) [d_01]; ngược lại, các luật dẫn tới `Light_Load` có lift thấp nhất nhưng chiếm hết các điểm có support trên 0,17.
+
 **Bảng 4.3.** Sáu luật tiêu biểu trên tập huấn luyện và tập kiểm tra [d_01, d_03]
 
 | # | Luật | Support | Confidence huấn luyện | Lift huấn luyện | Confidence kiểm tra |
@@ -144,7 +146,7 @@ Nhóm dùng Apriori (thư viện mlxtend) với support ≥ 0,05, confidence ≥
 
 **Luật 4.** Đúng 100% trên cả hai tập và chiếm một phần tư số mốc: cả 8.760 mốc từ 0h đến 6h trong năm đều là phụ tải nhẹ [b_06]. Ban đêm là nền phụ tải nhẹ ổn định của nhà máy.
 
-**Luật 1.** Có lift cao nhất nhóm nhưng confidence giảm từ 0,746 xuống 0,279 ở tập kiểm tra, và không luật nào trong 6 luật dẫn tới cực đại còn đạt 0,6 [d_03]. Ở tháng 3 và tháng 10, cực đại chiếm 64,0% và 61,7% khung 12–18h; ở tháng 11 và 12 chỉ còn 15,0% và 11,8% [b_08]. Luật đúng với lịch của phần lớn năm, không đúng với lịch cuối năm.
+**Luật 1.** Có lift cao nhất trong Bảng 4.3 nhưng confidence giảm từ 0,746 xuống 0,279 ở tập kiểm tra, và không luật nào trong 6 luật dẫn tới cực đại còn đạt 0,6 [d_03]. Ở tháng 3 và tháng 10, cực đại chiếm 64,0% và 61,7% khung 12–18h; ở tháng 11 và 12 chỉ còn 15,0% và 11,8% [b_08]. Luật đúng với lịch của phần lớn năm, không đúng với lịch cuối năm.
 
 **Luật 3.** Là mặt còn lại của cùng hiện tượng: confidence giảm từ 0,646 xuống 0,344. Từ tháng 3 đến tháng 10, khung 18–24h không có mốc cực đại nào, còn ở tháng 11 và 12 cực đại chiếm 48,8% và 38,4% khung này [b_08]. Vì sao giờ cực đại dời sang tối thì chưa rõ (**UNKNOWN**, nguồn dữ liệu không mô tả cách gán nhãn); đây cũng là nguồn lỗi chính của mô hình phân lớp ở mục 4.4 [g_10, g_11].
 
@@ -206,9 +208,9 @@ CS: công suất. Số thứ tự cụm do k-means đặt, không mang ý nghĩa
 
 Cụm 1 là cụm "ban đêm": 9.352 mốc, toàn bộ là phụ tải nhẹ, giờ trung bình khoảng 4h và HSCS trễ thấp; cụm này khớp với luật 0–6h → `Light_Load` ở mục 4.3. Cụm 4 có đặc trưng điện gần giống cụm 1 nhưng rơi vào khoảng 23h, và chỉ 58,2% là phụ tải nhẹ.
 
-Ba cụm ban ngày (0, 2, 3) đều lẫn phụ tải trung bình và cực đại; lớp nhiều nhất chỉ chiếm 48,2% đến 51,7%. Cụm 3 có công suất phản kháng trễ cao nhất (40,2 kVarh) và nghiêng về cực đại. Cụm 2 khác hẳn ở phía sớm (công suất phản kháng sớm 18,1 kVarh, HSCS sớm trung bình 24,0 so với trên 95 ở các cụm khác) và gần như không có cực đại (201 mốc). Cụm 0 chia gần đều giữa trung bình và cực đại.
+Ba cụm ban ngày (0, 2, 3) đều không thuần; lớp nhiều nhất chỉ chiếm 48,2% đến 51,7%. Cụm 3 có công suất phản kháng trễ cao nhất (40,2 kVarh) và nghiêng về cực đại. Cụm 0 chia gần đều giữa trung bình và cực đại. Cụm 2 khác hẳn ở phía sớm (công suất phản kháng sớm 18,1 kVarh, HSCS sớm trung bình 24,0 so với trên 95 ở các cụm khác) và lẫn phụ tải nhẹ với trung bình (2.432 và 2.746 mốc), cực đại chỉ 201 mốc.
 
-Nếu gán cho mỗi cụm lớp chiếm nhiều nhất thì đúng 67,4% số mốc (tính từ f_02). Như vậy k-means tách được phụ tải nhẹ ban đêm nhưng không tách được trung bình và cực đại; đây cũng là kết luận của luật kết hợp (mục 4.3) và của ma trận nhầm lẫn (mục 4.4, [g_02]).
+Nếu gán cho mỗi cụm lớp chiếm nhiều nhất thì đúng 67,4% số mốc (tính từ f_02). Như vậy k-means tách được phụ tải nhẹ ban đêm nhưng không tách được trung bình và cực đại, giống chỗ mô hình phân lớp hay nhầm (mục 4.4, [g_02]). Luật kết hợp thì khác: trên tập huấn luyện vẫn có luật dẫn tới phụ tải trung bình với confidence tới 0,860, chỉ ở tập kiểm tra mới còn 2 trong 12 luật đạt 0,6 (mục 4.3, [d_01, d_03]).
 
 ### 4.5.3 Phân cụm theo ngày
 

@@ -51,7 +51,8 @@ Viết thêm vào `docs/BAOCAO_NHAP_VIET.md` (giữ nguyên Chương 3 và 6 đ�
 
 **Còn dở / cần Phi, Huấn xem:**
 - Đã rút (13/12) từ khoảng 1.780 xuống 874 âm tiết kể cả bảng, ước khoảng 1,5 trang; số trang thật đo khi chép sang Google Docs.
-- Chưa có hình trực quan luật kết hợp (Hình 4.8 tán xạ support–confidence trong dàn ý, mã 3.2). `src/viz.py` là của Huấn; cần Phi quyết có thêm hình hay bỏ (BAOCAO_DINH_DANG đang ghi là hình tùy chọn).
 - Hình 4.1 (phương sai tích lũy PCA) trong dàn ý chưa có hình; 4.1.4 đang nêu số từ b_04 trong lời văn. Cần Phi quyết như Hình 4.8 và 4.12.
 - Phi xem 4.4.3 rồi thay chỗ để trống trong `docs/BAOCAO_NHAP_PHI.md` (file của Phi).
 - Hình 4.12 (cụm trên 2 thành phần chính, tùy chọn trong dàn ý) chưa có; cần Phi quyết như Hình 4.8.
+
+**Sửa theo góp ý của Phi (14/12/2026):** 4.5.2 sửa câu về ba cụm ban ngày (cụm 2 lẫn nhẹ và trung bình, cực đại chỉ 201 mốc) và câu so với luật kết hợp (trên train vẫn có luật tách được trung bình, confidence tới 0,860; chỉ yếu ở tập kiểm tra); 4.3.2 luật 1 "lift cao nhất trong Bảng 4.3"; 4.3.1 dẫn Hình 4.8 (`c_13`, Phi đã thêm) và câu "luật dẫn tới cực đại có lift cao nhất (3,54–3,76) nhưng support thấp (dưới 0,11)" [d_01]. Sửa cùng ý ở slide 10 của `docs/SLIDE_NHAP.md`. Bảng ca kiểm thử KT11 (file của Huấn) còn ghi "4 cụm còn lại lẫn Medium/Maximum", cần Huấn sửa.
