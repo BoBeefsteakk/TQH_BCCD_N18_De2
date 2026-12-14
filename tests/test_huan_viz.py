@@ -201,3 +201,14 @@ def test_plot_cluster_selection(tmp_path, monkeypatch):
     _assert_valid_png(path)
     with pytest.raises(ValueError):
         viz.plot_cluster_selection(pd.DataFrame({"k": [2]}))
+
+
+def test_plot_rules_scatter(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "FIG_DIR", tmp_path)
+    rules = pd.DataFrame({"ve_phai": ["Load_Type=Light_Load", "Load_Type=Maximum_Load"],
+                          "support": [0.3, 0.1], "confidence": [0.9, 0.7], "lift": [1.8, 3.5]})
+    path = viz.plot_rules_scatter(rules)
+    assert path.name == "c_13_luat_ket_hop_support_confidence.png"
+    _assert_valid_png(path)
+    with pytest.raises(ValueError):
+        viz.plot_rules_scatter(rules.iloc[:0])
