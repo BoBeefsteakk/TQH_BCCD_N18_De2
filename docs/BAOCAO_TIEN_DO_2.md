@@ -3,11 +3,11 @@
 Đề tài: phân loại chế độ phụ tải khách hàng công nghiệp (UCI Steel Industry Energy Consumption).
 Phạm vi: khối E, F, G (mã chấm 4.2 đến 5.3). Mốc nội bộ: 18/12/2026. Số liệu lấy từ `results/tables/` (tên bảng trong ngoặc vuông) do `python run_all.py` sinh ra.
 
-> Bản chuẩn bị trước, số liệu tính đến **07/12/2026** (đã điền T008, T009, T010). Trước khi dùng: cập nhật mục 1, xóa khung này.
+Tình trạng tính đến **16/12/2026**: 16 trong 18 task của nhóm đã xong; còn làm slide thật và ghép báo cáo (mục 7). Các phần báo cáo đã có bản nháp riêng, chưa ghép thành một tài liệu.
 
 ## 1. Tình trạng theo mã chấm
 
-| Mã | Nội dung | Người chính | Trạng thái 04/12 | Minh chứng |
+| Mã | Nội dung | Người chính | Trạng thái 16/12 | Minh chứng |
 |---|---|---|---|---|
 | 4.2 | Phân lớp ít nhất 3 mô hình, hồi quy, kiểm định chéo | Phi | Xong | e_01, e_02, g_01, g_03, g_04 (T007) |
 | 4.2 | So sánh có và không giảm chiều | Việt | Xong | e_04 (T010) |
@@ -67,7 +67,7 @@ Giảm chiều không cải thiện kết quả ở mô hình nào trừ hồi q
 | 2 | 5.379 | Medium | 51,1% |
 | 0 | 5.400 | Medium | 48,2% |
 
-Cụm tách được Light khỏi phần còn lại nhưng không tách được Medium và Maximum: bốn cụm ban ngày và tối đều lẫn hai lớp này. Điều đó trùng với chỗ mô hình phân lớp nhầm nhiều nhất [g_02].
+Cụm ban đêm tách riêng được Light, nhưng Medium và Maximum không tách được: các cụm còn lại đều không thuần (cụm 2 lẫn Light và Medium, Maximum chỉ 201 mốc; cụm 4 nghiêng Light). Chỗ không tách được này trùng với chỗ mô hình phân lớp nhầm nhiều nhất [g_02].
 
 **Phân cụm theo ngày** [f_04 đến f_06]. Mỗi ngày thường của tập huấn luyện (210 ngày) là một hồ sơ 96 giá trị `Usage_kWh`; bỏ cuối tuần vì khác biệt ngày thường và cuối tuần đã rõ [b_07]. Silhouette thấp (cao nhất 0,287 ở k = 3) nên cấu trúc cụm yếu. Ba cụm gồm 127, 69 và 14 ngày. Cụm 69 ngày có tiêu thụ cao hơn: gồm 32 trong 43 ngày thường của tháng 1 và 2, nhưng cũng có 37 ngày từ tháng 3 đến tháng 10. Cụm 127 ngày chủ yếu là tháng 3 đến tháng 10; cụm 14 ngày tiêu thụ rất thấp (có thể là ngày nghỉ hoặc dừng máy, chưa kiểm tra). Hai cụm lớn có cùng hình dạng theo giờ (đỉnh quanh 9 đến 11 giờ và 14 đến 16 giờ), chỉ khác mức, rõ nhất ban đêm: 0 giờ trung bình 18,3 kWh ở cụm cao so với 4,5 kWh ở cụm còn lại.
 
@@ -102,7 +102,7 @@ Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp v�
 
 **Bảng ca kiểm thử (Phụ lục D)** (T009) [`docs/TESTCASES.md`]. Có 12 ca (KT01 đến KT12), mỗi ca ghi mục tiêu, dữ liệu, kết quả mong đợi, kết quả thực tế lấy từ `results/tables/` và nhận xét. Chín ca đạt; ba ca chưa đạt (KT05 nhận diện lớp Maximum, KT06 độ ổn định theo giai đoạn, KT07 thử điều chỉnh) đều có cùng nguyên nhân là lịch phụ tải đổi theo giai đoạn ở trên. Một số ngưỡng mong đợi nằm sát kết quả (KT03 đặt F1 macro từ 0,60, hồi quy logistic đạt 0,602).
 
-**Hình kết quả mô hình** (T009) [g_15, g_07, g_08]. Ma trận nhầm lẫn của ba mô hình (c_07 đến c_09) và độ quan trọng thuộc tính của cây phân lớp, cây hồi quy bỏ cột vật lý (c_10, c_11). Hình c_12 (do Phi thêm) vẽ đường khuỷu tay và silhouette của phân cụm mốc 15 phút từ f_01. Cùng với sáu hình khám phá c_01 đến c_06, khối C có 12 hình.
+**Hình kết quả mô hình** (T009) [g_15, g_07, g_08]. Ma trận nhầm lẫn của ba mô hình (c_07 đến c_09) và độ quan trọng thuộc tính của cây phân lớp, cây hồi quy bỏ cột vật lý (c_10, c_11). Hình c_12 (do Phi thêm) vẽ đường khuỷu tay và silhouette của phân cụm mốc 15 phút từ f_01. Cùng với sáu hình khám phá c_01 đến c_06 và hình c_13 trực quan 52 luật kết hợp [d_01], khối C có 13 hình.
 
 ## 5. Trả lời các câu hỏi phân tích (bản sơ bộ)
 
@@ -116,13 +116,14 @@ Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp v�
 |---|---|---|
 | Lịch phụ tải đổi theo giai đoạn | Điểm tập kiểm tra thấp hơn kiểm định chéo nhiều | Đã phân tích và nêu rõ; đề xuất hướng cải thiện |
 | Phân cụm theo ngày có cấu trúc yếu (silhouette 0,287) | Không dùng cụm để chứng minh hai kiểu lịch theo mùa | Chỉ nêu là không tách được, không suy diễn thêm |
+| Bản nháp toàn báo cáo chưa ghép (mốc M4, 18/12) | Chưa biết số trang thật; ước tính có thể vượt giới hạn 20–30 trang | Ghép thử sớm (T018), đếm trang từng chương rồi cắt |
 | Ngưỡng mong đợi của một số ca kiểm thử đặt sát kết quả | Dễ bị hỏi khi vấn đáp | Chuẩn bị trả lời: ngưỡng lấy từ mục tiêu thực tế của điều độ, ca chưa đạt vẫn ghi rõ |
 
-## 7. Kế hoạch đến hết tháng 12
+## 7. Kế hoạch còn lại
 
 | Việc | Người | Hạn |
 |---|---|---|
-| Chương 6 kết luận (T012) | Việt | 23/12 |
-| Dàn ý slide và kịch bản demo (T013) | Việt | 14/12 (có thể lùi đến 30/12) |
-| Danh mục hình, bảng, tài liệu tham khảo, định dạng (T014) | Huấn | 16/12 (có thể lùi đến 31/12) |
-| Ghép bản nháp toàn báo cáo; mọi người viết xong phần mình | Cả nhóm | 28/12 |
+| Làm slide thật 10–12 trang và tập demo (T017) | Việt | 23/12 (có thể lùi đến 30/12) |
+| Ghép báo cáo hoàn chỉnh, đếm trang, đối chiếu số liệu (T018) | Huấn | 28/12 (có thể lùi đến 31/12) |
+| Phụ lục, bảng tự đánh giá đóng góp, duyệt báo cáo | Phi, cả nhóm xác nhận | 04/01/2027 |
+| Chạy lại từ dữ liệu gốc và nộp tệp nén (hạn nội bộ) | Phi | 05/01/2027 |
