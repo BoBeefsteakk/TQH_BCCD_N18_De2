@@ -1,10 +1,12 @@
-# Dàn ý slide và kịch bản demo (T013, Việt)
+# Dàn ý slide và kịch bản demo (T013, T017, Việt)
 
-Bản slide thật làm ngoài git; file này là dàn ý để cả nhóm thống nhất. Trình bày 10 phút, vấn đáp 5–10 phút (theo đề). Mọi số lấy từ `results/tables/` (tên bảng trong ngoặc vuông), hình từ `results/figures/`. Hình ghi theo tên tệp; số hình (Hình 4.x) lấy theo danh mục hình ở `docs/BAOCAO_DINH_DANG.md` khi ghép báo cáo.
+Bản slide thật 12 trang đặt tại `slides/D18CNPM1_Nhom18_De2_Slide.pptx`; file này là dàn ý, phân công thời lượng và kịch bản demo của cả nhóm. Trình bày 10 phút, vấn đáp 5–10 phút (theo đề). Mọi số lấy từ `results/tables/` (tên bảng trong ngoặc vuông), hình từ `results/figures/`. Hình ghi theo tên tệp; số hình (Hình 4.x) lấy theo danh mục hình ở `docs/BAOCAO_DINH_DANG.md` khi ghép báo cáo.
 
 Trạng thái (07/12/2026): đã sửa theo góp ý của Phi (slide 9 chuyển cho Phi, Huấn nói ca kiểm thử ở slide 12, demo sao lưu bảng bằng đổi tên thư mục, câu vấn đáp về PCA ghi là nhận định chưa kiểm).
 
 Cập nhật 13/12/2026: T009 xong, đã điền tên tệp hình cho slide 7, 9, 10 và ý về bảng ca kiểm thử ở slide 12 và mục 4.
+
+Cập nhật 17/12/2026 (T017, bản đầu): đã tạo slide thật 12 trang tại `slides/D18CNPM1_Nhom18_De2_Slide.pptx` (961 KB, < 1 MB), chèn thêm `c_13_luat_ket_hop_support_confidence.png` vào slide 6, và chạy đo lại `python run_all.py` từ dữ liệu gốc (168,6 giây). Chờ Phi góp ý và cả nhóm tập chạy giờ 10 phút.
 
 ## 1. Phân công nói và thời lượng
 
@@ -42,6 +44,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - Công suất phản kháng trễ tăng theo điện năng; cặp công suất phản kháng sớm và hệ số công suất sớm tương quan cao, nhóm thử bỏ từng cột và giữ cả hai [d_02, g_14].
 
 **Slide 6. Luật kết hợp** (Việt, 50 giây)
+- Hình: `c_13_luat_ket_hop_support_confidence.png`.
 - Rời rạc hóa: khung giờ, mức tiêu thụ, mức hệ số công suất (tam phân vị của tập huấn luyện); Apriori, vế phải là `Load_Type`; 52 luật qua ngưỡng [d_01].
 - "0h–6h → `Light_Load`": đúng 100% trên cả hai tập. Luật dẫn tới `Maximum_Load` có confidence 0,74–0,79 trên tập huấn luyện nhưng chỉ 0,28–0,29 trên tập kiểm tra [d_03]: dấu hiệu đầu tiên của việc lịch đổi theo giai đoạn.
 
@@ -84,7 +87,9 @@ Mục tiêu: chứng minh mọi số trong slide do mã của nhóm sinh ra từ
 2. Chạy trọn `python run_all.py` một lần trước để chắc chạy được, ghi lại thời gian chạy.
 3. Mở sẵn: một cửa sổ PowerShell ở thư mục repo; thư mục `results\tables` trong Explorer; tệp `results\tables\g_01_phan_lop_tung_lop.csv`.
 
-**Thời gian chạy:** `python run_all.py` mất **176 giây** (khoảng 3 phút) trên máy của Việt ngày 07/12/2026, phần lâu nhất là phân cụm (tính silhouette). Quá dài để chạy và chờ giữa bài nói 10 phút, nên khởi động từ đầu buổi.
+**Thời gian chạy:**
+- Đo lần 1 (07/12/2026, máy Việt): **176 giây** (~2 phút 56 giây).
+- Đo lần 2 (17/12/2026, sau khi nối đủ `c_01`–`c_13` trên `main`): **168,6 giây** (~2 phút 49 giây), thoát mã 0, sinh đủ 34 bảng trong `results/tables/` và 13 hình trong `results/figures/`. Phần lâu nhất vẫn là phân cụm (tính silhouette). Quá dài để chạy và chờ giữa bài nói 10 phút, nên khởi động từ đầu buổi (trước Slide 1).
 
 **Trên lớp:**
 1. Trước slide 1: ở cửa sổ PowerShell, **đổi tên** thư mục bảng cũ (không xóa) để giữ bản sao lưu và thấy bảng được sinh lại: `Rename-Item results\tables tables_truoc_demo`. Rồi chạy `python run_all.py` (nó tự tạo lại `results\tables`). Để cửa sổ chạy trong khi trình bày slide 1 đến 11.
