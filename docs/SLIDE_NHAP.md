@@ -8,6 +8,8 @@ Cập nhật 13/12/2026: T009 xong, đã điền tên tệp hình cho slide 7, 9
 
 Cập nhật 17/12/2026 (T017, bản đầu): đã tạo slide thật 12 trang tại `slides/D18CNPM1_Nhom18_De2_Slide.pptx` (961 KB, < 1 MB), chèn thêm `c_13_luat_ket_hop_support_confidence.png` vào slide 6, và chạy đo lại `python run_all.py` từ dữ liệu gốc (168,6 giây). Chờ Phi góp ý và cả nhóm tập chạy giờ 10 phút.
 
+Cập nhật 20/12/2026 (T017): sửa slide 2, 6, 8, 10, 11, 12 theo góp ý của Phi; sửa số bảng `run_all.py` sinh ra thành 37.
+
 ## 1. Phân công nói và thời lượng
 
 | Người | Slide | Thời lượng | Phần sẽ bị hỏi sâu khi vấn đáp |
@@ -56,7 +58,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 **Slide 8. Vì sao điểm kiểm tra thấp: lịch đổi theo giai đoạn** (Phi, 60 giây)
 - Bảng gọn từ b_08: tháng 3–10, cực đại vào 12–18h; tháng 11–2, cực đại chuyển sang 18–24h.
 - Ba bằng chứng: fold chứa tháng 1, 2 chỉ 0,593 [g_13]; tháng 11, 12 chỉ đúng 69,0% và 70,8% còn cuối tháng 10 đúng 98,7% [g_10]; 18–24h có 36,4% cực đại thật nhưng mô hình chỉ đoán 0,7% [g_11].
-- Đã thử trọng số lớp và đặc trưng trễ: không cải thiện [g_09]. Vì sao lịch đổi: **UNKNOWN** (cách gán nhãn không được mô tả).
+- Đã thử trọng số lớp và đặc trưng trễ: không cải thiện [g_09]. Vì sao lịch đổi: **UNKNOWN** (tài liệu nhóm có không mô tả cách gán nhãn).
 
 **Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Phi, 55 giây)
 - Đủ cột: cây hồi quy R² 0,999 vì `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03].
@@ -64,14 +66,15 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - Hình: độ quan trọng thuộc tính của cây hồi quy bản bỏ 4 cột (`c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png`).
 
 **Slide 10. Giảm chiều và phân cụm** (Việt, 60 giây)
-- PCA: 14 cột còn 9 thành phần (97,5% phương sai [b_04]); không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618, nên giữ bản không giảm chiều [e_04].
+- PCA: 14 cột còn 9 thành phần (97,5% phương sai [b_04]); không cải thiện phân lớp, cây quyết định giảm từ 0,657 xuống 0,618, nên giữ cột gốc để còn giải thích được [e_04].
 - k-means trên 5 cột số đã chuẩn hóa: chọn k = 5 theo silhouette (0,544) [f_01]; một cụm 100% nhẹ; các cụm ban ngày không thuần (lớp nhiều nhất 48–52%), trung bình và cực đại không tách được [f_02].
 - Phân cụm điện năng theo ngày không tách được hai kiểu lịch: giờ cao điểm điện năng không dời sang tối [f_06], trong khi nhãn cực đại thì dời [b_08].
 - Hình: khuỷu tay và silhouette theo mốc 15 phút (`c_12_chon_k_phan_cum.png`, vẽ từ f_01).
 
 **Slide 11. Kết luận và hạn chế** (Việt, 50 giây)
 - Trả lời ngắn ba câu hỏi (theo mục 6.1 của báo cáo).
-- Hạn chế: một nhà máy một năm, tập kiểm tra cuối năm; nhãn do nguồn gán (**UNKNOWN**); hồi quy có quan hệ vật lý.
+- k-means chỉ tách được phụ tải nhẹ ban đêm, không tách được trung bình và cực đại [f_02].
+- Hạn chế: một nhà máy một năm, tập kiểm tra cuối năm; tài liệu nhóm có không mô tả cách gán nhãn (**UNKNOWN**); hồi quy có quan hệ vật lý.
 - Hướng phát triển (đề xuất): đặc trưng giai đoạn trong năm, đánh giá nhiều đoạn thời gian, Random Forest.
 
 **Slide 12. Demo và kiểm thử** (1 phút)
@@ -89,7 +92,7 @@ Mục tiêu: chứng minh mọi số trong slide do mã của nhóm sinh ra từ
 
 **Thời gian chạy:**
 - Đo lần 1 (07/12/2026, máy Việt): **176 giây** (~2 phút 56 giây).
-- Đo lần 2 (17/12/2026, sau khi nối đủ `c_01`–`c_13` trên `main`): **168,6 giây** (~2 phút 49 giây), thoát mã 0, sinh đủ 34 bảng trong `results/tables/` và 13 hình trong `results/figures/`. Phần lâu nhất vẫn là phân cụm (tính silhouette). Quá dài để chạy và chờ giữa bài nói 10 phút, nên khởi động từ đầu buổi (trước Slide 1).
+- Đo lần 2 (17/12/2026, sau khi nối đủ `c_01`–`c_13` trên `main`): **168,6 giây** (~2 phút 49 giây), thoát mã 0, sinh đủ 37 bảng trong `results/tables/` và 13 hình trong `results/figures/`. Phần lâu nhất vẫn là phân cụm (tính silhouette). Quá dài để chạy và chờ giữa bài nói 10 phút, nên khởi động từ đầu buổi (trước Slide 1).
 
 **Trên lớp:**
 1. Trước slide 1: ở cửa sổ PowerShell, **đổi tên** thư mục bảng cũ (không xóa) để giữ bản sao lưu và thấy bảng được sinh lại: `Rename-Item results\tables tables_truoc_demo`. Rồi chạy `python run_all.py` (nó tự tạo lại `results\tables`). Để cửa sổ chạy trong khi trình bày slide 1 đến 11.
