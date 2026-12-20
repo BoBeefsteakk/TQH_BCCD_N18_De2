@@ -14,11 +14,11 @@ Cập nhật 20/12/2026 (T017): sửa slide 2, 6, 8, 10, 11, 12 theo góp ý c�
 
 | Người | Slide | Thời lượng | Phần sẽ bị hỏi sâu khi vấn đáp |
 |---|---|---|---|
-| Phi | 1, 2, 3, 7, 8, 9 | khoảng 4 phút 40 giây | dữ liệu, rò rỉ, chia tập, mô hình phân lớp, phân tích lỗi, hồi quy |
+| Phi | 1, 2, 3, 7, 8, 9 | khoảng 4 phút 20 giây | dữ liệu, rò rỉ, chia tập, mô hình phân lớp, phân tích lỗi, hồi quy |
 | Huấn | 4, 5, phần ca kiểm thử của 12 | khoảng 2 phút | biểu đồ, từ điển dữ liệu, ca kiểm thử |
 | Việt | 6, 10, 11, phần demo của 12 | khoảng 3 phút 10 giây | luật kết hợp, giảm chiều, phân cụm, kết luận, demo |
 
-Tổng khoảng 9 phút 55 giây. Bản trước dài khoảng 10 phút 25 giây, nên slide 12 rút còn 1 phút.
+Tổng khoảng 9 phút 35 giây. Bản đầu dài khoảng 10 phút 25 giây, nên slide 12 rút còn 1 phút; ngày 20/12/2026 rút thêm slide 7 còn 50 giây và slide 9 còn 45 giây.
 
 Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời được phần của mình (mã chấm 7.3). Phần chung (câu hỏi phân tích, chia tập theo thời gian, lịch đổi theo giai đoạn) cả ba phải nói được.
 
@@ -50,7 +50,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - Rời rạc hóa: khung giờ, mức tiêu thụ, mức hệ số công suất (tam phân vị của tập huấn luyện); Apriori, vế phải là `Load_Type`; 52 luật qua ngưỡng [d_01].
 - "0h–6h → `Light_Load`": đúng 100% trên cả hai tập. Luật dẫn tới `Maximum_Load` có confidence 0,74–0,79 trên tập huấn luyện nhưng chỉ 0,28–0,29 trên tập kiểm tra [d_03]: dấu hiệu đầu tiên của việc lịch đổi theo giai đoạn.
 
-**Slide 7. Phân lớp `Load_Type`** (Phi, 60 giây)
+**Slide 7. Phân lớp `Load_Type`** (Phi, 50 giây)
 - Bảng: ba mô hình, F1 macro kiểm định chéo và trên tập kiểm tra [e_01, g_01]. Cây quyết định tốt nhất: accuracy 0,746, F1 macro 0,657; đoán lớp nhiều nhất chỉ 0,529 (tính từ số mẫu ở g_01).
 - F1 từng lớp: nhẹ 0,963, trung bình 0,559, cực đại 0,450; trung bình và cực đại nhầm lẫn nhau (775 và 733 mốc) [g_02].
 - Hình: ma trận nhầm lẫn của cây (`c_07_ma_tran_nham_lan_decision_tree.png`).
@@ -60,7 +60,7 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - Ba bằng chứng: fold chứa tháng 1, 2 chỉ 0,593 [g_13]; tháng 11, 12 chỉ đúng 69,0% và 70,8% còn cuối tháng 10 đúng 98,7% [g_10]; 18–24h có 36,4% cực đại thật nhưng mô hình chỉ đoán 0,7% [g_11].
 - Đã thử trọng số lớp và đặc trưng trễ: không tăng điểm kiểm tra [g_09]; lỗi tập trung đúng các khung giờ bị đổi lịch [g_11]. Vì sao lịch đổi: **UNKNOWN** (các tài liệu nhóm đang có không mô tả cách gán nhãn).
 
-**Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Phi, 55 giây)
+**Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Phi, 45 giây)
 - Đủ cột: cây hồi quy R² 0,999 vì `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03].
 - Bỏ 4 cột đó: RMSE 18,17 kWh, R² 0,665; quan trọng nhất là `NSM` (0,77) và ngày thường hay cuối tuần (0,21) [g_04, g_08].
 - Hình: độ quan trọng thuộc tính của cây hồi quy bản bỏ 4 cột (`c_11_do_quan_trong_hoi_quy_bo_cot_vat_ly.png`).
