@@ -39,4 +39,5 @@ Bản đầu (17/12/2026, đẩy lên để Phi góp ý trước khi cả nhóm 
 - Đã chạy thử `python run_all.py` từ dữ liệu gốc: thoát mã 0 trong **168,6 giây** (~2 phút 49 giây), sinh đủ 37 bảng CSV và 13 hình `c_01`–`c_13`; đã cập nhật thời gian chạy và phương án dự phòng vào `docs/SLIDE_NHAP.md`.
 - Đã chạy `python -m pytest` (toàn bộ xanh) và `python scripts\tasks.py check`.
 - Đã sửa slide 2, 6, 8, 10, 11, 12 theo góp ý của Phi (20/12/2026).
-- Việc còn lại: quay video dự phòng và tập trình bày đủ 3 người trong ≤ 10 phút.
+- Đã có video demo dự phòng `demo_run_all.mp4` (20/12/2026, 33 giây, đã tua nhanh đoạn chờ): chạy `python run_all.py` đến dòng `Xong. Bảng ở ...`. Video không có bước đối chiếu số, nên chiếu xong thì mở `g_01_phan_lop_tung_lop.csv`. Việt giữ file, không đưa vào git.
+- Việc còn lại: tập trình bày đủ 3 người trong ≤ 10 phút.
