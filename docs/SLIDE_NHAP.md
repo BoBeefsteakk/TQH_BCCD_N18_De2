@@ -8,7 +8,7 @@ Cập nhật 13/12/2026: T009 xong, đã điền tên tệp hình cho slide 7, 9
 
 Cập nhật 17/12/2026 (T017, bản đầu): đã tạo slide thật 12 trang tại `slides/D18CNPM1_Nhom18_De2_Slide.pptx` (961 KB, < 1 MB), chèn thêm `c_13_luat_ket_hop_support_confidence.png` vào slide 6, và chạy đo lại `python run_all.py` từ dữ liệu gốc (168,6 giây). Chờ Phi góp ý và cả nhóm tập chạy giờ 10 phút.
 
-Cập nhật 20/12/2026 (T017): sửa slide 2, 6, 8, 10, 11, 12 theo góp ý của Phi; sửa số bảng `run_all.py` sinh ra thành 37.
+Cập nhật 20/12/2026 (T017): sửa slide 2, 6, 8, 10, 11, 12 theo góp ý của Phi; sửa số bảng `run_all.py` sinh ra thành 37. Slide 8, 11, 12 đổi "do lịch đổi" thành "trùng với giai đoạn lịch đổi" (Phi chốt).
 
 ## 1. Phân công nói và thời lượng
 
@@ -55,10 +55,10 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 - F1 từng lớp: nhẹ 0,963, trung bình 0,559, cực đại 0,450; trung bình và cực đại nhầm lẫn nhau (775 và 733 mốc) [g_02].
 - Hình: ma trận nhầm lẫn của cây (`c_07_ma_tran_nham_lan_decision_tree.png`).
 
-**Slide 8. Vì sao điểm kiểm tra thấp: lịch đổi theo giai đoạn** (Phi, 60 giây)
+**Slide 8. Điểm kiểm tra thấp trùng với giai đoạn lịch đổi** (Phi, 60 giây)
 - Bảng gọn từ b_08: tháng 3–10, cực đại vào 12–18h; tháng 11–2, cực đại chuyển sang 18–24h.
 - Ba bằng chứng: fold chứa tháng 1, 2 chỉ 0,593 [g_13]; tháng 11, 12 chỉ đúng 69,0% và 70,8% còn cuối tháng 10 đúng 98,7% [g_10]; 18–24h có 36,4% cực đại thật nhưng mô hình chỉ đoán 0,7% [g_11].
-- Đã thử trọng số lớp và đặc trưng trễ: không cải thiện [g_09]. Vì sao lịch đổi: **UNKNOWN** (tài liệu nhóm có không mô tả cách gán nhãn).
+- Đã thử trọng số lớp và đặc trưng trễ: không tăng điểm kiểm tra [g_09]; lỗi tập trung đúng các khung giờ bị đổi lịch [g_11]. Vì sao lịch đổi: **UNKNOWN** (các tài liệu nhóm đang có không mô tả cách gán nhãn).
 
 **Slide 9. Hồi quy điện năng và thuộc tính quan trọng** (Phi, 55 giây)
 - Đủ cột: cây hồi quy R² 0,999 vì `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03].
@@ -74,12 +74,12 @@ Mỗi người nói phần mình viết mã, để khi vấn đáp trả lời �
 **Slide 11. Kết luận và hạn chế** (Việt, 50 giây)
 - Trả lời ngắn ba câu hỏi (theo mục 6.1 của báo cáo).
 - k-means chỉ tách được phụ tải nhẹ ban đêm, không tách được trung bình và cực đại [f_02].
-- Hạn chế: một nhà máy một năm, tập kiểm tra cuối năm; tài liệu nhóm có không mô tả cách gán nhãn (**UNKNOWN**); hồi quy có quan hệ vật lý.
+- Hạn chế: một nhà máy một năm, tập kiểm tra cuối năm; các tài liệu nhóm đang có không mô tả cách gán nhãn (**UNKNOWN**); hồi quy có quan hệ vật lý.
 - Hướng phát triển (đề xuất): đặc trưng giai đoạn trong năm, đánh giá nhiều đoạn thời gian, Random Forest.
 
 **Slide 12. Demo và kiểm thử** (1 phút)
 - Việt, 30 giây: chạy lại từ dữ liệu gốc bằng một lệnh; kịch bản ở mục 3.
-- Huấn, 30 giây: bảng ca kiểm thử (Phụ lục D, `docs/TESTCASES.md`): 12 ca, 9 đạt, 3 chưa đạt (KT05–KT07, đều về lớp cực đại và lịch đổi theo giai đoạn).
+- Huấn, 30 giây: bảng ca kiểm thử (Phụ lục D, `docs/TESTCASES.md`): 12 ca, 9 đạt, 3 chưa đạt (KT05–KT07, đều trùng với giai đoạn lịch đổi).
 
 ## 3. Kịch bản demo
 
@@ -111,7 +111,7 @@ Chạy lại trên máy khác có thể lệch ở chữ số thập phân cuố
 | Người | Câu hỏi | Ý trả lời và bảng |
 |---|---|---|
 | Phi | Vì sao chia theo thời gian, không chia ngẫu nhiên? | Mốc 15 phút liền kề gần giống nhau, chia ngẫu nhiên thì tập kiểm tra gần như đã thấy; chia theo thời gian giống cách dùng thật |
-| Phi | Vì sao điểm kiểm định chéo 0,867 mà tập kiểm tra chỉ 0,657? | Lịch đổi theo giai đoạn [b_08, g_10, g_13] |
+| Phi | Vì sao điểm kiểm định chéo 0,867 mà tập kiểm tra chỉ 0,657? | Điểm thấp trùng với giai đoạn lịch đổi, lỗi tập trung ở các khung giờ bị đổi lịch [b_08, g_10, g_11, g_13]; chưa có bảng kiểm trực tiếp nguyên nhân |
 | Phi | Vì sao chọn F1 macro làm độ đo chính? | Ba lớp lệch nhau (nhẹ khoảng một nửa), accuracy để lớp lớn lấn át |
 | Huấn | Heatmap giờ × thứ cho thấy gì? | 0h–6h luôn nhẹ, chủ nhật nhẹ, cực đại ban ngày ngày thường [b_06, b_07] |
 | Phi | Vì sao hồi quy đủ cột R² gần 1 mà vẫn phải làm bản bỏ cột? | `Usage_kWh` gần như tính được từ công suất phản kháng và hệ số công suất [g_03, g_04] |
