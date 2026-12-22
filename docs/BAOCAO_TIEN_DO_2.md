@@ -79,7 +79,7 @@ Vì vậy phân cụm theo điện năng không tách được hai kiểu lịch
 
 **Lỗi theo thời gian** [g_05, g_06, g_10]. Từ 0h đến 11h gần như không sai; lỗi tập trung từ 13h đến 19h (độ chính xác 24% đến 46%). Ngày thường 72,5%, cuối tuần 79,5%. Trên tập kiểm tra, 12 ngày cuối tháng 10 đúng 98,7%, nhưng tháng 11 và 12 chỉ 69% đến 71%.
 
-**Nguyên nhân: lịch phụ tải đổi theo giai đoạn** [b_08, g_11, g_12, g_13]. Từ tháng 3 đến tháng 10, chế độ cực đại rơi vào buổi chiều; từ tháng 11 đến tháng 2, nó chuyển sang buổi tối. Tập huấn luyện chủ yếu là kiểu thứ nhất, tập kiểm tra chủ yếu là kiểu thứ hai. Ba kết quả cùng chỉ về nguyên nhân này:
+**Lỗi trùng với giai đoạn lịch phụ tải đổi** [b_08, g_11, g_12, g_13]. Từ tháng 3 đến tháng 10, chế độ cực đại rơi vào buổi chiều; từ tháng 11 đến tháng 2, nó chuyển sang buổi tối. Tập huấn luyện chủ yếu là kiểu thứ nhất, tập kiểm tra chủ yếu là kiểu thứ hai. Ba kết quả cùng cho thấy điều này; nhóm chưa kiểm trực tiếp nguyên nhân:
 
 | Bằng chứng | Kết quả |
 |---|---|
@@ -98,16 +98,16 @@ Luật kết hợp cho cùng kết luận: các luật dẫn tới Maximum và M
 | Đặc trưng trễ (1 giờ gần nhất) | 0,862 | 0,656 | 0,748 |
 | Cả hai | 0,889 | 0,653 | 0,741 |
 
-Không điều chỉnh nào cải thiện trên tập kiểm tra, phù hợp với nguyên nhân đổi lịch theo giai đoạn. Hướng đề xuất chưa thử: đặc trưng cho biết giai đoạn trong năm, Random Forest, đánh giá trên nhiều đoạn thời gian.
+Không điều chỉnh nào cải thiện trên tập kiểm tra, lỗi vẫn tập trung ở các khung giờ đổi lịch. Hướng đề xuất chưa thử: đặc trưng cho biết giai đoạn trong năm, Random Forest, đánh giá trên nhiều đoạn thời gian.
 
-**Bảng ca kiểm thử (Phụ lục D)** (T009) [`docs/TESTCASES.md`]. Có 12 ca (KT01 đến KT12), mỗi ca ghi mục tiêu, dữ liệu, kết quả mong đợi, kết quả thực tế lấy từ `results/tables/` và nhận xét. Chín ca đạt; ba ca chưa đạt (KT05 nhận diện lớp Maximum, KT06 độ ổn định theo giai đoạn, KT07 thử điều chỉnh) đều có cùng nguyên nhân là lịch phụ tải đổi theo giai đoạn ở trên. Một số ngưỡng mong đợi nằm sát kết quả (KT03 đặt F1 macro từ 0,60, hồi quy logistic đạt 0,602).
+**Bảng ca kiểm thử (Phụ lục D)** (T009) [`docs/TESTCASES.md`]. Có 12 ca (KT01 đến KT12), mỗi ca ghi mục tiêu, dữ liệu, kết quả mong đợi, kết quả thực tế lấy từ `results/tables/` và nhận xét. Chín ca đạt; ba ca chưa đạt (KT05 nhận diện lớp Maximum, KT06 độ ổn định theo giai đoạn, KT07 thử điều chỉnh) đều trùng với giai đoạn lịch phụ tải đổi ở trên. Một số ngưỡng mong đợi nằm sát kết quả (KT03 đặt F1 macro từ 0,60, hồi quy logistic đạt 0,602).
 
 **Hình kết quả mô hình** (T009) [g_15, g_07, g_08]. Ma trận nhầm lẫn của ba mô hình (c_07 đến c_09) và độ quan trọng thuộc tính của cây phân lớp, cây hồi quy bỏ cột vật lý (c_10, c_11). Hình c_12 (do Phi thêm) vẽ đường khuỷu tay và silhouette của phân cụm mốc 15 phút từ f_01. Cùng với sáu hình khám phá c_01 đến c_06 và hình c_13 trực quan 52 luật kết hợp [d_01], khối C có 13 hình.
 
 ## 5. Trả lời các câu hỏi phân tích (bản sơ bộ)
 
 1. **Chế độ phụ tải theo khung giờ và ngày:** 0h đến 6h luôn là chế độ nhẹ; chế độ cực đại tập trung buổi chiều từ tháng 3 đến tháng 10 và buổi tối từ tháng 11 đến tháng 2; Chủ nhật 80,9% là chế độ nhẹ [b_06, b_07, b_08].
-2. **Mô hình nhận biết chính xác đến đâu:** cây quyết định đạt accuracy 0,746, F1 macro 0,657 trên cuối năm; nhận biết tốt chế độ nhẹ (F1 0,963), kém ở trung bình và cực đại do lịch đổi theo giai đoạn.
+2. **Mô hình nhận biết chính xác đến đâu:** cây quyết định đạt accuracy 0,746, F1 macro 0,657 trên cuối năm; nhận biết tốt chế độ nhẹ (F1 0,963), kém ở trung bình và cực đại, lỗi trùng với giai đoạn lịch đổi.
 3. **Thuộc tính ảnh hưởng nhiều nhất đến điện năng:** khi có đủ cột là công suất phản kháng và hệ số công suất (quan hệ vật lý); khi bỏ hai đại lượng đó là thời điểm trong ngày `NSM` và loại ngày [g_08, b_05].
 
 ## 6. Khó khăn và rủi ro
