@@ -318,7 +318,7 @@ Ngày thi là 10/01/2027. Ngày giao đề và hạn nộp thật chưa rõ (**U
 
 Nhóm làm việc trên một kho mã duy nhất. Nhánh chính chỉ nhận thay đổi qua yêu cầu hợp nhất (pull request) và chỉ trưởng nhóm hợp nhất. Mỗi thành viên làm trên nhánh cá nhân của mình; trưởng nhóm có mở thêm vài nhánh ngắn cho các thay đổi riêng. Mỗi thay đổi phải qua kiểm tra tự động (chạy kiểm thử, kiểm tra mẫu thông điệp commit, tệp lớn và dữ liệu thô). Việc được chia thành các task có mã (T001 đến T018), mỗi task có người nhận, hạn và trạng thái; công cụ `scripts/tasks.py` kiểm tra file mà mỗi người được sửa. Mọi quyết định đổi thông số hoặc quy ước đều ghi vào nhật ký quyết định có ngày và lý do. Mọi tham số của phân tích (hạt giống ngẫu nhiên, tỉ lệ chia, lưới tham số, ngưỡng) nằm ở một tệp cấu hình duy nhất, và các kiểm thử tự động chặn số "ma thuật" ngoài tệp đó. Nhờ vậy ba người chạy lại cho cùng một kết quả.
 
-Đến ngày 14/12/2026: 27 yêu cầu hợp nhất đã được merge, 83 kiểm thử đạt, 16 trong 18 task đã xong. [Cập nhật số khi chép sang Docs.]
+Đến ngày 22/12/2026: 39 yêu cầu hợp nhất đã vào nhánh chính, 83 kiểm thử tự động đạt, 16/18 task xong; slide và báo cáo đã đủ nội dung, còn tập trình bày và nộp bài.
 
 ## 7.4 Báo cáo tiến độ và nhật ký tuần
 
@@ -336,8 +336,8 @@ Nhật ký tiến độ hằng tuần và bảng rủi ro cập nhật ở `docs
 | Phân lớp nhầm lẫn giữa Medium và Maximum | Trung bình | Thử trọng số lớp và đặc trưng trễ; ghi trung thực kết quả | Đã thử, không cải thiện (mục 5.3.4) |
 | Chương 5 (phân cụm) chưa có tài liệu | Trung bình | Chọn k-means, ghi rõ cách chọn k | Đã làm (T008, mục 4.5); tài liệu học phần vẫn chưa có (**UNKNOWN**) |
 | Ngày giao đề và hạn nộp thật chưa biết | Cao | Hạn nội bộ tính lùi từ ngày thi; sửa khi có hạn thật | Đang theo dõi |
-| Một thành viên chậm tiến độ làm chậm cả nhóm | Cao | Theo dõi hằng tuần theo task; đặt hạn sớm và hạn lùi tối đa | Đã xảy ra một lần (T003 trễ hạn 27/11); đến 14/12 còn T017, T018 chưa đến hạn |
-| Báo cáo dài hơn giới hạn 20–30 trang | Trung bình | Ghép thử sớm, đếm trang từng chương rồi cắt | Ước tính có thể vượt, chưa dàn trang thử (T018) |
+| Một thành viên chậm tiến độ làm chậm cả nhóm | Cao | Theo dõi hằng tuần theo task; đặt hạn sớm và hạn lùi tối đa | Đã xảy ra một lần (T003 trễ hạn 27/11); đến 22/12 slide và báo cáo đã đủ nội dung |
+| Báo cáo dài hơn giới hạn 20–30 trang | Trung bình | Ghép thử sớm, đếm trang từng chương rồi cắt | Đã xảy ra (bản 17/12: 42 trang); đã cắt còn 30 trang, 22/12 |
 
 ## 7.6 Bảng tự đánh giá đóng góp (Phụ lục C)
 
