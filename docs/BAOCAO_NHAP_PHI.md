@@ -116,7 +116,7 @@ Mỗi mô hình có một lưới tham số trong `src/config.py` và được c
 
 Nhận xét. Với cây phân lớp, độ sâu 10 tốt hơn cả độ sâu 3 (0,786) và không giới hạn độ sâu (0,819), nghĩa là cây quá nông thì thiếu năng lực, quá sâu thì học thuộc nhiễu. Với k láng giềng, điểm tăng dần theo số láng giềng và đạt cao nhất ở giá trị lớn nhất trong lưới (11); nhóm chưa thử lưới rộng hơn nên chưa biết đó có phải mức tối ưu thật hay không. Hồi quy logistic gần như không phụ thuộc C (0,727 đến 0,728), cho thấy giới hạn của mô hình tuyến tính chứ không phải do điều chuẩn.
 
-Điểm kiểm định chéo trong bảng là trung bình của năm fold, và các fold không đồng đều. Với cây phân lớp, fold đầu (01/01 đến 03/03/2018) chỉ đạt F1 macro 0,593, còn bốn fold sau đạt 0,914 đến 0,950 [g_13]. Nguyên nhân được phân tích ở mục 5.3.3.
+Điểm kiểm định chéo trong bảng là trung bình của năm fold, và các fold không đồng đều. Với cây phân lớp, fold đầu (01/01 đến 03/03/2018) chỉ đạt F1 macro 0,593, còn bốn fold sau đạt 0,914 đến 0,950 [g_13]. Mục 5.3.3 phân tích điều này.
 
 ## 4.4.3 So sánh có và không giảm chiều
 
@@ -222,7 +222,7 @@ Hai lớp `Medium_Load` và `Maximum_Load` bị nhầm lẫn lẫn nhau, chiếm
 
 Theo loại ngày, độ chính xác ngày thường là 72,5% và cuối tuần là 79,5%. Lỗi tập trung vào buổi chiều và tối, từ 13h đến 19h (chỉ 24% đến 46%) và một đoạn ngắn lúc 22h; từ 0h đến 11h gần như không sai. Nói cách khác, mô hình dễ dàng nhận ra phụ tải nhẹ ban đêm và buổi sáng, nhưng hay nhầm giữa mức trung bình và mức cực đại vào buổi chiều và tối. Mục 5.3.3 cho thấy phần lớn lỗi này gắn với giai đoạn trong năm.
 
-## 5.3.3 Nguyên nhân: lịch phụ tải đổi theo giai đoạn trong năm
+## 5.3.3 Lỗi trùng với giai đoạn lịch phụ tải đổi trong năm
 
 Bảng 5.6 cho tỉ lệ nhãn thật theo tháng ở hai khung giờ hay sai [b_08], kèm độ chính xác của cây [g_10]. Với tháng 1 đến 10 của tập huấn luyện, độ chính xác tính trên dự đoán ngoài fold (mỗi dòng do mô hình không được học dòng đó đoán); với phần cuối năm, tính trên tập kiểm tra.
 
