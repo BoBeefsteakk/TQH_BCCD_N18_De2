@@ -41,7 +41,7 @@ Phi: Chương 1, 4.1, 4.4, 5.2, 5.3, 7, hồ sơ, ghép báo cáo, đóng gói: 
 | Rủi ro | Khả năng | Mức ảnh hưởng | Biện pháp | Người theo dõi |
 |---|---|---|---|---|
 | Rò rỉ làm mô hình đạt điểm cao giả | Đã xảy ra, đã xử lý (T002, g_03, g_04) | Cao | `Load_Type` không suy ra trực tiếp từ `Usage_kWh` (accuracy 0,648); CO2 bị loại (tương quan 0,988); hồi quy giữ công suất phản kháng và hệ số công suất nhưng báo kèm bản bỏ 4 cột đó (R² 0,999 và 0,665) | Phi |
-| Phân lớp Medium/Maximum nhầm nhau nhiều (F1 0,56 và 0,45) | Đã xảy ra | Trung bình | Đã thử class_weight và đặc trưng trễ (g_09): không cải thiện; nguyên nhân chính là lịch phụ tải đổi theo giai đoạn (b_08, g_10 đến g_13); ghi vào báo cáo 5.3 | Phi |
+| Phân lớp Medium/Maximum nhầm nhau nhiều (F1 0,56 và 0,45) | Đã xảy ra | Trung bình | Đã thử class_weight và đặc trưng trễ (g_09): không cải thiện; lỗi trùng với giai đoạn lịch phụ tải đổi, chưa kiểm trực tiếp nguyên nhân (b_08, g_10 đến g_13); ghi vào báo cáo 5.3 | Phi |
 | Khối C và từ điển dữ liệu trễ so với mốc M1, M2 | Đã xảy ra (01/12), đã xử lý (T003 ngày 03/12, T004 ngày 04/12) | Cao | Theo dõi theo task, hỏi tiến độ sớm | Phi |
 | Báo cáo dài hơn giới hạn 20–30 trang | Ước tính có thể xảy ra, chưa dàn trang thử | Trung bình | Ghép thử sớm (T018), đếm trang từng chương rồi cắt | Phi, Huấn |
 | Chương 5 (phân cụm) chưa có tài liệu | Đã làm phần phân cụm (T008); tài liệu vẫn UNKNOWN | Trung bình | Ghi rõ cách chọn k; hỏi giảng viên | Việt |
@@ -64,8 +64,8 @@ Tổng tỷ lệ bằng 100%; bảng chỉ có giá trị khi mọi thành viên
 | STT | Họ và tên | Phần việc đã làm | Minh chứng | Tỷ lệ (%) | Xác nhận |
 |---|---|---|---|---|---|
 | 1 | Nguyễn Bảo Phi | Nhóm trưởng: dữ liệu và tiền xử lý, phân lớp và hồi quy, phân tích lỗi theo giai đoạn, nối `run_all.py`, báo cáo Chương 1, 4.1 (trừ 4.1.4), 4.4, 5.2 đến 5.3, 7, kiểm duyệt và merge PR | T001, T002, T007 | | |
-| 2 | Đỗ Minh Huấn | Từ điển dữ liệu, biểu đồ khám phá, ca kiểm thử và biểu đồ kết quả mô hình, Chương 2, 4.2, 5.1, ghép báo cáo | T003, T004, T009, T014, T015, T018 | | |
-| 3 | Nguyễn Serov Trọng Việt | Luật kết hợp, giảm chiều, phân cụm, so sánh có/không PCA, Chương 3 và 6, 4.1.4, 4.3, 4.5, slide và demo | T005, T006, T008, T010 đến T013, T016, T017 | | |
+| 2 | Đỗ Minh Huấn | Từ điển dữ liệu, biểu đồ khám phá, ca kiểm thử và biểu đồ kết quả mô hình, Chương 2, 4.2, 5.1, ghép báo cáo bản đầu | T003, T004, T009, T014, T015, T018 | | |
+| 3 | Nguyễn Serov Trọng Việt | Luật kết hợp, giảm chiều, phân cụm, so sánh có/không PCA, Chương 3 và 6, 4.1.4, 4.3, 4.5, slide và demo, sửa và hoàn thiện báo cáo | T005, T006, T008, T010 đến T013, T016 đến T018 | | |
 
 Cột Tỷ lệ (%) và Xác nhận: để cả nhóm thống nhất và tự điền; chưa điền thay ai.
 

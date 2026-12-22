@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
+import textwrap
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
@@ -200,7 +201,7 @@ def plot_distribution(df: pd.DataFrame, column: str, by: str | None = None) -> P
     colors = [_group_color(g, i) for i, g in enumerate(groups)]
 
     if len(groups) <= 4:
-        fig = Figure(figsize=(13, 5.2))
+        fig = Figure(figsize=(8.8, 4.4))
         ax1 = fig.add_subplot(1, 2, 1)
         ax2 = fig.add_subplot(1, 2, 2)
 
@@ -214,7 +215,7 @@ def plot_distribution(df: pd.DataFrame, column: str, by: str | None = None) -> P
         ax1.grid(axis="y", alpha=0.3)
         ax1.legend(frameon=True, fontsize=9)
 
-        bp = ax2.boxplot(grouped_vals, tick_labels=labels, patch_artist=True, showmeans=True,
+        bp = ax2.boxplot(grouped_vals, tick_labels=[s.replace(" (", "\n(") for s in labels], patch_artist=True, showmeans=True,
                          meanprops={"marker": "o", "markerfacecolor": "white", "markeredgecolor": "black",
                                     "markersize": 5},
                          medianprops={"color": "#222222", "linewidth": 1.6},
@@ -225,7 +226,6 @@ def plot_distribution(df: pd.DataFrame, column: str, by: str | None = None) -> P
         ax2.set_title("Biểu đồ hộp (Boxplot) theo nhóm", fontsize=11)
         ax2.set_xlabel(_axis_label(by))
         ax2.set_ylabel(x_lbl)
-        ax2.tick_params(axis="x", rotation=12)
         ax2.grid(axis="y", alpha=0.3)
 
         fig.suptitle(
@@ -281,7 +281,7 @@ def plot_heatmap_hour_weekday(df: pd.DataFrame) -> Path:
 
     has_cls = config.TARGET_CLS in work.columns
     if has_cls:
-        fig = Figure(figsize=(15, 8.6))
+        fig = Figure(figsize=(8.8, 6.8))
         axes = [fig.add_subplot(2, 2, i) for i in range(1, 5)]
     else:
         fig = Figure(figsize=(11, 4.8))
@@ -301,13 +301,13 @@ def plot_heatmap_hour_weekday(df: pd.DataFrame) -> Path:
                 .reindex(index=WEEKDAY_ORDER, columns=hours)
             )
             im = ax.imshow(share_piv.to_numpy(dtype=float), aspect="auto", cmap=cmaps[cls], vmin=0.0, vmax=100.0)
-            ax.set_title(f"Tỉ lệ chế độ {LOAD_LABELS_VI[cls]} (%)", fontsize=11, fontweight="bold")
+            ax.set_title(f"Tỉ lệ {LOAD_LABELS_VI[cls]} (%)", fontsize=11, fontweight="bold")
             cbar = fig.colorbar(im, ax=ax, pad=0.02)
             cbar.set_label("Tỉ lệ (%)")
 
     for ax in axes:
-        ax.set_xticks(range(0, 24, 2))
-        ax.set_xticklabels([f"{h:02d}" for h in range(0, 24, 2)])
+        ax.set_xticks(range(0, 24, 3))
+        ax.set_xticklabels([f"{h:02d}" for h in range(0, 24, 3)])
         ax.set_yticks(range(len(WEEKDAY_ORDER)))
         ax.set_yticklabels(WEEKDAY_LABELS_VI)
         ax.set_xlabel("Giờ trong ngày (giờ)")
@@ -326,7 +326,7 @@ def plot_scatter(df: pd.DataFrame, x: str, y: str, hue: str | None = None) -> Pa
     if hue is not None and hue not in df.columns:
         raise ValueError(f"Không thấy cột màu '{hue}' trong dữ liệu")
 
-    fig = Figure(figsize=(9.2, 5.6))
+    fig = Figure(figsize=(7.0, 4.8))
     ax = fig.add_subplot(1, 1, 1)
 
     valid = df[[x, y] + ([hue] if hue else [])].dropna()
@@ -353,7 +353,7 @@ def plot_scatter(df: pd.DataFrame, x: str, y: str, hue: str | None = None) -> Pa
     title = f"Quan hệ giữa {x_name} và {y_name}"
     if hue is not None:
         title += f" theo {COLUMN_META.get(hue, (hue, hue, ''))[0]}"
-    ax.set_title(title, fontsize=12, fontweight="bold")
+    ax.set_title(textwrap.fill(title, 60), fontsize=12, fontweight="bold")
     ax.set_xlabel(_axis_label(x))
     ax.set_ylabel(_axis_label(y))
     ax.grid(True, alpha=0.3)
@@ -372,7 +372,7 @@ def plot_corr_matrix(df: pd.DataFrame) -> Path:
     mat = corr.to_numpy(dtype=float)
     n = len(cols)
 
-    fig = Figure(figsize=(9.5, 8.2))
+    fig = Figure(figsize=(7.4, 6.6))
     ax = fig.add_subplot(1, 1, 1)
     im = ax.imshow(mat, cmap="RdBu_r", vmin=-1.0, vmax=1.0)
     cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)

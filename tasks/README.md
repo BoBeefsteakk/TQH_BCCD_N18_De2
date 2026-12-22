@@ -43,5 +43,5 @@
 | T015 | huan | done | 18/12/2026 | 7.1 | [Viết nháp Chương 2, mục 4.2 và mục 5.1 của báo cáo](T015-huan-viet-nhap-chuong-2-muc-4-2-va-muc-5-1-cu.md) |
 | T016 | viet | done | 18/12/2026 | 7.1 | [Viết nháp mục 4.1 (giảm chiều), 4.3 và 4.5 của báo cáo](T016-viet-viet-nhap-muc-4-1-giam-chieu-4-3-va-4-5.md) |
 | T012 | viet | done | 23/12/2026 | 5.3 | [Viết Chương 6 báo cáo (kết luận) bằng số từ results](T012-viet-viet-chuong-6-bao-cao-ket-luan-bang-so-t.md) |
-| T017 | viet | todo | 23/12/2026 | 7.2 | [Làm slide thật 10-12 trang và tập demo](T017-viet-lam-slide-that-10-12-trang-va-tap-demo.md) |
-| T018 | huan | todo | 28/12/2026 | 7.1 | [Ghép báo cáo hoàn chỉnh, đếm trang và đối chiếu số liệu](T018-huan-ghep-bao-cao-hoan-chinh-dem-trang-va-doi.md) |
+| T017 | viet | doing | 23/12/2026 | 7.2 | [Làm slide thật 10-12 trang và tập demo](T017-viet-lam-slide-that-10-12-trang-va-tap-demo.md) |
+| T018 | viet | doing | 28/12/2026 | 7.1 | [Ghép báo cáo hoàn chỉnh, đếm trang và đối chiếu số liệu](T018-viet-ghep-bao-cao-hoan-chinh-dem-trang-va-doi.md) |
