@@ -292,8 +292,8 @@ Nhóm 18, lớp D18CNPM1 gồm ba thành viên (Bảng 7.1). Phi là nhóm trư�
 | STT | Họ và tên | Mã sinh viên | Vai trò |
 |---|---|---|---|
 | 1 | Nguyễn Bảo Phi | 23810310017 | Nhóm trưởng; dữ liệu, tiền xử lý, mô hình, đánh giá; hồ sơ nhóm, duyệt báo cáo, đóng gói |
-| 2 | Đỗ Minh Huấn | 23810310075 | Từ điển dữ liệu, trực quan hóa, bảng ca kiểm thử, Chương 2, mục 4.2 và 5.1, định dạng và ghép báo cáo |
-| 3 | Nguyễn Serov Trọng Việt | 23810310019 | Luật kết hợp, phân cụm, giảm chiều, so sánh có và không giảm chiều, Chương 3 và 6, mục 4.1.4, 4.3 và 4.5, dàn ý và file slide |
+| 2 | Đỗ Minh Huấn | 23810310075 | Từ điển dữ liệu, trực quan hóa, bảng ca kiểm thử, Chương 2, mục 4.2 và 5.1, ghép báo cáo bản đầu |
+| 3 | Nguyễn Serov Trọng Việt | 23810310019 | Luật kết hợp, phân cụm, giảm chiều, so sánh có và không giảm chiều, Chương 3 và 6, mục 4.1.4, 4.3 và 4.5, slide, sửa và hoàn thiện báo cáo |
 
 Phân công theo nguyên tắc mỗi tệp mã nguồn có đúng một chủ. Cụ thể Phi phụ trách `data_prep`, `models`, `evaluate`, cấu hình và `run_all.py`; Huấn phụ trách `viz.py`, từ điển dữ liệu và bảng ca kiểm thử; Việt phụ trách `assoc`, `clustering`, `reduce`. Phân công được chia lại hai lần ngày 19/11/2026 để cân tải, ghi trong nhật ký quyết định của nhóm.
 

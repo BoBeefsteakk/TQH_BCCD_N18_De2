@@ -43,7 +43,7 @@ Phi: Chương 1, 4.1, 4.4, 5.2, 5.3, 7, hồ sơ, ghép báo cáo, đóng gói: 
 | Rò rỉ làm mô hình đạt điểm cao giả | Đã xảy ra, đã xử lý (T002, g_03, g_04) | Cao | `Load_Type` không suy ra trực tiếp từ `Usage_kWh` (accuracy 0,648); CO2 bị loại (tương quan 0,988); hồi quy giữ công suất phản kháng và hệ số công suất nhưng báo kèm bản bỏ 4 cột đó (R² 0,999 và 0,665) | Phi |
 | Phân lớp Medium/Maximum nhầm nhau nhiều (F1 0,56 và 0,45) | Đã xảy ra | Trung bình | Đã thử class_weight và đặc trưng trễ (g_09): không cải thiện; lỗi trùng với giai đoạn lịch phụ tải đổi, chưa kiểm trực tiếp nguyên nhân (b_08, g_10 đến g_13); ghi vào báo cáo 5.3 | Phi |
 | Khối C và từ điển dữ liệu trễ so với mốc M1, M2 | Đã xảy ra (01/12), đã xử lý (T003 ngày 03/12, T004 ngày 04/12) | Cao | Theo dõi theo task, hỏi tiến độ sớm | Phi |
-| Báo cáo dài hơn giới hạn 20–30 trang | Ước tính có thể xảy ra, chưa dàn trang thử | Trung bình | Ghép thử sớm (T018), đếm trang từng chương rồi cắt | Phi, Huấn |
+| Báo cáo dài hơn giới hạn 20–30 trang | Đã xảy ra (bản ghép 17/12 dài 42 trang), đã xử lý: còn 30 trang (22/12) | Trung bình | Ghép thử sớm (T018), đếm trang từng chương rồi cắt | Phi, Việt |
 | Chương 5 (phân cụm) chưa có tài liệu | Đã làm phần phân cụm (T008); tài liệu vẫn UNKNOWN | Trung bình | Ghi rõ cách chọn k; hỏi giảng viên | Việt |
 | Đề không nói rõ AI viết code có được không | UNKNOWN | Cao | Mỗi người tự chịu trách nhiệm, tự giải thích được phần mình khi vấn đáp | Cả nhóm |
 | Ngày giao đề, hạn thật chưa biết | Cao | Cao | Hỏi giảng viên; điền ngày thật vào tài liệu này | Phi |
@@ -56,7 +56,8 @@ Phi: Chương 1, 4.1, 4.4, 5.2, 5.3, 7, hồ sơ, ghép báo cáo, đóng gói: 
 | 23/11 đến 29/11/2026 | Không có thay đổi nào được gộp vào nhánh chính | T003 (Huấn, hạn 27/11) quá hạn | Chưa thấy commit mới trên kho mã trong tuần |
 | 30/11 đến 06/12/2026 | T003 (Huấn, 03/12), T005 và T011 (Việt, 03/12), T004 (Huấn, 04/12) xong; Phi phân tích lỗi theo giai đoạn (b_08, g_10 đến g_13), thêm b_09, g_14, g_15, nối hình và bảng vào `run_all.py`, hoàn thiện báo cáo tiến độ 1 | T003 xong trễ hạn 27/11 | Chốt giữ cả hai cột tương quan cao phía sớm (04/12) |
 | 07/12 đến 13/12/2026 | T008, T010, T012 (Việt), T009, T014 (Huấn) xong; Phi nối hình c_07 đến c_11, thêm c_12 và c_13 (trực quan luật kết hợp, mã 3.2), điền báo cáo tiến độ 2; Việt nộp bản đầu T013, T016 | T013, T016 chờ sửa theo góp ý | Kéo hạn T013, T014 sớm hơn (07/12); giao thêm T015 đến T018 (tạo 07/12, vào nhánh chính 13/12) |
-| 14/12 đến 20/12/2026 (tuần đang chạy) | T013, T015, T016 xong (14/12); Phi điền mục 4.4.3 | T017 slide thật và tập demo (Việt, hạn 23/12); T018 ghép báo cáo (Huấn, hạn 28/12); Phi: Phụ lục A đến E, bảng tự đánh giá, tệp nén | Ước tính báo cáo có thể vượt 30 trang, chưa dàn trang thử; mốc M4 ngày 18/12 |
+| 14/12 đến 20/12/2026 | T013, T015, T016 xong (14/12); Phi điền mục 4.4.3, sửa mục 4.1.2; Huấn ghép báo cáo bản đầu (17/12); Việt làm slide bản đầu (17/12) và sửa theo góp ý (20/12) | T017 slide thật và tập demo (Việt, hạn 23/12); T018 ghép báo cáo (Huấn, hạn 28/12); Phi: Phụ lục A đến E, bảng tự đánh giá, tệp nén | Bản ghép đầu dài 42 trang, phải cắt; mốc M4 ngày 18/12 |
+| 21/12 đến 27/12/2026 (tuần đang chạy, ghi đến 22/12) | Gộp slide của Việt; Phi vẽ lại 5 hình chữ to hơn, soạn Phụ lục C và E; Việt cắt báo cáo còn 30 trang và sửa theo góp ý | T017 tập trình bày; T018 sửa lần cuối; Phụ lục C chờ tỷ lệ và xác nhận, Phụ lục E chờ Huấn khai | T018 chuyển từ Huấn sang Việt (22/12) |
 
 ## Phụ lục C — Bảng tự đánh giá đóng góp
 Tổng tỷ lệ bằng 100%; bảng chỉ có giá trị khi mọi thành viên xác nhận.
