@@ -64,8 +64,8 @@ Tổng tỷ lệ bằng 100%; bảng chỉ có giá trị khi mọi thành viên
 | STT | Họ và tên | Phần việc đã làm | Minh chứng | Tỷ lệ (%) | Xác nhận |
 |---|---|---|---|---|---|
 | 1 | Nguyễn Bảo Phi | Nhóm trưởng: dữ liệu và tiền xử lý, phân lớp và hồi quy, phân tích lỗi theo giai đoạn, nối `run_all.py`, báo cáo Chương 1, 4.1 (trừ 4.1.4), 4.4, 5.2 đến 5.3, 7, kiểm duyệt và merge PR | T001, T002, T007 | | |
-| 2 | Đỗ Minh Huấn | Từ điển dữ liệu, biểu đồ khám phá, ca kiểm thử và biểu đồ kết quả mô hình, Chương 2, 4.2, 5.1, ghép báo cáo | T003, T004, T009, T014, T015, T018 | | |
-| 3 | Nguyễn Serov Trọng Việt | Luật kết hợp, giảm chiều, phân cụm, so sánh có/không PCA, Chương 3 và 6, 4.1.4, 4.3, 4.5, slide và demo | T005, T006, T008, T010 đến T013, T016, T017 | | |
+| 2 | Đỗ Minh Huấn | Từ điển dữ liệu, biểu đồ khám phá, ca kiểm thử và biểu đồ kết quả mô hình, Chương 2, 4.2, 5.1, ghép báo cáo bản đầu | T003, T004, T009, T014, T015, T018 | | |
+| 3 | Nguyễn Serov Trọng Việt | Luật kết hợp, giảm chiều, phân cụm, so sánh có/không PCA, Chương 3 và 6, 4.1.4, 4.3, 4.5, slide và demo, sửa và hoàn thiện báo cáo | T005, T006, T008, T010 đến T013, T016 đến T018 | | |
 
 Cột Tỷ lệ (%) và Xác nhận: để cả nhóm thống nhất và tự điền; chưa điền thay ai.
 

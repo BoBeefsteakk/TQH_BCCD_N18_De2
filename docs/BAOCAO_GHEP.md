@@ -1,8 +1,10 @@
 # Biên bản ghép báo cáo, đếm trang và đối chiếu số liệu (chủ: Huấn, Task T018)
 
+> Cập nhật 22/12/2026 (Phi): đây là biên bản của **bản ghép đầu ngày 17/12/2026** (phần thân 42 trang, chưa có phụ lục). Phương án cắt ở Mục 1 chỉ giảm khoảng 8,5 trang, chưa đủ về 30 trang, nên đã được thay bằng phương án khác. Việt sửa tiếp bản trên Drive; số trang và số hình của bản nộp lấy theo bản cuối, không lấy ở file này.
+
 > Thực hiện ngày **17/12/2026** trên phiên bản `main` (`f21c659`, đã có đủ `T014`, `T015`, `T016`).
 > Nguồn ghép: `docs/BAOCAO_NHAP_PHI.md`, `docs/BAOCAO_NHAP_VIET.md`, `docs/BAOCAO_NHAP_HUAN.md`, `docs/BAOCAO_DINH_DANG.md`, `docs/PROJECT_RECORDS.md`, `docs/TESTCASES.md`, `docs/trace_huan.md` và 13 biểu đồ trong `results/figures/` (`c_01`–`c_13`) kèm sơ đồ quy trình CRISP-DM (`Hình 3.1`).
-> Định dạng áp dụng: trình bày theo **mẫu báo cáo chuẩn Trường Đại học Điện lực (EPU)** (Trang bìa khung viền kép + logo ĐH Điện lực đã điền GVHD Phương Văn Cảnh, Phiếu chấm điểm, Mục lục tự động, Danh mục hình ảnh/bảng/viết tắt, Lời mở đầu đặt ngay trước Chương 1; toàn bộ phần đầu không đánh số trang, **đánh số trang bắt đầu từ 1 tại Chương 1**; toàn bộ phông chữ, tiêu đề và khung bảng màu đen thuần `#000000`), **khổ A4**, lề thân trái `3,0 cm` / trên–dưới–phải `2,0 cm` *(quy ước nhóm)*, phông **Times New Roman 13 pt**, **giãn dòng 1,3** cho văn bản chính; các bảng dữ liệu dùng **Times New Roman 12 pt** (riêng bảng 7–10 cột dùng `10,5–11 pt` để không tràn lề), **giãn dòng 1,3**, lặp hàng tiêu đề khi sang trang và mọi hình đi liền chú thích.
+> Định dạng áp dụng: trình bày theo **mẫu báo cáo chuẩn Trường Đại học Điện lực (EPU)** (Trang bìa khung viền kép + logo ĐH Điện lực đã điền GVHD Đặng Hoàng Anh, Phiếu chấm điểm, Mục lục tự động, Danh mục hình ảnh/bảng/viết tắt, Lời mở đầu đặt ngay trước Chương 1; toàn bộ phần đầu không đánh số trang, **đánh số trang bắt đầu từ 1 tại Chương 1**; toàn bộ phông chữ, tiêu đề và khung bảng màu đen thuần `#000000`), **khổ A4**, lề thân trái `3,0 cm` / trên–dưới–phải `2,0 cm` *(quy ước nhóm)*, phông **Times New Roman 13 pt**, **giãn dòng 1,3** cho văn bản chính; các bảng dữ liệu dùng **Times New Roman 12 pt** (riêng bảng 7–10 cột dùng `10,5–11 pt` để không tràn lề), **giãn dòng 1,3**, lặp hàng tiêu đề khi sang trang và mọi hình đi liền chú thích.
 > Tệp xuất bản ghép thử (`DOCX` và `PDF`, bản chính không kèm Phụ lục) được lưu ngoài kho git theo quy ước `TEAM.md` (không đưa báo cáo Word/PDF và tệp > 1 MB vào git): `BaoCao_D18CNPM1_Nhom18_De2.docx` (`1.037,0 KB`) và `BaoCao_D18CNPM1_Nhom18_De2.pdf` (`1.549,0 KB`), nhúng đủ **14/14 hình báo cáo** (`Hình 3.1` + `c_01`–`c_13`) cùng logo EPU.
 
 ---
@@ -113,7 +115,7 @@ Số trang dưới đây được đo trực tiếp sau khi dàn trang chuẩn m
 
 ## 5. Checklist hoàn tất ở mốc M6 (`04/01/2027`) trước khi đóng gói `D18CNPM1_Nhom18_De2.zip`
 
-- [x] Đã ghép thử đầy đủ 3 bản nháp + 14 hình + 22 bảng + Tài liệu tham khảo + Phụ lục A–F thành `DOCX` và `PDF` ngoài git theo đúng mẫu trình bày Trường ĐH Điện lực (bìa khung hoa văn + logo EPU, Phiếu chấm điểm, Lời mở đầu, Mục lục tự động, A4, Times New Roman 13, giãn dòng 1,3).
+- [x] Đã ghép thử đầy đủ 3 bản nháp + 14 hình + 22 bảng + Tài liệu tham khảo (chưa kèm Phụ lục A–F) thành `DOCX` và `PDF` ngoài git theo đúng mẫu trình bày Trường ĐH Điện lực (bìa khung hoa văn + logo EPU, Phiếu chấm điểm, Lời mở đầu, Mục lục tự động, A4, Times New Roman 13, giãn dòng 1,3).
 - [x] Đã đo số trang thực tế từng chương và đối chiếu 100% số liệu với 37 tệp CSV trong `results/tables/` (0 sai lệch số học).
 - [x] Đã lập đầy đủ danh sách 8 điểm mâu thuẫn / tồn đọng (`M1`–`M8`) báo Phi.
 - [ ] Phi duyệt xử lý `M1`–`M8` và cắt 8–9 trang đưa phần thân về đúng **20–30 trang** (mục tiêu 29–30 trang).
