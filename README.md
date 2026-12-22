@@ -26,7 +26,7 @@ URL, kích thước và SHA-256 trong `src/config.py` **chưa kiểm chứng** (
 
 ## Chạy lại kết quả
 ```powershell
-python run_all.py          # dữ liệu (khối B) + mô hình, đánh giá (E, G); ~13 giây
+python run_all.py          # dữ liệu (khối B) + mô hình, đánh giá (E, G), phân cụm, luật kết hợp; khoảng 170 giây (~3 phút, đo 17/12/2026)
 python -m pytest           # cấu trúc, cấu hình, giao diện, số ma thuật, công cụ task
 ```
 
